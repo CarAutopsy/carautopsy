@@ -1,0 +1,304 @@
+{
+  "operation": "TERMINUS B011",
+  "b011_commit_8cfba836_rows": [
+    {
+      "config_id": "fiat.600e.600-elektro-icon.bev",
+      "fields": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "before": 2025.0,
+          "after": null
+        }
+      ],
+      "assertions_before": 12,
+      "assertions_after": 11
+    },
+    {
+      "config_id": "fiat.600e.600-elektro-pop.bev",
+      "fields": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "before": 2025.0,
+          "after": null
+        }
+      ],
+      "assertions_before": 12,
+      "assertions_after": 11
+    },
+    {
+      "config_id": "fiat.600e.laprima.bev",
+      "fields": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "before": 2025.0,
+          "after": null
+        }
+      ],
+      "assertions_before": 5,
+      "assertions_after": 4
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "fields": [
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "before": 16.4,
+          "after": null
+        }
+      ],
+      "assertions_before": 7,
+      "assertions_after": 6
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-extended-range-77-kwh-awd-250-kw.my2027.bev",
+      "fields": [
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "before": 17.0,
+          "after": null
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "before": 2740.0,
+          "after": null
+        }
+      ],
+      "assertions_before": 10,
+      "assertions_after": 9
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+      "fields": [
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "before": 15.3,
+          "after": null
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "before": 2675.0,
+          "after": null
+        }
+      ],
+      "assertions_before": 10,
+      "assertions_after": 9
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "fields": [
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "before": 16.4,
+          "after": null
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "before": 2550.0,
+          "after": null
+        }
+      ],
+      "assertions_before": 11,
+      "assertions_after": 9
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.select-extended-range-77-kwh-awd-250-kw.my2027.bev",
+      "fields": [
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "before": 16.3,
+          "after": null
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "before": 2740.0,
+          "after": null
+        }
+      ],
+      "assertions_before": 10,
+      "assertions_after": 9
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.select-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+      "fields": [
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "before": 16.6,
+          "after": null
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "before": 2675.0,
+          "after": null
+        }
+      ],
+      "assertions_before": 10,
+      "assertions_after": 9
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "fields": [
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "before": 16.4,
+          "after": null
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "before": 2550.0,
+          "after": null
+        }
+      ],
+      "assertions_before": 11,
+      "assertions_after": 9
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+      "fields": [
+        {
+          "field": "electric_continuous_power_kw",
+          "before": 42.0,
+          "after": null
+        }
+      ],
+      "assertions_before": 11,
+      "assertions_after": 9
+    },
+    {
+      "config_id": "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+      "fields": [
+        {
+          "field": "at_own_weight_kg",
+          "before": 2104.0,
+          "after": null
+        }
+      ],
+      "assertions_before": 12,
+      "assertions_after": 11
+    },
+    {
+      "config_id": "tesla.model-y.juniper.standard-rwd.bev",
+      "fields": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "before": 2416.0,
+          "after": null
+        }
+      ],
+      "assertions_before": 16,
+      "assertions_after": 15
+    },
+    {
+      "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
+      "fields": [
+        {
+          "field": "at_own_weight_kg",
+          "before": 1810.0,
+          "after": null
+        }
+      ],
+      "assertions_before": 7,
+      "assertions_after": 6
+    }
+  ],
+  "b011_completion_rows_tesla_g9l": [
+    {
+      "config_id": "tesla.model-3.highland.long-range-rwd.bev",
+      "fields": [
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "before": 13.6,
+          "after": null
+        },
+        {
+          "field": "at_own_weight_kg",
+          "before": 1747,
+          "after": null
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "before": 2149,
+          "after": null
+        }
+      ],
+      "assertions_before": 1,
+      "assertions_after": 1
+    },
+    {
+      "config_id": "tesla.model-3.highland.performance.bev",
+      "fields": [
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "before": 16.5,
+          "after": null
+        },
+        {
+          "field": "at_own_weight_kg",
+          "before": 1860,
+          "after": null
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "before": 2232,
+          "after": null
+        }
+      ],
+      "assertions_before": 1,
+      "assertions_after": 1
+    },
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.bev",
+      "fields": [
+        {
+          "field": "at_own_weight_kg",
+          "before": 1772,
+          "after": null
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "before": 2199,
+          "after": null
+        }
+      ],
+      "assertions_before": 8,
+      "assertions_after": 8
+    },
+    {
+      "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "fields": [
+        {
+          "field": "electric_continuous_power_kw",
+          "before": 160,
+          "after": null
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "before": 21.1,
+          "after": null
+        },
+        {
+          "field": "wltp_range_km",
+          "before": 553.0,
+          "after": null
+        },
+        {
+          "field": "at_own_weight_kg",
+          "before": 2725,
+          "after": null
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "before": 3400,
+          "after": null
+        }
+      ],
+      "assertions_before": 2,
+      "assertions_after": 0
+    }
+  ],
+  "removed_assertion_count_b011_completion": 2,
+  "evidence_preserved_in": [
+    "data/research/terminus_b002/technical_12_cell_resolution.json (Tesla 8 cells, SOURCE_BLOCKED)",
+    "data/research/terminus_b010/technical_decisions.json + TERMINUS-B005-S005 G9L PDF hash 18624cfe41f1241b12745763e51245bd2ae60242e0874142806b2e8ae38ea2c7 (G9L variants)"
+  ],
+  "note": "Nulled values removed from accepted specs/projections only; candidate values remain in research artifacts above. No effective date, statutory weight, continuous power or missing spec was invented (owner directive point 7). B011 pre-existing nullifications (Ford/Fiat/Kia/Skoda/VW/Tesla-Y rows) left unchanged as out of EUROPE II scope."
+}

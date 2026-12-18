@@ -1,0 +1,37 @@
+{
+  "operation": "TERMINUS B018 task 6",
+  "agent": "OpenCode 2",
+  "rules_total": 365,
+  "by_kind": {
+    "add_config": 55,
+    "remove_config": 7,
+    "patch_config": 303
+  },
+  "every_rule_has": {
+    "target_identity": "config_id",
+    "operation": "kind",
+    "expected_prior_state": "expect (derived by replaying the rules over the pre-correction native builder capture)",
+    "replacement_value": "set/config",
+    "reason_and_provenance": "source (+ provenance_waves/sample where applicable)",
+    "deterministic_ordering": "file order, applied sequentially",
+    "conflict_behavior": "CorrectionError on unexpected values/targets"
+  },
+  "rules_with_expect": 365,
+  "cannot_silently_overwrite_future_corrections": "A patch whose current value differs from both the recorded precondition and the desired value raises CorrectionError; identical re-application is a no-op.",
+  "probes": {
+    "file": "tests/test_terminus_corrections.py",
+    "count": 9,
+    "result": "9 passed",
+    "cases": [
+      "missing patch target -> CorrectionError",
+      "duplicate addition with different content -> CorrectionError; identical -> no-op",
+      "unexpected existing value -> CorrectionError",
+      "unknown removal target -> deterministic no-op (recorded)",
+      "modified source row -> CorrectionError",
+      "reordered input -> identical output",
+      "repeated correction application -> idempotent",
+      "unexpected canonical identity change -> CorrectionError",
+      "full ruleset: every rule has expect + source"
+    ]
+  }
+}

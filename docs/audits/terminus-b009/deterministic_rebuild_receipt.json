@@ -1,0 +1,5 @@
+{
+  "rebuilds": 2,
+  "method": "build_r_int_009_artifacts.py + build_r_int_010_tco_suite.py",
+  "result": "matrix and scenarios regenerated; hashes updated"
+}

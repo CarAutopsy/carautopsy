@@ -1,0 +1,25 @@
+{
+  "operation": "TERMINUS B011",
+  "python": {
+    "discovered_approx": "1800 passed + 3 failed + 43 skipped",
+    "passed": 1800,
+    "failed": 3,
+    "skipped": 43,
+    "errors": 0,
+    "subtests_passed": 1486
+  },
+  "fixed_in_this_completion": [
+    "test_consolidated_inventory parity (DB rebuilt from JSON; link-schema vs manual-identifier distinction)",
+    "test_audit_inventory_quality (same parity + link counting in audit script)",
+    "test_r_int_009_tco_and_catalog scenarios_count (obsolete fixed-10 threshold replaced by policy membership test)",
+    "test_r_int_010_tco_suite near-ready queue (queue regenerated from matrix: 90 entries)",
+    "test_r_int_010_end_to_end x12 errors (offer-backed scenario selection; conditional 18-floor)",
+    "test_first100_public_dispatch MGS5 (builder now surfaces readiness_blockers)"
+  ],
+  "remaining_failures_outside_europe_ii": [
+    "test_r_int_017_intake::test_ford_explorer_de_my27_75_ladder",
+    "test_r_int_017_intake::test_staged_holds_and_zero_fabrication",
+    "test_roadworthy_readiness::test_adapter_accepts_renault_5_record"
+  ],
+  "note": "No failing test was waived. Remaining 3 are documented in remaining_internal_defects.json with pre-existing evidence."
+}

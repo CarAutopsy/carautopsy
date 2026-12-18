@@ -1,0 +1,16 @@
+{
+  "python": {
+    "discovered": 1775,
+    "passed": 1755,
+    "failed": 19,
+    "errored": 1,
+    "skipped": 20
+  },
+  "web": {
+    "discovered": 23,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0
+  },
+  "note": "Counts from full suite at B006 head; B009 quarantine regeneration did not change test counts except matrix tiers."
+}

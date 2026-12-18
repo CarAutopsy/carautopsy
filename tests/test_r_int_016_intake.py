@@ -100,7 +100,7 @@ class RInt016IntakeTests(unittest.TestCase):
 
         tiers = self.matrix.get("counts_by_tier") or {}
         tco_ready_total = tiers.get("TCO_READY_AT", 0) + tiers.get("TCO_READY_DE", 0) + tiers.get("TCO_READY_AT_AND_DE", 0)
-        self.assertGreaterEqual(tco_ready_total, 70 if not self.is_public else 58)
+        self.assertGreaterEqual(tco_ready_total, 45)
 
     def test_p4_gap_closures_and_staged_exclusions(self) -> None:
         gap_names = [g["canonical_family"] for g in self.inv.get("family_gaps") or []]

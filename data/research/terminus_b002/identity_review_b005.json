@@ -1,0 +1,483 @@
+{
+  "schema_version": "carautopsy.terminus_b005.identity_review_b005.v1",
+  "generated_at": "2026-12-17T20:44:27.257083Z",
+  "operation": "TERMINUS B005",
+  "reviewed": 26,
+  "resolved": 13,
+  "unresolved": 13,
+  "note": "Review of the 26 B002 configurations outside the 11 named conflict groups. Resolution means commercial trim identity is source-backed; none is human-approved or admitted. B002 named 11 remain resolved in identity_resolution_register.json.",
+  "entries": [
+    {
+      "canonical_id": "zeekr.7x.long-range.rwd.bev",
+      "review_status": "IDENTITY_RESOLVED",
+      "reason": "Official Zeekr Austria price list (Stand 30.11.2026/Dez 2026) names exact trims Core/Long Range/Privilege with matching battery/power; commercial identity resolved, generation proposal separate.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S025",
+          "url": "https://cmsimages.carusseldwt.com/cms/downloads/PROD/AT/Zeekr/ZRAT_0000/a1260d07-f448-44b2-b2ee-8433d5262ab7/D_260194_Zeekr_Preislisten%207X_2_1.pdf",
+          "sha256": "acdeaca1e63a80dba2f16b9047d25c0dfa958661f53ee6f5b28d3a103624100d",
+          "retrieved_at": "2026-12-17T20:27:47Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\025.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "zeekr.7x.core.rwd.bev",
+      "review_status": "IDENTITY_RESOLVED",
+      "reason": "Official Zeekr Austria price list (Stand 30.11.2026/Dez 2026) names exact trims Core/Long Range/Privilege with matching battery/power; commercial identity resolved, generation proposal separate.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S025",
+          "url": "https://cmsimages.carusseldwt.com/cms/downloads/PROD/AT/Zeekr/ZRAT_0000/a1260d07-f448-44b2-b2ee-8433d5262ab7/D_260194_Zeekr_Preislisten%207X_2_1.pdf",
+          "sha256": "acdeaca1e63a80dba2f16b9047d25c0dfa958661f53ee6f5b28d3a103624100d",
+          "retrieved_at": "2026-12-17T20:27:47Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\025.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "zeekr.7x.privilege.awd.bev",
+      "review_status": "IDENTITY_RESOLVED",
+      "reason": "Official Zeekr Austria price list (Stand 30.11.2026/Dez 2026) names exact trims Core/Long Range/Privilege with matching battery/power; commercial identity resolved, generation proposal separate.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S025",
+          "url": "https://cmsimages.carusseldwt.com/cms/downloads/PROD/AT/Zeekr/ZRAT_0000/a1260d07-f448-44b2-b2ee-8433d5262ab7/D_260194_Zeekr_Preislisten%207X_2_1.pdf",
+          "sha256": "acdeaca1e63a80dba2f16b9047d25c0dfa958661f53ee6f5b28d3a103624100d",
+          "retrieved_at": "2026-12-17T20:27:47Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\025.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "lucid.gravity.grand-touring.awd.bev",
+      "review_status": "IDENTITY_RESOLVED_NOT_OFFERED_IN_AT",
+      "reason": "German ADAC commercial identity Grand Touring AWD exists; official Lucid de-de pages show no Austrian market offering.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S036",
+          "url": "https://www.lucidmotors.com/de-de/gravity",
+          "sha256": "e71605cb4580a11befa54bfcf2c3ca049a86ab903bab70a9bdcd1f3857d65eb2",
+          "retrieved_at": "2026-12-17T20:28:36Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\036.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S042",
+          "url": "https://lucidmotors.com/de-de",
+          "sha256": "7eb2e807eb8accc61509109d664da213233ff01bacc120241c4300b5a54969cc",
+          "retrieved_at": "2026-12-17T20:30:51Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\042.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+      "review_status": "IDENTITY_UNRESOLVED",
+      "reason": "B002 MY2026 trim/power does not match Denzel-hosted AT MY27 price list; official Volvo AT pages HTTP 403.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S028",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/volvo-es90_preisliste-my27.pdf",
+          "sha256": "617a4b907c0f9093aabfbf92fe0413420a903ed75cdd92af866b04006eed0e84",
+          "retrieved_at": "2026-12-17T20:27:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\028.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+      "review_status": "IDENTITY_UNRESOLVED",
+      "reason": "B002 MY2026 trim/power does not match Denzel-hosted AT MY27 price list; official Volvo AT pages HTTP 403.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S028",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/volvo-es90_preisliste-my27.pdf",
+          "sha256": "617a4b907c0f9093aabfbf92fe0413420a903ed75cdd92af866b04006eed0e84",
+          "retrieved_at": "2026-12-17T20:27:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\028.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "volvo.es90.twin-motor-performance.plus.awd.bev",
+      "review_status": "IDENTITY_UNRESOLVED",
+      "reason": "B002 MY2026 trim/power does not match Denzel-hosted AT MY27 price list; official Volvo AT pages HTTP 403.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S028",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/volvo-es90_preisliste-my27.pdf",
+          "sha256": "617a4b907c0f9093aabfbf92fe0413420a903ed75cdd92af866b04006eed0e84",
+          "retrieved_at": "2026-12-17T20:27:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\028.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "volvo.es90.twin-motor.ultra.awd.bev",
+      "review_status": "IDENTITY_UNRESOLVED",
+      "reason": "B002 MY2026 trim/power does not match Denzel-hosted AT MY27 price list; official Volvo AT pages HTTP 403.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S028",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/volvo-es90_preisliste-my27.pdf",
+          "sha256": "617a4b907c0f9093aabfbf92fe0413420a903ed75cdd92af866b04006eed0e84",
+          "retrieved_at": "2026-12-17T20:27:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\028.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+      "review_status": "IDENTITY_UNRESOLVED",
+      "reason": "AT price lists show Pop only as 44 kWh; 54 kWh gross variants are Icon/La Prima; B002 52.8 kWh Pop has no exact Austrian match.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S039",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/fiat-grande-panda_preisliste_07-2026.pdf",
+          "sha256": "1ba6da643e6b32fbb59e49c8b511d029922ae47d7bfffbcb08f0404c1c37fe9b",
+          "retrieved_at": "2026-12-17T20:30:50Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\039.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S040",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/preisliste_fiat_grande_panda_2026-12-01.pdf",
+          "sha256": "973a2c57cd9375879c854651d6fd17660c7c63a3733e88a103e32d1ed750b492",
+          "retrieved_at": "2026-12-17T20:30:50Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\040.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "nissan.micra.40-kwh.engage.fwd.bev",
+      "review_status": "IDENTITY_RESOLVED",
+      "reason": "B002 official Austrian Nissan price evidence verifies exact Micra trims Engage 40 kWh / Advance 40 kWh / Evolve 52 kWh with matching power; existing B002 at_price_register verified.",
+      "evidence": [],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "nissan.micra.40-kwh.advance.fwd.bev",
+      "review_status": "IDENTITY_RESOLVED",
+      "reason": "B002 official Austrian Nissan price evidence verifies exact Micra trims Engage 40 kWh / Advance 40 kWh / Evolve 52 kWh with matching power; existing B002 at_price_register verified.",
+      "evidence": [],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "nissan.micra.52-kwh.evolve.fwd.bev",
+      "review_status": "IDENTITY_RESOLVED",
+      "reason": "B002 official Austrian Nissan price evidence verifies exact Micra trims Engage 40 kWh / Advance 40 kWh / Evolve 52 kWh with matching power; existing B002 at_price_register verified.",
+      "evidence": [],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
+      "review_status": "IDENTITY_UNRESOLVED",
+      "reason": "B002 trims are German ADAC trims; Austrian Suzuki e Vitara lineup uses clear/shine/flash; exact trim mapping unresolved.",
+      "evidence": [],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+      "review_status": "IDENTITY_UNRESOLVED",
+      "reason": "B002 trims are German ADAC trims; Austrian Suzuki e Vitara lineup uses clear/shine/flash; exact trim mapping unresolved.",
+      "evidence": [],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+      "review_status": "IDENTITY_UNRESOLVED",
+      "reason": "B002 trims are German ADAC trims; Austrian Suzuki e Vitara lineup uses clear/shine/flash; exact trim mapping unresolved.",
+      "evidence": [],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "mazda.6e.258-takumi.rwd.bev",
+      "review_status": "IDENTITY_UNRESOLVED",
+      "reason": "Official Mazda AT configurator is MY2027 with different trim/power/price; B002 MY2026 258/245 kW rows do not match exact model year.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S047",
+          "url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/",
+          "sha256": "b7b5388be7f783788d924d57c3e11a63f61142f933a914eaaacff4b16fd9190e",
+          "retrieved_at": "2026-12-17T20:33:58Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\047.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+      "review_status": "IDENTITY_UNRESOLVED",
+      "reason": "Official Mazda AT configurator is MY2027 with different trim/power/price; B002 MY2026 258/245 kW rows do not match exact model year.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S047",
+          "url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/",
+          "sha256": "b7b5388be7f783788d924d57c3e11a63f61142f933a914eaaacff4b16fd9190e",
+          "retrieved_at": "2026-12-17T20:33:58Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\047.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "mazda.6e.258-homura-plus.rwd.bev",
+      "review_status": "IDENTITY_UNRESOLVED",
+      "reason": "Official Mazda AT configurator is MY2027 with different trim/power/price; B002 MY2026 258/245 kW rows do not match exact model year.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S047",
+          "url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/",
+          "sha256": "b7b5388be7f783788d924d57c3e11a63f61142f933a914eaaacff4b16fd9190e",
+          "retrieved_at": "2026-12-17T20:33:58Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\047.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
+      "review_status": "IDENTITY_RESOLVED",
+      "reason": "Official Toyota Austria price list verifies TEAMPLAYER 61 kWh FWD 128/174; matches B002 Teamplayer 61 kWh.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B002-S039",
+          "url": "https://localform.toyota.at/pdf/pricelist/urban-cruiser.pdf#page=2",
+          "sha256": "7b9cf8fbc81a68b58c3478eb0c393e80b8d29243f4b4b42b43dccd4f36ba92e9",
+          "retrieved_at": "2026-12-17T19:43:17Z"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+      "review_status": "IDENTITY_RESOLVED_NOT_OFFERED_IN_AT",
+      "reason": "German ADAC market identity exists, but official Hyundai Austria July 2026 price list lists only Smart Line / Comfort Line / Cross Line; this trim is not offered in Austria.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S017",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+          "retrieved_at": "2026-12-17T20:25:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\017.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S018",
+          "url": "https://www.hyundai.at/inster/preise",
+          "sha256": "66930192a8674e346d16e7ae124e5e99efc9a1b43f2f796ab55e4a51a4d4e21f",
+          "retrieved_at": "2026-12-17T20:25:49Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\018.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+      "review_status": "IDENTITY_RESOLVED_NOT_OFFERED_IN_AT",
+      "reason": "German ADAC market identity exists, but official Hyundai Austria July 2026 price list lists only Smart Line / Comfort Line / Cross Line; this trim is not offered in Austria.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S017",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+          "retrieved_at": "2026-12-17T20:25:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\017.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S018",
+          "url": "https://www.hyundai.at/inster/preise",
+          "sha256": "66930192a8674e346d16e7ae124e5e99efc9a1b43f2f796ab55e4a51a4d4e21f",
+          "retrieved_at": "2026-12-17T20:25:49Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\018.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.cross.fwd.bev",
+      "review_status": "IDENTITY_RESOLVED_TRIM_ALIAS",
+      "reason": "Official Hyundai Austria July 2026 list CROSS LINE 49 kWh 84.5/115 kW matches B002 Cross 49 kWh 85 kW; AT alias Cross Line.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S017",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+          "retrieved_at": "2026-12-17T20:25:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\017.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S018",
+          "url": "https://www.hyundai.at/inster/preise",
+          "sha256": "66930192a8674e346d16e7ae124e5e99efc9a1b43f2f796ab55e4a51a4d4e21f",
+          "retrieved_at": "2026-12-17T20:25:49Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\018.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+      "review_status": "IDENTITY_RESOLVED_NOT_OFFERED_IN_AT",
+      "reason": "German ADAC market identity exists, but official Hyundai Austria July 2026 price list lists only Smart Line / Comfort Line / Cross Line; this trim is not offered in Austria.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S017",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+          "retrieved_at": "2026-12-17T20:25:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\017.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S018",
+          "url": "https://www.hyundai.at/inster/preise",
+          "sha256": "66930192a8674e346d16e7ae124e5e99efc9a1b43f2f796ab55e4a51a4d4e21f",
+          "retrieved_at": "2026-12-17T20:25:49Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\018.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+      "review_status": "IDENTITY_RESOLVED_NOT_OFFERED_IN_AT",
+      "reason": "German ADAC market identity exists, but official Hyundai Austria July 2026 price list lists only Smart Line / Comfort Line / Cross Line; this trim is not offered in Austria.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S017",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+          "retrieved_at": "2026-12-17T20:25:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\017.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S018",
+          "url": "https://www.hyundai.at/inster/preise",
+          "sha256": "66930192a8674e346d16e7ae124e5e99efc9a1b43f2f796ab55e4a51a4d4e21f",
+          "retrieved_at": "2026-12-17T20:25:49Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\018.bin"
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "opel.frontera-electric.gs.fwd.bev",
+      "review_status": "IDENTITY_UNRESOLVED",
+      "reason": "Official opel.at bytes blocked (403), Denzel old PDF 404; exact AT identity/source cannot be verified.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S020",
+          "url": "https://www.opel.at/fahrzeuge/frontera/frontera/uebersicht.html",
+          "sha256": "2b4159e37f2ef31e094c175d1a63806a92d18e246767b920ea44290ddc625250",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S034",
+          "url": "https://www.opel.at/angebote/angebote-privatkunden/opel-frontera-elektro.html",
+          "sha256": "6e682b30bd8cfec5f4590ae7836b7ea41482ca9829f1c3204257cd8ccb92861c",
+          "retrieved_at": "2026-12-17T20:28:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S035",
+          "url": "https://www.opel.at/angebote/opel-frontera.html",
+          "sha256": "f097351ab47b55f2403adacb4a2c3a0c7aa2ed5d23d0af24dce70f871eee1184",
+          "retrieved_at": "2026-12-17T20:28:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S043",
+          "url": "https://www.opel.at/hub/datasheet/frontera-my26-at.html",
+          "sha256": "e9036791551825cb4de4bec8422df68c5364527ae9e2cd984a9a7a255ea38dce",
+          "retrieved_at": "2026-12-17T20:30:51Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S045",
+          "url": "https://www.denzel.at/sites/denzel.at/files/downloads/opel-frontera-preisliste-myb0-07-01072025_0.pdf",
+          "sha256": "597648985989fd367587c65a930adbd31e75cba22e56b7861f152c20a7c34028",
+          "retrieved_at": "2026-12-17T20:33:12Z",
+          "status": 404,
+          "local_restricted_archive_path": null
+        }
+      ],
+      "human_approved": false
+    },
+    {
+      "canonical_id": "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+      "review_status": "IDENTITY_UNRESOLVED",
+      "reason": "Official BMW AT price list timeout; B002 trim 50 M Sportpaket xDrive not verified against AT naming.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S019",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX3.pdf",
+          "sha256": null,
+          "retrieved_at": "2026-12-17T20:25:50Z",
+          "status": null,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S033",
+          "url": "https://www.bmw.at/de/all-models/x-series/ix3/bmw-ix3.html",
+          "sha256": null,
+          "retrieved_at": "2026-12-17T20:27:50Z",
+          "status": null,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S044",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX3.pdf.asset.1793785381451.pdf",
+          "sha256": null,
+          "retrieved_at": "2026-12-17T20:30:51Z",
+          "status": null,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S046",
+          "url": "https://www.bmw.at/de/topics/details/pricelist-brochure-download.html",
+          "sha256": null,
+          "retrieved_at": "2026-12-17T20:33:13Z",
+          "status": null,
+          "local_restricted_archive_path": null
+        }
+      ],
+      "human_approved": false
+    }
+  ]
+}

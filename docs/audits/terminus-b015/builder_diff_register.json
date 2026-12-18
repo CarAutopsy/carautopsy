@@ -1,0 +1,540 @@
+{
+  "operation": "TERMINUS B015",
+  "capture_method": "scripts/consolidate_vehicle_inventory.py executed with ledger_admission.preflight temporarily replaced by an in-memory capture (no files written), then the captured inventory compared against the committed data/inventory/consolidated_vehicle_inventory.json at 2509e0d1. No committed SQLite output or generated JSON was used as builder input.",
+  "initial_difference_summary": {
+    "builder_generated_configurations": 1305,
+    "committed_configurations": 1353,
+    "committed_only_configurations": 55,
+    "builder_only_configurations": 7,
+    "common_configurations": 1298,
+    "common_configurations_differing": 296,
+    "fields_differing_across_common_configs": {
+      "completeness_score": 52,
+      "market_observations": 1,
+      "quarantine_notices": 1,
+      "spec_assertions": 1,
+      "spec_provenance": 1,
+      "specs": 1
+    }
+  },
+  "committed_only_ids": [
+    "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+    "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+    "hyundai.inster.42-kwh.trend.fwd.bev",
+    "hyundai.inster.49-kwh.cross.fwd.bev",
+    "hyundai.inster.49-kwh.lounge.fwd.bev",
+    "hyundai.inster.49-kwh.prime.fwd.bev",
+    "hyundai.inster.49-kwh.trend.fwd.bev",
+    "kia.ev3.81-4-kwh-awd-earth.bev",
+    "kia.ev3.81-4-kwh-awd-gt-line.bev",
+    "kia.ev3.81-4-kwh-awd-gt.bev",
+    "kia.ev3.81-4-kwh-earth.bev",
+    "kia.ev3.81-4-kwh-gt-line.bev",
+    "kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev",
+    "kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev",
+    "kia.ev4.hb.58-3-kwh-fwd-150-kw-air.hatchback.my2027.bev",
+    "kia.ev4.hb.81-4-kwh-awd-195-kw-earth.hatchback.my2027.bev",
+    "kia.ev4.hb.81-4-kwh-fwd-150-kw-air.hatchback.my2027.bev",
+    "kia.ev5.ov.81-4-kwh-awd-195-kw-air.suv.my2026.bev",
+    "kia.ev5.ov.81-4-kwh-fwd-158-kw-air.suv.my2026.bev",
+    "kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+    "kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+    "kia.ev9.mv1.76-1-kwh-rwd-160-kw-air.suv.my2026.bev",
+    "kia.ev9.mv1.99-8-kwh-awd-283-kw-earth.suv.my2026.bev",
+    "kia.ev9.mv1.99-8-kwh-awd-374-kw-gt.suv.my2026.bev",
+    "kia.ev9.mv1.99-8-kwh-rwd-150-kw-air.suv.my2026.bev",
+    "lucid.gravity.grand-touring.awd.bev",
+    "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+    "mazda.6e.258-homura-plus.rwd.bev",
+    "mazda.6e.258-takumi.rwd.bev",
+    "nissan.micra.40-kwh.advance.fwd.bev",
+    "nissan.micra.40-kwh.engage.fwd.bev",
+    "nissan.micra.52-kwh.evolve.fwd.bev",
+    "opel.frontera-electric.gs.fwd.bev",
+    "renault.r4-e-tech.52-kwh.advance.bev",
+    "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev",
+    "smart.5.brabus.awd.bev",
+    "smart.5.premium-awd.awd.bev",
+    "smart.5.premium.rwd.bev",
+    "smart.5.pro-plus-black-collection.rwd.bev",
+    "smart.5.pro-plus.rwd.bev",
+    "smart.5.pro.rwd.bev",
+    "suzuki.e-vitara.49-kwh.club.fwd.bev",
+    "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+    "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+    "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
+    "volkswagen.id-polo.37-kwh.life.fwd.bev",
+    "volkswagen.id-polo.52-kwh.life.fwd.bev",
+    "volkswagen.id-polo.52-kwh.style.fwd.bev",
+    "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+    "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+    "volvo.es90.twin-motor-performance.plus.awd.bev",
+    "volvo.es90.twin-motor.ultra.awd.bev",
+    "zeekr.7x.core.rwd.bev",
+    "zeekr.7x.long-range.rwd.bev",
+    "zeekr.7x.privilege.awd.bev"
+  ],
+  "builder_only_ids": [
+    "bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev",
+    "bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.allrad-xdrive.bev",
+    "kia.ev3.58-3-kwh-air.unknown",
+    "kia.ev3.81-4-kwh-air.unknown",
+    "kia.ev3.standard.bev",
+    "kia.ev3.standard.unknown",
+    "kia.ev3.sv1.long-range-fwd.my2025.bev"
+  ],
+  "patched_configs": [
+    {
+      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "byd.atto-2.active.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "byd.atto-2.standard.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "byd.atto-3.ev-design.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "byd.tang.standard.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "ford.e-tourneo-courier-v769-m1-passenger.standard.fwd.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "ford.e-tourneo-courier.v769.active-bev-100-kw.fwd.my2026.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "ford.e-tourneo-courier.v769.titanium-bev-100-kw.fwd.my2026.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "ford.e-tourneo-custom-v710-m1-passenger-up-to-9-seats.standard.rwd.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev",
+      "fields": [
+        "market_observations"
+      ]
+    },
+    {
+      "config_id": "kgm.torres-evx.73-4-kwh-fwd.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "kia.ev3.sv.air-standard-range.suv.my2027.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "kia.ev4.hb.58-3-kwh-fwd-150-kw-air.hatchback.my2027.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "kia.ev4.hb.81-4-kwh-awd-195-kw-earth.hatchback.my2027.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "kia.ev4.hb.81-4-kwh-fwd-150-kw-air.hatchback.my2027.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "kia.ev5.ov.81-4-kwh-fwd-158-kw-air.suv.my2026.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+      "fields": [
+        "quarantine_notices",
+        "spec_assertions",
+        "spec_provenance",
+        "specs"
+      ]
+    },
+    {
+      "config_id": "kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "lotus.eletre-900-my2025-2026.standard.awd.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.glb-electric-200-250-350-4matic-replaces-eqb.glb-200-elektrisch.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "peugeot.3008.e-dual-motor-320-awd.my2024.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "peugeot.3008.e-electric-210-allure-gt.my2024.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "peugeot.3008.e-long-range-230.my2024.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "renault.r5.5-e-tech-electric-150-ps-comfort-range-techno.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "renault.r5.electric-150-comfort-range-52-kwh-techno.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "renault.twingo-e-tech-electric-80-urban-range.standard.fwd.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "skoda.elroq-85-77-kwh-net-210-kw-max-89-kw-30-min-my2026.standard.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "skoda.elroq.gen1-2024.50.rwd.suv.my2024.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.gen1-2021.85.rwd.suv.my2023.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.gen1-2021.85x.awd.suv.my2023.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.gen1-2021.rs.awd.suv.my2022.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "skoda.enyaq.85-rwd.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "skoda.enyaq.85x-awd.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "skoda.enyaq.gen1-2021.60.rwd.suv.my2021.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "skoda.enyaq.gen1-2021.85.rwd.suv.my2023.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "skoda.enyaq.gen1-2021.85x.awd.suv.my2023.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "skoda.enyaq.gen1-2021.rs.awd.suv.my2022.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "tesla.model-3.highland.long-range-awd.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "tesla.model-3.highland.long-range-rwd.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "tesla.model-3.highland.performance.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.my2026.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-7.id-7-pro.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    },
+    {
+      "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "fields": [
+        "completeness_score"
+      ]
+    }
+  ],
+  "resolution": {
+    "mechanism": "Versioned deterministic correction rules in data/inventory/terminus_builder_corrections.json, applied by scripts/terminus_corrections.py from scripts/consolidate_vehicle_inventory.py after native enrichments and ROSETTA identifier linking, before completeness scoring, summary counts and admission preflight.",
+    "rule_counts": {
+      "add_config": 55,
+      "remove_config": 7,
+      "patch_config": 301
+    },
+    "rules_total": 363,
+    "patched_configs_with_rule": 54,
+    "provenance_wave_mentions": {
+      "R-INT-030": 41,
+      "R-INT-041": 38,
+      "R-INT-081": 30,
+      "R-INT-055": 27,
+      "R-INT-075": 22,
+      "R-INT-032": 22,
+      "R-INT-090": 20,
+      "R-INT-086": 20,
+      "R-INT-010": 20,
+      "R-INT-092": 18,
+      "R-INT-089": 18,
+      "R-INT-079": 16,
+      "R-INT-094": 15,
+      "R-INT-074": 15,
+      "R-INT-076": 15,
+      "R-INT-085": 14,
+      "B011-STATUTORY-BOUNDARY": 14,
+      "R-INT-083": 13,
+      "R-INT-093": 13,
+      "R-INT-063": 13,
+      "R-INT-080": 13,
+      "R-INT-078": 12,
+      "R-INT-088": 12,
+      "R-INT-082": 12,
+      "R-INT-091": 11,
+      "R-INT-108": 10,
+      "R-INT-067": 10,
+      "R-INT-107": 10,
+      "R-INT-060": 10,
+      "R-INT-095": 10,
+      "R-INT-031": 10,
+      "R-INT-087": 10,
+      "R-INT-084": 10,
+      "R-INT-023": 9,
+      "R-INT-057": 9,
+      "R-INT-018": 9,
+      "R-INT-036": 9,
+      "R-INT-035": 9,
+      "R-INT-037": 9,
+      "R-INT-102": 8,
+      "R-INT-039": 8,
+      "R-INT-058": 8,
+      "R-INT-038": 8,
+      "R-INT-026": 7,
+      "R-INT-077": 7,
+      "R-INT-028": 7,
+      "R-INT-042": 7,
+      "R-INT-059": 7,
+      "R-INT-062": 6,
+      "R-INT-029": 6,
+      "R-INT-040": 6,
+      "R-INT-047": 6,
+      "R-INT-109": 6,
+      "R-INT-025": 5,
+      "R-INT-019": 5,
+      "R-INT-043": 5,
+      "R-INT-069": 5,
+      "R-INT-020": 5,
+      "R-INT-046": 5,
+      "R-INT-068": 5,
+      "R-INT-034": 5,
+      "R-INT-061": 4,
+      "R-INT-056": 4,
+      "R-INT-073": 4,
+      "R-INT-044": 4,
+      "TERMINUS-B011-STATUTORY-BOUNDARY": 4,
+      "R-INT-033": 4,
+      "R-INT-027": 3,
+      "R-INT-049": 3,
+      "R-INT-072": 3,
+      "R-INT-064": 3,
+      "TERMINUS-B005-S008": 3,
+      "R-INT-021": 2,
+      "R-INT-050": 2,
+      "R-INT-054": 2,
+      "R-INT-048": 2,
+      "R-INT-051": 2,
+      "R-INT-052": 2,
+      "R-INT-065": 2,
+      "R-INT-045": 2,
+      "R-INT-053": 2,
+      "R-INT-022": 1,
+      "R-INT-024": 1,
+      "R-INT-105": 1,
+      "TERMINUS-B005-S005": 1
+    },
+    "excluded_from_patches": {
+      "completeness_score": "Recomputed by the builder formula after corrections (compute_completeness_score). 52 configs had stale committed scores (e.g. bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev 50 -> 100); the score is derived, never a stored source value."
+    },
+    "explicit_owner_ordered_fixes": [
+      {
+        "rule_ids": [
+          "B015-FIX-FORD-001",
+          "B015-FIX-FORD-002",
+          "B015-FIX-FORD-003",
+          "B015-FIX-FORD-004"
+        ],
+        "source": "B015 task 2; tests/test_r_int_017_intake.py:130",
+        "summary": "DE offers cross-bound onto AT20250901/MY27.25 Ford Explorer configs removed (4 configs). Legitimate MY27.75 ladder prices untouched."
+      },
+      {
+        "rule_ids": [
+          "B015-FIX-KIA-001"
+        ],
+        "source": "B015 task 3; tests/test_r_int_017_intake.py:145",
+        "summary": "Kia EV6 GT-Line 81 kW continuous power removed from accepted specs; research observation preserved in quarantine notice; sibling Air 42 kW remains null."
+      }
+    ]
+  },
+  "final_difference_summary": {
+    "configurations": "1353 == 1353, ID sets equal",
+    "json": "byte-identical between two isolated rebuilds and the committed candidate (sha256 acfe048802f64b56bb36a2a2e312122a2cf1f34ce8e956e60896318aa101bf3f)",
+    "sqlite": "semantically identical (de7fa24cf85afc19e2c39d355eeb090f1632bcc2b6da2f12e2c53f3b5eef102a); file bytes differ only by ingestion_runs timestamp",
+    "unexplained_semantic_differences": 0
+  }
+}

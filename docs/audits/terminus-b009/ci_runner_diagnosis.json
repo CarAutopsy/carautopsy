@@ -1,0 +1,10 @@
+{
+  "workflows": [
+    "Validate Catalog",
+    "Repository Audit",
+    "Web Build"
+  ],
+  "status_at_b006": "queued",
+  "cause": "runner availability not independently verified",
+  "local_equivalent": "unittest discover + web node --test"
+}

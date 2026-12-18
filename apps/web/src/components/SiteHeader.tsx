@@ -41,9 +41,8 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <div
-            className="inline-flex items-center rounded-md border border-slate-300 bg-white/80 p-0.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-900/80"
-            role="group"
+          <fieldset
+            className="inline-flex items-center rounded-md border border-slate-300 bg-white/80 p-0.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-900/80 m-0 min-w-0"
             aria-label="Language"
           >
             <button
@@ -70,7 +69,7 @@ export function SiteHeader() {
             >
               EN
             </button>
-          </div>
+          </fieldset>
           <details className="mobile-nav">
             <summary>{lang === "de" ? "Menü" : "Menu"}</summary>
             <nav aria-label="Mobile navigation">

@@ -1,0 +1,22 @@
+{
+  "failures": [
+    {
+      "test": "test_r_int_016_intake",
+      "location": "tests/test_r_int_016_intake.py:103",
+      "status": "pre-existing"
+    },
+    {
+      "test": "test_r_int_017_intake",
+      "location": "tests/test_r_int_017_intake.py:172",
+      "status": "pre-existing"
+    },
+    {
+      "test": "test_audit_inventory_quality",
+      "status": "pre-existing/environmental"
+    },
+    {
+      "test": "test_consolidated_inventory parity",
+      "status": "pre-existing"
+    }
+  ]
+}

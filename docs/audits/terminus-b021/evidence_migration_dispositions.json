@@ -1,0 +1,534 @@
+{
+  "operation": "TERMINUS B021 task 4",
+  "agent": "OpenCode 2",
+  "migration_system": {
+    "module": "scripts/evidence_migration.py",
+    "version": 1,
+    "fingerprint": "32031b3ce93c08feaa8af6c3ee1d153363191f97b9ed10825f938404a98e5ffb",
+    "migrations": [
+      {
+        "id": "M01-PRESERVE-SOURCE-LABELS",
+        "description": "Copy legacy labels (source_price_basis_label, legacy assertion source_kind) into preserved fields; never overwrite them."
+      },
+      {
+        "id": "M02-EXPLICIT-UNREVIEWED-STATUS",
+        "description": "Missing value_status -> 'UNREVIEWED'. Existing statuses are kept except 'VERIFIED' without a review digest, which becomes 'OWNER_DECISION_REQUIRED'."
+      },
+      {
+        "id": "M03-DATE-PRECISION",
+        "description": "ISO day -> DAY and effective_date=price_date; YYYY-MM -> MONTH with effective_date None; absent -> UNKNOWN."
+      },
+      {
+        "id": "M04-NO-MARKET-INFERENCE",
+        "description": "source_market copied only from the record itself; never from the offer market."
+      },
+      {
+        "id": "M05-NORMALIZE-VALUES",
+        "description": "original_value kept; normalized_value = parsed numeric value; unit explicit."
+      },
+      {
+        "id": "M06-VARIANT-IDENTITY",
+        "description": "variant_identity = config_id (assertions) or config_id + market (offers)."
+      },
+      {
+        "id": "M07-EVIDENCE-CLASS",
+        "description": "evidence_class derived only from what the record declares (LEGACY_UNVERIFIED / DECLARED_VERIFIED / RESEARCH_ONLY / PROMOTIONAL)."
+      },
+      {
+        "id": "M08-REVIEW-BINDING",
+        "description": "review_status/review_digest carried only if a digest-bound approval exists in the approval register; otherwise PENDING/None."
+      }
+    ],
+    "status_enum": [
+      "UNREVIEWED",
+      "VERIFIED",
+      "APPROXIMATE",
+      "RESEARCH_ONLY",
+      "REJECTED",
+      "OWNER_DECISION_REQUIRED"
+    ],
+    "mode": "SHADOW_ONLY (not written to production inventory)"
+  },
+  "shadow_application": {
+    "configs": 45,
+    "pairs": 89,
+    "idempotent": true,
+    "validation_violations": {
+      "continuous power without 30-min basis": 40
+    },
+    "preserved_field_occurrences": {
+      "source_id": 431,
+      "source_url": 74,
+      "date_precision": 431,
+      "value_status": 431,
+      "original_value": 431,
+      "normalized_value": 431,
+      "unit": 114,
+      "measurement_basis": 114,
+      "variant_identity": 431,
+      "evidence_class": 431,
+      "review_status": 431,
+      "effective_date": 28,
+      "source_kind": 317
+    }
+  },
+  "repair_dispositions": [
+    {
+      "repair": "REPAIR-01-PRICE-BASIS-VOCABULARY",
+      "disposition": "PROPOSED_POLICY",
+      "implemented": "Original basis labels preserved (source_price_basis_label/measurement_basis); no label mapped to uvp_gross/bdp_gross.",
+      "blocked_by": "Document verification of each offer as non-promotional gross OEM/ADAC list price."
+    },
+    {
+      "repair": "REPAIR-02-OFFER-METADATA-BACKFILL",
+      "disposition": "PARTIAL_SAFE",
+      "implemented": "Existing metadata preserved and organized; missing value_status recorded as UNREVIEWED; dates recorded with precision and no invented effective date.",
+      "blocked_by": "source_kind/source_market/ISO-day/URL backfill requires the archived source document review."
+    },
+    {
+      "repair": "REPAIR-03-MULTI-OFFER-RESOLUTION",
+      "disposition": "PROPOSED_POLICY",
+      "implemented": "All 25 multi-offer pairs and 9 value conflicts preserved; nothing deleted, merged or averaged.",
+      "blocked_by": "Active-offer rule is an owner policy choice (REPAIR-10)."
+    },
+    {
+      "repair": "REPAIR-04-SPEC-ASSERTION-EVIDENCE",
+      "disposition": "PARTIAL_SAFE",
+      "implemented": "Assertions preserved; no VERIFIED assigned without a digest-bound review; rejected evidence fails closed in the adapter.",
+      "blocked_by": "source_url/value_status/basis require source review."
+    },
+    {
+      "repair": "REPAIR-05-TECHNICAL-FIELD-COMPLETION",
+      "disposition": "BLOCKED_EXTERNAL",
+      "implemented": "Missing fields enumerated per pair in the census; 19 acquisition drafts remain unsent.",
+      "blocked_by": "Official manufacturer/importer documents."
+    },
+    {
+      "repair": "REPAIR-06-MARKET-SCOPE-AND-IDENTITY",
+      "disposition": "PROPOSED_OWNER_DECISION",
+      "implemented": "6 AT-not-offered configurations classified with evidence; 13 unresolved identities listed individually.",
+      "blocked_by": "Owner approval of DE-only scope and identity evidence."
+    },
+    {
+      "repair": "REPAIR-07-HUMAN-REVIEW-BINDING",
+      "disposition": "NOT_PERFORMED",
+      "implemented": "Nothing.",
+      "blocked_by": "Independent human reviewer; no approval manufactured."
+    },
+    {
+      "repair": "REPAIR-08-SQLITE-PROVENANCE-PARITY",
+      "disposition": "IMPLEMENTED_SHADOW",
+      "implemented": "scripts/sqlite_provenance_migration.py: additive columns + projection + round-trip (843 metadata values preserved, parity true, 0 mismatch; 263 ambiguous duplicate rows documented).",
+      "blocked_by": "Owner policy to apply the schema migration to the production DB."
+    },
+    {
+      "repair": "REPAIR-09-LEGACY-CATALOG-PROVENANCE-REUSE",
+      "disposition": "SHADOW_ONLY",
+      "implemented": "Investigated the 8 secondary JSON-projection findings; upstream catalog metadata identified.",
+      "blocked_by": "Rights/evidence review of RESEARCH_ONLY catalog sources."
+    },
+    {
+      "repair": "REPAIR-10-POLICY-GAPS",
+      "disposition": "OPEN_OWNER_POLICY",
+      "implemented": "Undefined policies enumerated in owner_policy_dependencies.json.",
+      "blocked_by": "Owner decisions."
+    }
+  ],
+  "shadow_pairs": [
+    {
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "offers": 2,
+      "assertions": 8,
+      "validation_violations": [
+        "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+      "offers": 2,
+      "assertions": 5,
+      "validation_violations": [],
+      "migration_version": 1
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+      "offers": 2,
+      "assertions": 5,
+      "validation_violations": [],
+      "migration_version": 1
+    },
+    {
+      "config_id": "dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev",
+      "offers": 4,
+      "assertions": 16,
+      "validation_violations": [
+        "dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev",
+      "offers": 4,
+      "assertions": 16,
+      "validation_violations": [
+        "dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "fiat.grande-panda.elektro.my2026.bev",
+      "offers": 2,
+      "assertions": 4,
+      "validation_violations": [
+        "fiat.grande-panda.elektro.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev",
+      "offers": 2,
+      "assertions": 3,
+      "validation_violations": [
+        "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev",
+      "offers": 2,
+      "assertions": 3,
+      "validation_violations": [
+        "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
+      "offers": 2,
+      "assertions": 3,
+      "validation_violations": [
+        "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev",
+      "offers": 2,
+      "assertions": 3,
+      "validation_violations": [
+        "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
+      "offers": 2,
+      "assertions": 3,
+      "validation_violations": [
+        "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "leapmotor.b05.life.rwd.my2026.bev",
+      "offers": 3,
+      "assertions": 7,
+      "validation_violations": [
+        "leapmotor.b05.life.rwd.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev",
+      "offers": 2,
+      "assertions": 6,
+      "validation_violations": [
+        "leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev",
+      "offers": 2,
+      "assertions": 6,
+      "validation_violations": [
+        "leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "mg.mg3.zp22-2025-2026.1-5-petrol-5mt-85-kw.fwd.hatchback.my2026.ice",
+      "offers": 1,
+      "assertions": 4,
+      "validation_violations": [],
+      "migration_version": 1
+    },
+    {
+      "config_id": "nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
+      "offers": 2,
+      "assertions": 4,
+      "validation_violations": [
+        "nissan.leaf.gen3-2026.engage.fwd.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
+      "offers": 3,
+      "assertions": 9,
+      "validation_violations": [
+        "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "offers": 3,
+      "assertions": 9,
+      "validation_violations": [
+        "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "offers": 3,
+      "assertions": 9,
+      "validation_violations": [
+        "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev",
+      "offers": 3,
+      "assertions": 9,
+      "validation_violations": [
+        "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "offers": 3,
+      "assertions": 7,
+      "validation_violations": [],
+      "migration_version": 1
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
+      "offers": 3,
+      "assertions": 5,
+      "validation_violations": [],
+      "migration_version": 1
+    },
+    {
+      "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "offers": 3,
+      "assertions": 9,
+      "validation_violations": [
+        "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev",
+      "offers": 3,
+      "assertions": 8,
+      "validation_violations": [
+        "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
+      "offers": 3,
+      "assertions": 8,
+      "validation_violations": [
+        "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
+      "offers": 3,
+      "assertions": 9,
+      "validation_violations": [
+        "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev",
+      "offers": 3,
+      "assertions": 8,
+      "validation_violations": [
+        "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
+      "offers": 3,
+      "assertions": 7,
+      "validation_violations": [
+        "renault.scenic.i.iconic-220-long-range.suv.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
+      "offers": 2,
+      "assertions": 5,
+      "validation_violations": [
+        "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
+      "offers": 2,
+      "assertions": 5,
+      "validation_violations": [
+        "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+      "offers": 2,
+      "assertions": 5,
+      "validation_violations": [
+        "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+      "offers": 3,
+      "assertions": 6,
+      "validation_violations": [
+        "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+      "offers": 3,
+      "assertions": 6,
+      "validation_violations": [
+        "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+      "offers": 3,
+      "assertions": 8,
+      "validation_violations": [
+        "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "smart.3.pro.rwd.my2026.bev",
+      "offers": 3,
+      "assertions": 7,
+      "validation_violations": [
+        "smart.3.pro.rwd.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "smart.5.brabus.awd.my2026.bev",
+      "offers": 2,
+      "assertions": 7,
+      "validation_violations": [
+        "smart.5.brabus.awd.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "smart.5.premium.rwd.my2026.bev",
+      "offers": 2,
+      "assertions": 7,
+      "validation_violations": [
+        "smart.5.premium.rwd.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "smart.5.pulse.awd.my2026.bev",
+      "offers": 3,
+      "assertions": 7,
+      "validation_violations": [
+        "smart.5.pulse.awd.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev",
+      "offers": 3,
+      "assertions": 5,
+      "validation_violations": [
+        "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev",
+      "offers": 3,
+      "assertions": 5,
+      "validation_violations": [
+        "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+      "offers": 2,
+      "assertions": 9,
+      "validation_violations": [
+        "tesla.model-y.juniper.long-range-awd.my2025.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+      "offers": 2,
+      "assertions": 9,
+      "validation_violations": [
+        "tesla.model-y.juniper.long-range-rwd.my2025.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+      "offers": 2,
+      "assertions": 11,
+      "validation_violations": [
+        "tesla.model-y.juniper.performance.awd.my2025.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+      "offers": 3,
+      "assertions": 14,
+      "validation_violations": [
+        "tesla.model-y.juniper.standard-rwd.my2025.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    },
+    {
+      "config_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+      "offers": 2,
+      "assertions": 8,
+      "validation_violations": [
+        "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev: continuous power without 30-min basis"
+      ],
+      "migration_version": 1
+    }
+  ]
+}

@@ -1,0 +1,611 @@
+{
+ "schema_version": "carautopsy.terminus_b002.identity_resolution_register.v1",
+ "generated_at": "2026-12-17T19:55:00Z",
+ "named_conflict_configurations": 11,
+ "resolved_configurations": 11,
+ "other_configurations_status": "26 B002 configurations not part of named conflict groups remain UNRESOLVED for admission because generation is null in ledger and identity_status remains UNRESOLVED_OBSERVATION pending human review. ADAC exact variant pages retrieved for all 26.",
+ "entries": [
+  {
+   "canonical_id": "renault.r4-e-tech.52-kwh.advance.bev",
+   "manufacturer": "Renault",
+   "model": "4 E-Tech Electric",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "Advance",
+   "drivetrain": "RWD",
+   "motor_power_kw": {
+    "peak": 110,
+    "continuous_30min": 78,
+    "ps": 150
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 52,
+    "chemistry": null
+   },
+   "model_year": 2026,
+   "market": "DE (ADAC); AT price list also verified",
+   "identity_status": "RESOLVED",
+   "wltp_combined_kwh_100km": {
+    "source_value": 14.9,
+    "single_or_range": "single value on ADAC exact-variant page",
+    "previous_ledger_value": 14.8,
+    "proposed_correction": 14.9,
+    "wheel_size": "195/60 R18",
+    "equipment_explanation": "Iconic plein sud adds electric canvas roof and has higher EU mass/CwA, explaining higher WLTP; do not average."
+   },
+   "cross_source_values_not_averaged": [
+    "ADAC current DE exact variant page: 14.9 kWh/100km",
+    "Renault DE price list 14.04.2026 weighted combined: 15.7 (range 15.9) for Iconic plein sud / 15.x for Advance",
+    "Renault AT price list Datenstand 16.10.2026: 15.1 kWh/100km (52 kWh column)",
+    "Renault global press 07.10.2026: 14.4 standard / 14.9 plein sud (different cycle revision)"
+   ],
+   "availability": "Commercially offered; DE and AT official price lists retrieved.",
+   "supporting_evidence": [
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/348051/",
+     "sha256": "75c8ed50b99734f6951f7544521aee14c88d9b38719a792c7187cbaaf2cfb3ec",
+     "retrieved_at": "2026-12-17T19:43:00Z",
+     "status": 200
+    },
+    {
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+     "sha256": "8afb0ed6b9c58f84f57886488c8c7e05763b5cc41a36765a78eec4f9697f2d1a",
+     "retrieved_at": "2026-12-17T19:44:05Z",
+     "status": 200
+    },
+    {
+     "url": "https://presse.renault.de/download?n=Preise%2C%20Ausstattungen%20und%20technische%20Daten%20Renault%204%2004.2026&picid=261955",
+     "sha256": "35889eef4d57e900a5d4641181dd7050aa46efe88d3ea538d25f05483f0ca22b",
+     "retrieved_at": "2026-12-17T19:48:59Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.renault.com/renault-4-e-tech-electric-continuous-improvements-for-customers?lang=eng",
+     "sha256": "c35153cd0333ddcd76ec6625b0c3b90ff14b9ea971b69f0b7c844b03ff97e6f5",
+     "retrieved_at": "2026-12-17T19:49:00Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.renault.at/1026/article/2860",
+     "sha256": "804946ed60790573c20522b25c9e13cedb2a8e9b70738d04475999874f71f6a9",
+     "retrieved_at": "2026-12-17T19:43:00Z",
+     "status": 200
+    }
+   ],
+   "conclusion": "Consumption discrepancy resolved to exact variant and equipment; adopt current ADAC exact-variant values without averaging. Generation field remains null in ledger and must be supplied/human-reviewed."
+  },
+  {
+   "canonical_id": "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev",
+   "manufacturer": "Renault",
+   "model": "4 E-Tech Electric",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "Iconic „plein sud®“",
+   "drivetrain": "RWD",
+   "motor_power_kw": {
+    "peak": 110,
+    "continuous_30min": 78,
+    "ps": 150
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 52,
+    "chemistry": null
+   },
+   "model_year": 2026,
+   "market": "DE (ADAC); AT price list also verified",
+   "identity_status": "RESOLVED",
+   "wltp_combined_kwh_100km": {
+    "source_value": 15.6,
+    "single_or_range": "single value on ADAC exact-variant page",
+    "previous_ledger_value": 14.9,
+    "proposed_correction": 15.6,
+    "wheel_size": "195/60 R18",
+    "equipment_explanation": "Iconic plein sud adds electric canvas roof and has higher EU mass/CwA, explaining higher WLTP; do not average."
+   },
+   "cross_source_values_not_averaged": [
+    "ADAC current DE exact variant page: 15.6 kWh/100km",
+    "Renault DE price list 14.04.2026 weighted combined: 15.7 (range 15.9) for Iconic plein sud / 15.x for Advance",
+    "Renault AT price list Datenstand 16.10.2026: 15.1 kWh/100km (52 kWh column)",
+    "Renault global press 07.10.2026: 14.4 standard / 14.9 plein sud (different cycle revision)"
+   ],
+   "availability": "Commercially offered; DE and AT official price lists retrieved.",
+   "supporting_evidence": [
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/350728/",
+     "sha256": "7d66e3bf13bf7f7288cede0385eb33b9dedfbcd827bb466491590372a946b60a",
+     "retrieved_at": "2026-12-17T19:43:01Z",
+     "status": 200
+    },
+    {
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+     "sha256": "8afb0ed6b9c58f84f57886488c8c7e05763b5cc41a36765a78eec4f9697f2d1a",
+     "retrieved_at": "2026-12-17T19:44:05Z",
+     "status": 200
+    },
+    {
+     "url": "https://presse.renault.de/download?n=Preise%2C%20Ausstattungen%20und%20technische%20Daten%20Renault%204%2004.2026&picid=261955",
+     "sha256": "35889eef4d57e900a5d4641181dd7050aa46efe88d3ea538d25f05483f0ca22b",
+     "retrieved_at": "2026-12-17T19:48:59Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.renault.com/renault-4-e-tech-electric-continuous-improvements-for-customers?lang=eng",
+     "sha256": "c35153cd0333ddcd76ec6625b0c3b90ff14b9ea971b69f0b7c844b03ff97e6f5",
+     "retrieved_at": "2026-12-17T19:49:00Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.renault.at/1026/article/2860",
+     "sha256": "804946ed60790573c20522b25c9e13cedb2a8e9b70738d04475999874f71f6a9",
+     "retrieved_at": "2026-12-17T19:43:00Z",
+     "status": 200
+    }
+   ],
+   "conclusion": "Consumption discrepancy resolved to exact variant and equipment; adopt current ADAC exact-variant values without averaging. Generation field remains null in ledger and must be supplied/human-reviewed."
+  },
+  {
+   "canonical_id": "smart.5.pro.rwd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Pro",
+   "drivetrain": "RWD",
+   "motor_power_kw": {
+    "peak": 250,
+    "continuous_30min": 78
+   },
+   "battery": {
+    "gross_kwh": 76,
+    "usable_kwh": 74.4,
+    "chemistry": "LFP"
+   },
+   "model_year": "2026",
+   "market": "DE / AT",
+   "identity_status": "RESOLVED",
+   "availability_and_architecture": "400 V class; HSN 2320 / AAG",
+   "official_list_price_evidence": "Existing canonical smart.5.pro.rwd.my2026.bev represents the same MY2026 Pro. DE launch 45,900 and ADAC current 45,900 (availability window 04/25-08/26); AT launch 49,000 (08.05.2025). Existing canonical DE price 51,400 conflicts with evidence and matches Pro+ current price; explicit hold SMART_5_PRO_DE_PRICE_CONFLICT remains. Do not substitute ended 45,900 as current.",
+   "duplicate_conclusion": "CONFIRMED_DUPLICATE of smart.5.pro.rwd.my2026.bev; price unresolved",
+   "supporting_evidence": [
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339567/",
+     "sha256": "efca39a1ad6291d78dbb9dd0b4df07e8ee55ec71d2080f8544ffa2dab019340f",
+     "retrieved_at": "2026-12-17T19:43:07Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spanung-erwartet",
+     "sha256": "637bdfc1e7365cccf42a26640817f405dd4f699cee5a9f02074588da78663c80",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spannung-erwartet",
+     "sha256": "cc6bd471ec9c865ef2ed2bcea01a8eac0c9f13402f3c7eb032798aeb55d6acd5",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-DE/260877-mit-spannung-erwartet-smart-5-startet-in-deutschland-und-eroffnet-ein-neues-segment-fur-die-marke",
+     "sha256": "c170ef5098eddc9fc87940ed4984efcdd1131287f193b7a5b526e8e8a32bc7c0",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+     "sha256": "9220f9e9cf70b8a6dde6aec0e8798124d2806c849c308ebe2e7b37a43ccde7fe",
+     "retrieved_at": "2026-12-17T19:43:09Z",
+     "status": 200
+    }
+   ],
+   "conclusion": "Identity resolved against official smart/ADAC evidence; does not remove human review or the MY2026 smart Pro hold."
+  },
+  {
+   "canonical_id": "smart.5.pro-plus.rwd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Pro+",
+   "drivetrain": "RWD",
+   "motor_power_kw": {
+    "peak": 267,
+    "continuous_30min": 85
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": 94,
+    "chemistry": "NCM"
+   },
+   "model_year": "2026",
+   "market": "DE / AT",
+   "identity_status": "RESOLVED",
+   "availability_and_architecture": "800 V class; HSN 2320 / AAH",
+   "official_list_price_evidence": "Distinct from Pro: larger 100/94 kWh battery, 267 kW peak, HSN AAH, 800 V architecture. DE official Line Overview 12.08.2026 and ADAC: EUR 51,400. AT launch 08.05.2025: EUR 54,000; AT current MY2027 site differs.",
+   "duplicate_conclusion": "CONFIRMED_DISTINCT (admission duplicate was false positive because + stripped in duplicate key)",
+   "supporting_evidence": [
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339568/",
+     "sha256": "791ba0b5a4648c63ca00442d131ac52ec7446f525c1ccc7371f580fafcf9237e",
+     "retrieved_at": "2026-12-17T19:43:10Z",
+     "status": 200
+    },
+    {
+     "url": "https://d21buns5ku92am.cloudfront.net/70298/documents/63734-1787066815-5141%20smart%20%235%20Line%20Overview-DE-dbedac.pdf?download=1",
+     "sha256": "aa1b70e37837686563eecdb63513571b1ffa5eb3595a9245534ea2c9900760c5",
+     "retrieved_at": "2026-12-17T19:48:57Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-DE/260877-mit-spannung-erwartet-smart-5-startet-in-deutschland-und-eroffnet-ein-neues-segment-fur-die-marke",
+     "sha256": "c170ef5098eddc9fc87940ed4984efcdd1131287f193b7a5b526e8e8a32bc7c0",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spanung-erwartet",
+     "sha256": "637bdfc1e7365cccf42a26640817f405dd4f699cee5a9f02074588da78663c80",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spannung-erwartet",
+     "sha256": "cc6bd471ec9c865ef2ed2bcea01a8eac0c9f13402f3c7eb032798aeb55d6acd5",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+     "sha256": "9220f9e9cf70b8a6dde6aec0e8798124d2806c849c308ebe2e7b37a43ccde7fe",
+     "retrieved_at": "2026-12-17T19:43:09Z",
+     "status": 200
+    }
+   ],
+   "conclusion": "Identity resolved against official smart/ADAC evidence; does not remove human review or the MY2026 smart Pro hold."
+  },
+  {
+   "canonical_id": "smart.5.pro-plus-black-collection.rwd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Pro+ Black Collection",
+   "drivetrain": "RWD",
+   "motor_power_kw": {
+    "peak": 267,
+    "continuous_30min": 85
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": 94,
+    "chemistry": "NCM"
+   },
+   "model_year": "2026",
+   "market": "DE / AT",
+   "identity_status": "RESOLVED",
+   "availability_and_architecture": "800 V class; HSN 2320 / AAH",
+   "official_list_price_evidence": "Separate commercial trim introduced 08/26; DE official Line Overview 12.08.2026 EUR 52,000; ADAC start 08/26 EUR 52,000; battery/power same as Pro+ but distinct equipment trim.",
+   "duplicate_conclusion": "CONFIRMED_DISTINCT trim",
+   "supporting_evidence": [
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/352297/",
+     "sha256": "f6db18c8e4e1a1dca47a34869bcb1e20ec096794ea45fd058512d56fe5b08918",
+     "retrieved_at": "2026-12-17T19:43:11Z",
+     "status": 200
+    },
+    {
+     "url": "https://d21buns5ku92am.cloudfront.net/70298/documents/63734-1787066815-5141%20smart%20%235%20Line%20Overview-DE-dbedac.pdf?download=1",
+     "sha256": "aa1b70e37837686563eecdb63513571b1ffa5eb3595a9245534ea2c9900760c5",
+     "retrieved_at": "2026-12-17T19:48:57Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spannung-erwartet",
+     "sha256": "cc6bd471ec9c865ef2ed2bcea01a8eac0c9f13402f3c7eb032798aeb55d6acd5",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    }
+   ],
+   "conclusion": "Identity resolved against official smart/ADAC evidence; does not remove human review or the MY2026 smart Pro hold."
+  },
+  {
+   "canonical_id": "smart.5.premium.rwd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Premium",
+   "drivetrain": "RWD",
+   "motor_power_kw": {
+    "peak": 267,
+    "continuous_30min": 85
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": 94,
+    "chemistry": "NCM"
+   },
+   "model_year": "2026",
+   "market": "DE / AT",
+   "identity_status": "RESOLVED",
+   "availability_and_architecture": "800 V class; HSN 2320 / AAH",
+   "official_list_price_evidence": "Existing canonical smart.5.premium.rwd.my2026.bev represents same MY2026 Premium RWD. DE launch 55,400 (28.04.2025) vs current official Line Overview 12.08.2026 and ADAC 55,900; AT launch 58,500; AT current prices unverified. Existing canonical DE 55,400 and AT 54,100 need dated evidence; hold remains.",
+   "duplicate_conclusion": "CONFIRMED_DUPLICATE of smart.5.premium.rwd.my2026.bev",
+   "supporting_evidence": [
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339569/",
+     "sha256": "d4d1f2a6352b4381103a735ad0d71d43095f6d075309ba74ce0d649ee7c9dffc",
+     "retrieved_at": "2026-12-17T19:43:12Z",
+     "status": 200
+    },
+    {
+     "url": "https://d21buns5ku92am.cloudfront.net/70298/documents/63734-1787066815-5141%20smart%20%235%20Line%20Overview-DE-dbedac.pdf?download=1",
+     "sha256": "aa1b70e37837686563eecdb63513571b1ffa5eb3595a9245534ea2c9900760c5",
+     "retrieved_at": "2026-12-17T19:48:57Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-DE/260877-mit-spannung-erwartet-smart-5-startet-in-deutschland-und-eroffnet-ein-neues-segment-fur-die-marke",
+     "sha256": "c170ef5098eddc9fc87940ed4984efcdd1131287f193b7a5b526e8e8a32bc7c0",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spanung-erwartet",
+     "sha256": "637bdfc1e7365cccf42a26640817f405dd4f699cee5a9f02074588da78663c80",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spannung-erwartet",
+     "sha256": "cc6bd471ec9c865ef2ed2bcea01a8eac0c9f13402f3c7eb032798aeb55d6acd5",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+     "sha256": "9220f9e9cf70b8a6dde6aec0e8798124d2806c849c308ebe2e7b37a43ccde7fe",
+     "retrieved_at": "2026-12-17T19:43:09Z",
+     "status": 200
+    }
+   ],
+   "conclusion": "Identity resolved against official smart/ADAC evidence; does not remove human review or the MY2026 smart Pro hold."
+  },
+  {
+   "canonical_id": "smart.5.premium-awd.awd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Premium AWD",
+   "drivetrain": "AWD",
+   "motor_power_kw": {
+    "peak": 432,
+    "continuous_30min": 122
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": 94,
+    "chemistry": "NCM"
+   },
+   "model_year": "2026",
+   "market": "DE / AT",
+   "identity_status": "RESOLVED",
+   "availability_and_architecture": "800 V class; HSN 2320 / AAE",
+   "official_list_price_evidence": "Distinct AWD trim: 432 kW/122 kW continuous, 2345 kg Leergewicht, 19.7 kWh WLTP, HSN AAE; DE EUR 58,400.",
+   "duplicate_conclusion": "CONFIRMED_DISTINCT AWD trim",
+   "supporting_evidence": [
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/352298/",
+     "sha256": "74e03a62ee44eec03066b5dd360df43cf08cda7c74de7e4bd030d161f455015b",
+     "retrieved_at": "2026-12-17T19:43:12Z",
+     "status": 200
+    },
+    {
+     "url": "https://d21buns5ku92am.cloudfront.net/70298/documents/63734-1787066815-5141%20smart%20%235%20Line%20Overview-DE-dbedac.pdf?download=1",
+     "sha256": "aa1b70e37837686563eecdb63513571b1ffa5eb3595a9245534ea2c9900760c5",
+     "retrieved_at": "2026-12-17T19:48:57Z",
+     "status": 200
+    }
+   ],
+   "conclusion": "Identity resolved against official smart/ADAC evidence; does not remove human review or the MY2026 smart Pro hold."
+  },
+  {
+   "canonical_id": "smart.5.brabus.awd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "BRABUS",
+   "drivetrain": "AWD",
+   "motor_power_kw": {
+    "peak": 475,
+    "continuous_30min": 140
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": 94,
+    "chemistry": "NCM"
+   },
+   "model_year": "2026",
+   "market": "DE / AT",
+   "identity_status": "RESOLVED",
+   "availability_and_architecture": "800 V class; HSN 2320 / AAF",
+   "official_list_price_evidence": "Existing canonical smart.5.brabus.awd.my2026.bev represents same MY2026 BRABUS AWD; candidate variant label Brabus AWD vs BRABUS bypassed exact duplicate rule. DE launch 60,900 vs current official Line Overview 12.08.2026 and ADAC 61,900; AT launch 64,000 vs AT MY2027 current 65,200 (search snippet not used as source). Dated price hold remains.",
+   "duplicate_conclusion": "CONFIRMED_DUPLICATE mapping recommended; not counted in admission 3 candidates",
+   "supporting_evidence": [
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339897/",
+     "sha256": "4d2ad3db1c71036221511dece12dfc050fb77bc83e7f7572600505489c06459d",
+     "retrieved_at": "2026-12-17T19:43:12Z",
+     "status": 200
+    },
+    {
+     "url": "https://d21buns5ku92am.cloudfront.net/70298/documents/63734-1787066815-5141%20smart%20%235%20Line%20Overview-DE-dbedac.pdf?download=1",
+     "sha256": "aa1b70e37837686563eecdb63513571b1ffa5eb3595a9245534ea2c9900760c5",
+     "retrieved_at": "2026-12-17T19:48:57Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-DE/260877-mit-spannung-erwartet-smart-5-startet-in-deutschland-und-eroffnet-ein-neues-segment-fur-die-marke",
+     "sha256": "c170ef5098eddc9fc87940ed4984efcdd1131287f193b7a5b526e8e8a32bc7c0",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spanung-erwartet",
+     "sha256": "637bdfc1e7365cccf42a26640817f405dd4f699cee5a9f02074588da78663c80",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spannung-erwartet",
+     "sha256": "cc6bd471ec9c865ef2ed2bcea01a8eac0c9f13402f3c7eb032798aeb55d6acd5",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    }
+   ],
+   "conclusion": "Identity resolved against official smart/ADAC evidence; does not remove human review or the MY2026 smart Pro hold."
+  },
+  {
+   "canonical_id": "volkswagen.id-polo.37-kwh.life.fwd.bev",
+   "manufacturer": "Volkswagen",
+   "model": "ID. Polo",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "Life",
+   "drivetrain": "FWD",
+   "motor_power_kw": {
+    "peak": 99,
+    "continuous_30min": null
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 37,
+    "net_kwh": 37
+   },
+   "model_year": 2026,
+   "market": "DE / AT",
+   "identity_status": "RESOLVED",
+   "variant_and_availability": "37 kWh net (38.5 kWh gross); 45 kW 30-min; HSN 0603 / CZJ | Official AT price list lists Life 99 kW - 37 kWh at EUR 29,990 and a separate Life 85 kW - 37 kWh at EUR 27,990. Candidate EUR 29,990 matches the 99 kW variant exactly. VW AT news 16.07.2026 confirms 37 kWh battery available to order with 85 and 99 kW; commercially offered, not merely announced. Do not merge 85 kW and 99 kW.",
+   "duplicate_conclusion": "RESOLVED exact 99 kW variant",
+   "supporting_evidence": [
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/idpolo/1generation/350932/",
+     "sha256": "1f8b91974265e795c4ad70731b78329735b7c5dea8010bfc79f16d30e61d61ac",
+     "retrieved_at": "2026-12-17T19:42:52Z",
+     "status": 200
+    },
+    {
+     "url": "https://www.volkswagen.at/id-polo/id-polo/preisliste",
+     "sha256": "04c01e17dc5319c05b3a74f55f0396368689e6672247300137ddc5fd617bcaaf",
+     "retrieved_at": "2026-12-17T19:42:51Z",
+     "status": 200
+    },
+    {
+     "url": "https://www.volkswagen.at/marke-und-events/news/erschwinglicher-einstieg-in-die-elektromobilitat-der-neue-id-polo-ist-ab-sofort-mit-37-kwh-batterie-erhaltlich",
+     "sha256": "caf28f37b12fb0dce6fd029a0627e7a5a1eab9ac88ea2e69b19e766c04773bd3",
+     "retrieved_at": "2026-12-17T19:48:58Z",
+     "status": 200
+    },
+    {
+     "url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/alle-varianten",
+     "sha256": "27202c2b538e046c49168d731ce8d2848c0c8624fc0cb20c12f443c597863b8d",
+     "retrieved_at": "2026-12-17T19:48:58Z",
+     "status": 200
+    }
+   ],
+   "conclusion": "Identity resolved; power and battery variants kept separate."
+  },
+  {
+   "canonical_id": "volkswagen.id-polo.52-kwh.life.fwd.bev",
+   "manufacturer": "Volkswagen",
+   "model": "ID. Polo",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "Life",
+   "drivetrain": "FWD",
+   "motor_power_kw": {
+    "peak": 155,
+    "continuous_30min": null
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 52,
+    "net_kwh": 52
+   },
+   "model_year": 2026,
+   "market": "DE / AT",
+   "identity_status": "RESOLVED",
+   "variant_and_availability": "52 kWh net (55 kWh gross); 45 kW 30-min; HSN 0603 / CZ? (table) | Official AT price list lists Life 155 kW - 52 kWh at EUR 33,790; distinct from Style 155 kW - 52 kWh at EUR 37,490. Same trim name/power/battery but different equipment line; kept separate.",
+   "duplicate_conclusion": "RESOLVED variant; distinct from Style",
+   "supporting_evidence": [
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/350933/",
+     "sha256": "518fad6c9797c90393944f93e579a87bc1a1e15f1898fea976acd8b203c009b8",
+     "retrieved_at": "2026-12-17T19:42:53Z",
+     "status": 200
+    },
+    {
+     "url": "https://www.volkswagen.at/id-polo/id-polo/preisliste",
+     "sha256": "04c01e17dc5319c05b3a74f55f0396368689e6672247300137ddc5fd617bcaaf",
+     "retrieved_at": "2026-12-17T19:42:51Z",
+     "status": 200
+    },
+    {
+     "url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/alle-varianten",
+     "sha256": "27202c2b538e046c49168d731ce8d2848c0c8624fc0cb20c12f443c597863b8d",
+     "retrieved_at": "2026-12-17T19:48:58Z",
+     "status": 200
+    }
+   ],
+   "conclusion": "Identity resolved; power and battery variants kept separate."
+  },
+  {
+   "canonical_id": "volkswagen.id-polo.52-kwh.style.fwd.bev",
+   "manufacturer": "Volkswagen",
+   "model": "ID. Polo",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "Style",
+   "drivetrain": "FWD",
+   "motor_power_kw": {
+    "peak": 155,
+    "continuous_30min": null
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 52,
+    "net_kwh": 52
+   },
+   "model_year": 2026,
+   "market": "DE / AT",
+   "identity_status": "RESOLVED",
+   "variant_and_availability": "52 kWh net (55 kWh gross); 45 kW 30-min | Official AT price list lists Style 155 kW - 52 kWh at EUR 37,490; distinct equipment line from Life 155 kW - 52 kWh.",
+   "duplicate_conclusion": "RESOLVED variant",
+   "supporting_evidence": [
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/idpolo/1generation/350934/",
+     "sha256": "5164357f9df668e2c15780438ed2b9ed85f379a20fbf026281397287397eb866",
+     "retrieved_at": "2026-12-17T19:42:58Z",
+     "status": 200
+    },
+    {
+     "url": "https://www.volkswagen.at/id-polo/id-polo/preisliste",
+     "sha256": "04c01e17dc5319c05b3a74f55f0396368689e6672247300137ddc5fd617bcaaf",
+     "retrieved_at": "2026-12-17T19:42:51Z",
+     "status": 200
+    },
+    {
+     "url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/alle-varianten",
+     "sha256": "27202c2b538e046c49168d731ce8d2848c0c8624fc0cb20c12f443c597863b8d",
+     "retrieved_at": "2026-12-17T19:48:58Z",
+     "status": 200
+    }
+   ],
+   "conclusion": "Identity resolved; power and battery variants kept separate."
+  }
+ ]
+}

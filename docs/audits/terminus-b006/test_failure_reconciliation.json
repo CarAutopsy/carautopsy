@@ -1,0 +1,14 @@
+{
+  "python": {
+    "ran": 1775,
+    "passed": 1755,
+    "failed": 19,
+    "errored": 1,
+    "skipped": 20
+  },
+  "web": {
+    "passed": 23,
+    "failed": 0
+  },
+  "note": "Run full suites before final; see final receipt."
+}

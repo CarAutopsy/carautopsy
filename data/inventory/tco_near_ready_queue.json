@@ -36,19 +36,331 @@
     }
   ],
   "counts": {
-    "total_entries": 40,
+    "total_entries": 94,
     "by_market": {
-      "AT": 38,
-      "DE": 2
+      "AT": 68,
+      "DE": 26
     },
     "by_missing_count": {
-      "1": 1,
-      "2": 39
+      "1": 20,
+      "2": 74
     },
-    "one_field_away": 1,
-    "two_fields_away": 39
+    "one_field_away": 20,
+    "two_fields_away": 74
   },
   "at_near_ready": [
+    {
+      "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
+      "make": "Volkswagen",
+      "model": "ID.3",
+      "variant": "ID.3 Neo Trend",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.my2023.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
+      "make": "Tesla",
+      "model": "Model Y",
+      "variant": "Long Range RWD (Maximum Range)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.standard-rwd.bev",
+      "make": "Tesla",
+      "model": "Model Y",
+      "variant": "Standard Range RWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Air 62.9 kWh RWD (125 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "GT-Line 84.0 kWh AWD (239 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "fiat.600e.600-elektro-icon.bev",
+      "make": "Fiat",
+      "model": "600e",
+      "variant": "600 Elektro ICON",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 14,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "fiat.600e.600-elektro-pop.bev",
+      "make": "Fiat",
+      "model": "600e",
+      "variant": "600 Elektro POP",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 14,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "fiat.600e.laprima.bev",
+      "make": "Fiat",
+      "model": "600e",
+      "variant": "LaPrima",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 14,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
     {
       "config_id": "volkswagen.id-polo.37-kwh.life.fwd.bev",
       "make": "Volkswagen",
@@ -152,6 +464,42 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 1,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED",
+        "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
       "research_priority": "P2"
     },
     {
@@ -502,6 +850,216 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 14,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-extended-range-77-kwh-awd-250-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Premium Extended Range 77 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Premium Extended Range 79 kWh RWD (210 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Premium Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.select-extended-range-77-kwh-awd-250-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Select Extended Range 77 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.select-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Select Extended Range 79 kWh RWD (210 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
       "research_priority": "P2"
     },
     {
@@ -1205,10 +1763,10 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
-      "make": "Forthing",
-      "model": "5er",
-      "variant": "5 BEV (200 kW / 75 kWh LFP)",
+      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "variant": "AWD Performance",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "BLOCKED_EVIDENCE",
@@ -1217,26 +1775,446 @@
       ],
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
         {
           "field": "electric_continuous_power_kw",
           "blocks_market": "AT",
           "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
           "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
       "other_market_ready": false,
-      "brand_popularity_rank": 900,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.l03.d03v.standard-range.rwd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "variant": "Standard Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "P7+",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "P7+",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
+      "make": "XPeng",
+      "model": "P7+",
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
+      "make": "XPeng",
+      "model": "X9",
+      "variant": "Long Range (FWD)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.performance-awd.my2026.bev",
+      "make": "XPeng",
+      "model": "X9",
+      "variant": "Performance (AWD)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev",
+      "make": "XPeng",
+      "model": "X9",
+      "variant": "Standard Range (FWD)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
       "research_priority": "P2"
     },
     {
@@ -1382,15 +2360,187 @@
   ],
   "de_near_ready": [
     {
-      "config_id": "alpine.a290-gt-gt-performance-gts.standard.fwd.bev",
-      "make": "Alpine",
-      "model": "A290 (GT / GT Performance / GTS)",
-      "variant": "Standard",
+      "config_id": "tesla.model-3.highland.standard-rwd.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "BLOCKED_EVIDENCE",
       "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
+        "QUARANTINED",
+        "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
+      "make": "Tesla",
+      "model": "Model Y",
+      "variant": "Long Range RWD (Maximum Range)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.standard-rwd.bev",
+      "make": "Tesla",
+      "model": "Model Y",
+      "variant": "Standard Range RWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "fiat.600e.600-elektro-icon.bev",
+      "make": "Fiat",
+      "model": "600e",
+      "variant": "600 Elektro ICON",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 14,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "fiat.600e.600-elektro-pop.bev",
+      "make": "Fiat",
+      "model": "600e",
+      "variant": "600 Elektro POP",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 14,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "fiat.600e.laprima.bev",
+      "make": "Fiat",
+      "model": "600e",
+      "variant": "LaPrima",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 14,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Extended Range 77 kWh RWD (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
       ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
@@ -1406,19 +2556,462 @@
         }
       ],
       "other_market_ready": false,
-      "brand_popularity_rank": 32,
+      "brand_popularity_rank": 15,
       "research_priority": "P1"
     },
     {
-      "config_id": "dongfeng.box.e3-42-3-kwh-premium-edition.bev",
-      "make": "Dongfeng",
-      "model": "Box",
-      "variant": "E3 42.3 kWh Premium Edition",
+      "config_id": "ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Extended Range 79 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 52 kWh RWD (125 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-3.highland.long-range-rwd.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Long Range RWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED",
+        "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "tesla.model-3.highland.performance.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Performance",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED",
+        "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.my2026.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "renault.r5.standard.fwd.bev",
+      "make": "Renault",
+      "model": "Renault 5 E-Tech",
+      "variant": "Standard",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "BLOCKED_EVIDENCE",
       "readiness_blockers": [
         "UNRESOLVED_IDENTITY"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 3,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev",
+      "make": "Skoda",
+      "model": "Elroq 50 (52 kWh net, 125 kW max / 70 kW 30-min, MY2026)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.elroq-85-77-kwh-net-210-kw-max-89-kw-30-min-my2026.standard.bev",
+      "make": "Skoda",
+      "model": "Elroq 85 (77 kWh net, 210 kW max / 89 kW 30-min, MY2026)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-extended-range-77-kwh-awd-250-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Premium Extended Range 77 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Premium Extended Range 79 kWh RWD (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Premium Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.select-extended-range-77-kwh-awd-250-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Select Extended Range 77 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.select-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Select Extended Range 79 kWh RWD (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
       ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
@@ -1441,21 +3034,681 @@
         }
       ],
       "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "variant": "Long Range 2WD 7-seat Ultra",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED",
+        "XPENG_G9L_CONFLATED_IDENTITY_QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
+      "make": "Forthing",
+      "model": "5er",
+      "variant": "5 BEV (200 kW / 75 kWh LFP)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 900,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "kgm.torres-evx.73-4-kwh-fwd.bev",
+      "make": "KGM",
+      "model": "Torres EVX",
+      "variant": "73.4 kWh FWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
       "brand_popularity_rank": 900,
       "research_priority": "P2"
     }
   ],
   "entries": [
     {
-      "config_id": "alpine.a290-gt-gt-performance-gts.standard.fwd.bev",
-      "make": "Alpine",
-      "model": "A290 (GT / GT Performance / GTS)",
-      "variant": "Standard",
+      "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
+      "make": "Volkswagen",
+      "model": "ID.3",
+      "variant": "ID.3 Neo Trend",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.my2023.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
+      "make": "Tesla",
+      "model": "Model Y",
+      "variant": "Long Range RWD (Maximum Range)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.standard-rwd.bev",
+      "make": "Tesla",
+      "model": "Model Y",
+      "variant": "Standard Range RWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Air 62.9 kWh RWD (125 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "GT-Line 84.0 kWh AWD (239 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "fiat.600e.600-elektro-icon.bev",
+      "make": "Fiat",
+      "model": "600e",
+      "variant": "600 Elektro ICON",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 14,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "fiat.600e.600-elektro-pop.bev",
+      "make": "Fiat",
+      "model": "600e",
+      "variant": "600 Elektro POP",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 14,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "fiat.600e.laprima.bev",
+      "make": "Fiat",
+      "model": "600e",
+      "variant": "LaPrima",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 14,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "BLOCKED_EVIDENCE",
       "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
+        "QUARANTINED",
+        "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
+      "make": "Tesla",
+      "model": "Model Y",
+      "variant": "Long Range RWD (Maximum Range)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.standard-rwd.bev",
+      "make": "Tesla",
+      "model": "Model Y",
+      "variant": "Standard Range RWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "fiat.600e.600-elektro-icon.bev",
+      "make": "Fiat",
+      "model": "600e",
+      "variant": "600 Elektro ICON",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 14,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "fiat.600e.600-elektro-pop.bev",
+      "make": "Fiat",
+      "model": "600e",
+      "variant": "600 Elektro POP",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 14,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "fiat.600e.laprima.bev",
+      "make": "Fiat",
+      "model": "600e",
+      "variant": "LaPrima",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 14,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Extended Range 77 kWh RWD (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
       ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
@@ -1471,7 +3724,63 @@
         }
       ],
       "other_market_ready": false,
-      "brand_popularity_rank": 32,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Extended Range 79 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 52 kWh RWD (125 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
       "research_priority": "P1"
     },
     {
@@ -1577,6 +3886,42 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 1,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED",
+        "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
       "research_priority": "P2"
     },
     {
@@ -1927,6 +4272,216 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 14,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-extended-range-77-kwh-awd-250-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Premium Extended Range 77 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Premium Extended Range 79 kWh RWD (210 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Premium Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.select-extended-range-77-kwh-awd-250-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Select Extended Range 77 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.select-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Select Extended Range 79 kWh RWD (210 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
       "research_priority": "P2"
     },
     {
@@ -2630,10 +5185,10 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
-      "make": "Forthing",
-      "model": "5er",
-      "variant": "5 BEV (200 kW / 75 kWh LFP)",
+      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "variant": "AWD Performance",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "BLOCKED_EVIDENCE",
@@ -2642,26 +5197,446 @@
       ],
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
         {
           "field": "electric_continuous_power_kw",
           "blocks_market": "AT",
           "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
           "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
       "other_market_ready": false,
-      "brand_popularity_rank": 900,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.l03.d03v.standard-range.rwd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "variant": "Standard Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "P7+",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "P7+",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
+      "make": "XPeng",
+      "model": "P7+",
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
+      "make": "XPeng",
+      "model": "X9",
+      "variant": "Long Range (FWD)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.performance-awd.my2026.bev",
+      "make": "XPeng",
+      "model": "X9",
+      "variant": "Performance (AWD)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev",
+      "make": "XPeng",
+      "model": "X9",
+      "variant": "Standard Range (FWD)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
       "research_priority": "P2"
     },
     {
@@ -2805,15 +5780,402 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "dongfeng.box.e3-42-3-kwh-premium-edition.bev",
-      "make": "Dongfeng",
-      "model": "Box",
-      "variant": "E3 42.3 kWh Premium Edition",
+      "config_id": "tesla.model-3.highland.long-range-rwd.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Long Range RWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED",
+        "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "tesla.model-3.highland.performance.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Performance",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED",
+        "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.my2026.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "renault.r5.standard.fwd.bev",
+      "make": "Renault",
+      "model": "Renault 5 E-Tech",
+      "variant": "Standard",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "BLOCKED_EVIDENCE",
       "readiness_blockers": [
         "UNRESOLVED_IDENTITY"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 3,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev",
+      "make": "Skoda",
+      "model": "Elroq 50 (52 kWh net, 125 kW max / 70 kW 30-min, MY2026)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.elroq-85-77-kwh-net-210-kw-max-89-kw-30-min-my2026.standard.bev",
+      "make": "Skoda",
+      "model": "Elroq 85 (77 kWh net, 210 kW max / 89 kW 30-min, MY2026)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-extended-range-77-kwh-awd-250-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Premium Extended Range 77 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Premium Extended Range 79 kWh RWD (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Premium Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.select-extended-range-77-kwh-awd-250-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Select Extended Range 77 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.select-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Select Extended Range 79 kWh RWD (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
       ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
@@ -2833,6 +6195,182 @@
           "blocks_market": "AT+DE",
           "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
           "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "variant": "Long Range 2WD 7-seat Ultra",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED",
+        "XPENG_G9L_CONFLATED_IDENTITY_QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 30,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
+      "make": "Forthing",
+      "model": "5er",
+      "variant": "5 BEV (200 kW / 75 kWh LFP)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 900,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "kgm.torres-evx.73-4-kwh-fwd.bev",
+      "make": "KGM",
+      "model": "Torres EVX",
+      "variant": "73.4 kWh FWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
       "other_market_ready": false,

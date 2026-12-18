@@ -1,3 +1,7 @@
 {
-  "smart.5.pro.rwd.my2026.bev": "SMART_5_PRO_DE_PRICE_CONFLICT"
+  "smart.5.pro.rwd.my2026.bev": "SMART_5_PRO_DE_PRICE_CONFLICT",
+  "xpeng.g9l.standard.rwd.my2026.bev": "XPENG_G9L_CONFLATED_IDENTITY_QUARANTINED",
+  "tesla.model-3.highland.standard-rwd.bev": "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS",
+  "tesla.model-3.highland.long-range-rwd.bev": "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS",
+  "tesla.model-3.highland.performance.bev": "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
 }

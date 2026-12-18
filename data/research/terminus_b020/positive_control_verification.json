@@ -1,0 +1,2279 @@
+{
+  "schema_version": "carautopsy.terminus_b020.positive_control_verification.v1",
+  "operation": "TERMINUS B020 — EVIDENCE ELIGIBILITY FORENSICS",
+  "agent": "FreeBUF",
+  "generated_at": "2026-12-18T00:00:00Z",
+  "database_reference_head": "a990f730c31264bf6a7973e3edb35d5d9eca3e8a",
+  "database_reference_tree": "a123a03c4de153318bfa0097392985972ecbec99",
+  "counts": {
+    "controls_requested": 5,
+    "controls_with_historic_catalog_evidence_artifact_and_engine_run": 5,
+    "controls_present_in_89_pairs": 4,
+    "controls_previously_approved_in_admission": 0,
+    "controls_demonstrated_only_conditionally": 5,
+    "controls_rejected_by_current_admission_pipeline": 5,
+    "controls_with_evidence_artifact_and_engine_run_present": 5,
+    "controls_with_all_primary_source_bytes_archived": "NOT_MEASURABLE_IN_B020 (not all raw source bytes are in the repository; licence and archive coverage vary by control)",
+    "controls_currently_admitted": 0
+  },
+  "notes": [
+    "Historic demonstrations are conditional scenario candidates, not current admission and not production approvals.",
+    "No review record exists for any control; all catalog provenance.reviewed_by values are null.",
+    "The evidence pipeline rejects these controls for admission because of legacy/missing metadata, missing applicable_markets and missing digest-bound review; for conditional calculation, several fields are approximate and tax packs are draft.",
+    "Kia EV3 Air Standard has historic catalog/evidence/run artifacts but its current inventory rows are not in the 89 matrix-ready pairs.",
+    "Tesla Model Y RWD Juniper is represented by both Standard RWD and Long Range RWD inventory IDs; the Standard RWD pair carries a WLTP conflict hold while the Long Range RWD pair is matrix-ready. The task label 'Model Y RWD Juniper' is resolved to the Standard RWD primary ID; the sibling is included for clarity."
+  ],
+  "controls": [
+    {
+      "control_name": "Renault 5 E-Tech Techno 150",
+      "primary_canonical_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "resolved_canonical_ids": [
+        "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+        "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
+        "renault.r5.electric-150-comfort-range-52-kwh-techno.bev"
+      ],
+      "catalog_variant_id": "renault.5.etech.52kwh-150",
+      "catalog_file": {
+        "path": "catalog/variants/renault.5.etech.52kwh-150.json",
+        "exists": true,
+        "sha256": "d65d2026e67b1819a3a0c274c80522b850601cdf199ddc6b6133b65a896a6426"
+      },
+      "evidence_artifact": {
+        "path": "data/research/roadworthy/renault5_e_tech_at_evidence_20261206.json",
+        "exists": true,
+        "sha256": "ea7ebef4e12cec1824809fe9e70fd210928a45cccd8b94c84818df37a91c3c59"
+      },
+      "scenario_file": {
+        "path": "docs/roadworthy/engine_runs/scenario_r5_techno150_5y15000.json",
+        "exists": true,
+        "sha256": "3bfbe935bbc071fc2aaa53c01ebc1aaf5ce5b701980edb5397cf514d317717a8"
+      },
+      "engine_report_file": {
+        "path": "docs/roadworthy/engine_runs/report_r5_techno150_5y15000.json",
+        "exists": true,
+        "sha256": "8bc8c689b39b2674589bf2288d1053c00023ca03ed9681f055b56b434b23a1d7"
+      },
+      "catalog_status": "proposed",
+      "catalog_provenance_reviewed_by": null,
+      "catalog_acceptance_class": "CONDITIONAL_SCENARIO_CANDIDATE",
+      "catalog_publication_ready": false,
+      "catalog_blocking_verifiable_status": [
+        "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
+        "AT pack VERIFIED gate (G-01..G-25 gap register; #280 field-provenance gate unmerged)",
+        "independent acceptance per mission Chore 8",
+        "DATA-RIGHTS clearance: AT-R5-PL license terms state RESEARCH_ONLY and forbid catalog activation per docs/data-rights-policy.md; the ROADWORTHY owner directive covers conditional-scenario use only and does not waive the license ban (Qwen-Max Chore 8 audit pt2, finding Q5)"
+      ],
+      "catalog_price_tier": "verified",
+      "catalog_price": {
+        "price_tier": "verified",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+        "source_date": "2026-11-04",
+        "confidence": "official",
+        "market": "AT",
+        "vat_basis": "AT UPE brutto inkl. 20% MwSt, NoVA-Satz 0% laut Dokument; netto 27.241,67 EUR dokumentiert"
+      },
+      "catalog_field_provenance_status": {
+        "variant_id": "verified",
+        "identity.make": "verified",
+        "identity.model": "verified",
+        "identity.variant_name": "verified",
+        "offers.0.list_price_minor": "verified",
+        "identity.powertrain": "verified",
+        "identity.vehicle_class": "verified",
+        "registration.first_registration_date": "approximate",
+        "dimensions.max_permissible_mass_kg": "verified",
+        "dimensions.own_weight_kg": "approximate",
+        "performance.electric_motor_continuous_power_w": "verified",
+        "emissions.co2_wltp_gpkm": "verified",
+        "energy.consumption_wh_km.real_world": "approximate",
+        "energy.consumption_wh_km.wltp_combined": "verified",
+        "offers.0.purchase_price_excl_vat_eur": "verified",
+        "provenance.confidence": "verified"
+      },
+      "catalog_provenance_sources": [
+        {
+          "field_glob": "identity.*,performance.*,energy.consumption_wh_km.wltp_combined,energy.battery_usable_wh,dimensions.max_permissible_mass_kg,offers.*",
+          "name": "Renault 5 E-Tech elektrisch Preisliste und technische Daten (Oesterreich), Datenstand 04.11.2026",
+          "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "retrieved": "2026-12-03T00:00:00Z",
+          "document_version": "Datenstand 2026-11-04",
+          "sha256": null,
+          "licence": "OEM price list; RESEARCH_ONLY; no redistribution rights",
+          "role": "primary_official",
+          "confidence": "official"
+        },
+        {
+          "field_glob": "energy.consumption_wh_km.real_world,energy.battery_gross_wh,warranty.*,performance.electric_motor_continuous_power_w",
+          "name": "ADAC Autotest at6481 Renault R5 E-Tech Electric 150 Comfort Range 52 kWh Techno",
+          "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+          "retrieved": "2026-12-06T21:46:00Z",
+          "sha256": "c613c68dda02acc2f14192271c5638cd042635581aa02d77dc845c336a4f5603",
+          "licence": "published club test; factual data quotation",
+          "role": "corroborating_measurement",
+          "confidence": "medium"
+        }
+      ],
+      "evidence_artifact_top_keys": [
+        "collected_utc",
+        "collector",
+        "evidence_id",
+        "fields",
+        "open_items",
+        "operation",
+        "primary_sources",
+        "schema_version",
+        "subject"
+      ],
+      "scenario_adapter": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": null,
+        "owner_decision_fields": null,
+        "country_pack_status": "draft",
+        "tco": {
+          "co2_gkm": 0,
+          "contains_unsourced": true,
+          "cost_provenance": {
+            "energy": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "motor_tax": "STATUTORY",
+            "nova": "STATUTORY",
+            "tyres": "UNSOURCED_DEFAULT"
+          },
+          "country_pack": "AT@1.2.0-draft",
+          "currency": "EUR",
+          "data_confidence": "official",
+          "energy_5y_eur": 4541.25,
+          "first_registration_date": "2026-01-01",
+          "first_registration_date_source": "observed",
+          "fuel_type": "ELECTRIC",
+          "inputs": {
+            "annual_km": 15000,
+            "years": 5
+          },
+          "inspection_5y_eur": 94.0,
+          "inspection_count": 1,
+          "inspection_due_dates": [
+            "2029-01-01"
+          ],
+          "inspection_intervals_years": [
+            3,
+            2,
+            1,
+            1,
+            1
+          ],
+          "inspection_unit_cost_eur": 94.0,
+          "inspection_unit_cost_max_eur": 157.32,
+          "inspection_unit_cost_min_eur": 60.3,
+          "insurance_5y_eur": 4500,
+          "list_price_eur": null,
+          "maintenance_5y_eur": 750,
+          "make": "Renault",
+          "model": "Renault 5",
+          "monthly_eur": 217.56,
+          "motor_tax_horizon_eur": 1168.2,
+          "motor_tax_monthly_eur": 19.47,
+          "nova_eur": 0.0,
+          "ownership_start": "2026-01-01",
+          "power_kw": 0.0,
+          "powertrain": "bev",
+          "production_year": 2026,
+          "scenario_registration_date": null,
+          "total_5y_eur": 13053.45,
+          "tyres_5y_eur": 2000.0,
+          "variant_id": "renault.5.etech.52kwh-150",
+          "variant_name": "Techno 150 Comfort Range"
+        }
+      },
+      "inventory_rows": [
+        {
+          "canonical_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+          "exists_in_inventory": true,
+          "in_89_pairs": true,
+          "pair_markets": [
+            "AT",
+            "DE"
+          ],
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "matrix": {
+            "tier": "TCO_READY_AT_AND_DE",
+            "at_ready": true,
+            "de_ready": true,
+            "scenario_verified": true,
+            "missing_at_fields": [],
+            "missing_de_fields": [],
+            "readiness_blockers": null
+          },
+          "strict_b17_blockers": [
+            "APPLICABLE_MARKETS_NOT_DECLARED",
+            "HUMAN_REVIEW_NOT_APPROVED",
+            "PRICE_EVIDENCE_NOT_ADMISSIBLE: MULTIPLE_PRICE_OBSERVATIONS_FOR_MARKET:2; OFFER[0]:PRICE_BASIS_NOT_ADMISSIBLE:canonical_list_price; OFFER[0]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None; OFFER[0]:SOURCE_MARKET_MISMATCH:None; OFFER[0]:SOURCE_URL_MISSING; OFFER[0]:VALUE_STATUS_NOT_VERIFIED; OFFER[1]:MISSING_PRICE_DATE; OFFER[1]:PRICE_BASIS_NOT_ADMISSIBLE:oem_list_price_brutto_eur; OFFER[1]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None; OFFER[1]:SOURCE_MARKET_MISMATCH:None; OFFER[1]:VALUE_STATUS_NOT_VERIFIED",
+            "STATUTORY_EVIDENCE_NOT_ADMISSIBLE: electric_peak_power_kw,electric_continuous_power_kw,gross_vehicle_weight_kg,wltp_consumption_kwh_100km,battery_gross_kwh,battery_usable_kwh,at_own_weight_kg",
+            "TECHNICAL_INCOMPLETE: missing=curb_weight_kg; assertion_issues=curb_weight_kg:ASSERTION_COUNT_NOT_1:0"
+          ],
+          "price_errors": [
+            "MULTIPLE_PRICE_OBSERVATIONS_FOR_MARKET:2",
+            "OFFER[0]:PRICE_BASIS_NOT_ADMISSIBLE:canonical_list_price",
+            "OFFER[0]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+            "OFFER[0]:SOURCE_MARKET_MISMATCH:None",
+            "OFFER[0]:SOURCE_URL_MISSING",
+            "OFFER[0]:VALUE_STATUS_NOT_VERIFIED",
+            "OFFER[1]:MISSING_PRICE_DATE",
+            "OFFER[1]:PRICE_BASIS_NOT_ADMISSIBLE:oem_list_price_brutto_eur",
+            "OFFER[1]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+            "OFFER[1]:SOURCE_MARKET_MISMATCH:None",
+            "OFFER[1]:VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "technical_complete": false,
+          "statutory_supported": false,
+          "row_digest": "142311fb184e1792b98c113300ba22a5f7bbabb34a70148bcf0783651d3a8831",
+          "offers": [
+            {
+              "market": "AT",
+              "price_value": 32690.0,
+              "currency": "EUR",
+              "price_basis": "canonical_list_price",
+              "price_date": "2026-11-04",
+              "source_id": "catalog:renault.5.etech.52kwh-150.json",
+              "source_ids": [
+                "catalog:renault.5.etech.52kwh-150.json"
+              ]
+            },
+            {
+              "country": "AT",
+              "market": "AT",
+              "currency": "EUR",
+              "price_value": 32690.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+              "source_id": "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+              "note": "Renault AT R5 Preisliste: Techno 150 PS €32,690.",
+              "source_ids": [
+                "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+              ]
+            },
+            {
+              "country": "DE",
+              "market": "DE",
+              "currency": "EUR",
+              "price_value": 31490.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+              "source_id": "R-INT-060:DE_AT_ONLY_SWEEP",
+              "note": "Renault DE R5 Techno 150 Comfort Range €31,490.",
+              "source_ids": [
+                "R-INT-060:DE_AT_ONLY_SWEEP"
+              ]
+            }
+          ],
+          "specs": {
+            "electric_continuous_power_kw": 78.0,
+            "electric_peak_power_kw": 110.0,
+            "system_power_kw": null,
+            "combustion_power_kw": null,
+            "battery_usable_kwh": 52.0,
+            "battery_gross_kwh": 55.2,
+            "battery_unspecified_kwh": null,
+            "wltp_consumption_kwh_100km": 14.2,
+            "measured_consumption_kwh_100km": 17.3,
+            "wltp_consumption_l_100km": null,
+            "wltp_range_km": 430.0,
+            "measured_range_km": null,
+            "at_own_weight_kg": 1524.0,
+            "curb_weight_kg": null,
+            "gross_vehicle_weight_kg": 1920.0
+          }
+        },
+        {
+          "canonical_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
+          "exists_in_inventory": true,
+          "in_89_pairs": true,
+          "pair_markets": [
+            "AT",
+            "DE"
+          ],
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "matrix": {
+            "tier": "TCO_READY_AT_AND_DE",
+            "at_ready": true,
+            "de_ready": true,
+            "scenario_verified": false,
+            "missing_at_fields": [],
+            "missing_de_fields": [],
+            "readiness_blockers": null
+          },
+          "strict_b17_blockers": [
+            "APPLICABLE_MARKETS_NOT_DECLARED",
+            "ENGINE_SMOKE_EVIDENCE_NOT_RECORDED",
+            "HUMAN_REVIEW_NOT_APPROVED",
+            "PRICE_EVIDENCE_NOT_ADMISSIBLE: MISSING_PRICE_DATE; PRICE_BASIS_NOT_ADMISSIBLE:oem_list_price_brutto_eur; SOURCE_KIND_NOT_VERIFIED_ALLOWED:None; SOURCE_MARKET_MISMATCH:None; VALUE_STATUS_NOT_VERIFIED",
+            "STATUTORY_EVIDENCE_NOT_ADMISSIBLE: electric_peak_power_kw,wltp_consumption_kwh_100km",
+            "TECHNICAL_INCOMPLETE: missing=curb_weight_kg,battery_gross_kwh_or_battery_usable_kwh; assertion_issues=electric_continuous_power_kw:ASSERTION_COUNT_NOT_1:0,curb_weight_kg:ASSERTION_COUNT_NOT_1:0,gross_vehicle_weight_kg:ASSERTION_COUNT_NOT_1:0,at_own_weight_kg:ASSERTION_COUNT_NOT_1:0"
+          ],
+          "price_errors": [
+            "MISSING_PRICE_DATE",
+            "PRICE_BASIS_NOT_ADMISSIBLE:oem_list_price_brutto_eur",
+            "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+            "SOURCE_MARKET_MISMATCH:None",
+            "VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "technical_complete": false,
+          "statutory_supported": false,
+          "row_digest": "588944481ebdabf173d1f062fb3eef387ba81774a59d855cc93ec45189ba70d0",
+          "offers": [
+            {
+              "market": "DE",
+              "price_value": 29490.0,
+              "currency": "EUR",
+              "price_basis": "UPE zzgl. Ueberfuehrung",
+              "price_date": null,
+              "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+              "source_id": "atlas:r5-de-techno-electric-150-comfort-range",
+              "source_ids": [
+                "atlas:r5-de-techno-electric-150-comfort-range"
+              ]
+            },
+            {
+              "country": "AT",
+              "market": "AT",
+              "currency": "EUR",
+              "price_value": 32690.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+              "source_id": "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+              "note": "Renault AT R5 Preisliste: Techno 150 PS €32,690.",
+              "source_ids": [
+                "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+              ]
+            },
+            {
+              "country": "DE",
+              "market": "DE",
+              "currency": "EUR",
+              "price_value": 31490.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+              "source_id": "R-INT-060:DE_AT_ONLY_SWEEP",
+              "note": "Renault DE R5 Techno 150 Comfort Range €31,490.",
+              "source_ids": [
+                "R-INT-060:DE_AT_ONLY_SWEEP"
+              ]
+            }
+          ],
+          "specs": {
+            "electric_continuous_power_kw": 78.0,
+            "electric_peak_power_kw": 110.0,
+            "system_power_kw": 110.0,
+            "combustion_power_kw": null,
+            "battery_usable_kwh": null,
+            "battery_gross_kwh": null,
+            "battery_unspecified_kwh": 52.0,
+            "wltp_consumption_kwh_100km": 14.4,
+            "measured_consumption_kwh_100km": null,
+            "wltp_consumption_l_100km": null,
+            "wltp_range_km": 417.0,
+            "measured_range_km": null,
+            "at_own_weight_kg": 1449,
+            "curb_weight_kg": null,
+            "gross_vehicle_weight_kg": 1920
+          }
+        },
+        {
+          "canonical_id": "renault.r5.electric-150-comfort-range-52-kwh-techno.bev",
+          "exists_in_inventory": true,
+          "in_89_pairs": false,
+          "pair_markets": [],
+          "identity_status": "UNRESOLVED_OBSERVATION",
+          "matrix": {
+            "tier": "BLOCKED_EVIDENCE",
+            "at_ready": false,
+            "de_ready": false,
+            "scenario_verified": false,
+            "missing_at_fields": [],
+            "missing_de_fields": [],
+            "readiness_blockers": [
+              "UNRESOLVED_IDENTITY"
+            ]
+          },
+          "strict_b17_blockers": null,
+          "price_errors": null,
+          "technical_complete": null,
+          "statutory_supported": null,
+          "row_digest": "2b1f4d51ec9705354bc4db06f56c90cc46a8b2601a7ca197b048f1d1c8f1e526",
+          "offers": [
+            {
+              "country": "AT",
+              "market": "AT",
+              "currency": "EUR",
+              "price_value": 32690.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+              "source_id": "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+              "note": "Renault AT R5 Preisliste: Techno 150 PS €32,690.",
+              "source_ids": [
+                "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+              ]
+            },
+            {
+              "country": "DE",
+              "market": "DE",
+              "currency": "EUR",
+              "price_value": 31490.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+              "source_id": "R-INT-060:DE_AT_ONLY_SWEEP",
+              "note": "Renault DE R5 Techno 150 Comfort Range €31,490.",
+              "source_ids": [
+                "R-INT-060:DE_AT_ONLY_SWEEP"
+              ]
+            }
+          ],
+          "specs": {
+            "electric_continuous_power_kw": 78.0,
+            "electric_peak_power_kw": null,
+            "system_power_kw": null,
+            "combustion_power_kw": null,
+            "battery_usable_kwh": 52.0,
+            "battery_gross_kwh": null,
+            "battery_unspecified_kwh": null,
+            "wltp_consumption_kwh_100km": 15.2,
+            "measured_consumption_kwh_100km": 17.3,
+            "wltp_consumption_l_100km": null,
+            "wltp_range_km": null,
+            "measured_range_km": 345.0,
+            "at_own_weight_kg": 1449,
+            "curb_weight_kg": null,
+            "gross_vehicle_weight_kg": 1920
+          }
+        }
+      ],
+      "present_in_89_pairs": true,
+      "previously_approved": false,
+      "prior_approval_evidence": "reviews.json is empty; catalog provenance.reviewed_by is null; catalog status is proposed/current; historic runs are conditional demonstrations, not approvals.",
+      "prior_demonstration": {
+        "engine_run_report_exists": true,
+        "scenario_exists": true,
+        "acceptance_class": "CONDITIONAL_SCENARIO_CANDIDATE",
+        "publication_ready": false
+      },
+      "source_documents_remain_available": {
+        "catalog_record_present": true,
+        "evidence_artifact_present": true,
+        "engine_run_present": true,
+        "raw_bytes_redistribution_status": "not all raw documents archived in repo; catalog sources include RESEARCH_ONLY licence notes",
+        "source_urls": [
+          "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf"
+        ]
+      },
+      "required_statutory_fields_supported": {
+        "under_admission_gate": false,
+        "catalog_numeric_fields_present": {
+          "own_weight_kg": 1524.0,
+          "max_permissible_mass_kg": 1920.0,
+          "electric_continuous_power_w": 78000,
+          "consumption_wh_km": {
+            "wltp_combined": 142.0,
+            "real_world": 173.0
+          },
+          "battery_usable_wh": 52000
+        },
+        "catalog_field_provenance_approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "admission_failures": "All inventory rows fail strict admission evidence and review gates; see inventory_rows strict_b17_blockers."
+      },
+      "current_pipeline_rejects": true,
+      "rejection_reason_summary": "Conditional calculation row can pass matrix numeric checks, but strict admission rejects because price evidence metadata/date, assertion evidence metadata, applicable_markets and digest-bound review are missing; some catalog variant fields are approximate and tax packs are draft.",
+      "rejection_justified": {
+        "for_production_admission": true,
+        "for_conditional_calculation_demonstration": false,
+        "explanation": "Repository admission contract rightly rejects unverified metadata and missing review. Historic conditional runs used draft tax packs and explicit approximate/unsourced assumptions, so they are demonstrations only."
+      },
+      "former_calculations_relied_on_assumptions": {
+        "yes": true,
+        "tax_pack_draft": true,
+        "approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "sources_with_research_only_license": [
+          "Renault 5 E-Tech elektrisch Preisliste und technische Daten (Oesterreich), Datenstand 04.11.2026"
+        ],
+        "blocking_verifiable_status": [
+          "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
+          "AT pack VERIFIED gate (G-01..G-25 gap register; #280 field-provenance gate unmerged)",
+          "independent acceptance per mission Chore 8",
+          "DATA-RIGHTS clearance: AT-R5-PL license terms state RESEARCH_ONLY and forbid catalog activation per docs/data-rights-policy.md; the ROADWORTHY owner directive covers conditional-scenario use only and does not waive the license ban (Qwen-Max Chore 8 audit pt2, finding Q5)"
+        ]
+      }
+    },
+    {
+      "control_name": "Renault Scenic Iconic 220 Long Range",
+      "primary_canonical_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
+      "resolved_canonical_ids": [
+        "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
+        "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev"
+      ],
+      "catalog_variant_id": "renault.scenic.etech.220-long-range-iconic",
+      "catalog_file": {
+        "path": "catalog/variants/renault.scenic.etech.220-long-range-iconic.json",
+        "exists": true,
+        "sha256": "bf191384c3f3b225341f09f4f7059310ea3f2eac49ada111d733a74f46e30953"
+      },
+      "evidence_artifact": {
+        "path": "data/research/roadworthy/renault_scenic_e_tech_at_evidence_20261206.json",
+        "exists": true,
+        "sha256": "39114bef932affcf43673d8346c408dde4ae309bc7a167a49833e0cc800d4baa"
+      },
+      "scenario_file": {
+        "path": "docs/roadworthy/engine_runs/scenario_renault.scenic.etech.220-long-range-iconic.json",
+        "exists": true,
+        "sha256": "1df36a3f56298a300a39ea1f56f44e0382bd6eb74390b7606f3106cc21359521"
+      },
+      "engine_report_file": {
+        "path": "docs/roadworthy/engine_runs/report_renault.scenic.etech.220-long-range-iconic.json",
+        "exists": true,
+        "sha256": "1b0e58e77d649450bfd1a461f1cde3ece873c8d1b26330720c7f42472f485c73"
+      },
+      "catalog_status": "proposed",
+      "catalog_provenance_reviewed_by": null,
+      "catalog_acceptance_class": "CONDITIONAL_SCENARIO_CANDIDATE",
+      "catalog_publication_ready": false,
+      "catalog_blocking_verifiable_status": [
+        "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
+        "AT pack VERIFIED gate (G-01..G-25; #280 field-provenance gate unmerged)",
+        "independent acceptance per mission Chore 8",
+        "DATA-RIGHTS clearance: OEM price-list license terms are RESEARCH_ONLY and forbid catalog activation per docs/data-rights-policy.md; the ROADWORTHY owner directive covers conditional-scenario use only"
+      ],
+      "catalog_price_tier": "verified",
+      "catalog_price": {
+        "price_tier": "verified",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
+        "source_date": "2026-11-02",
+        "market": "AT",
+        "vat_basis": "AT UPE brutto inkl. 20% MwSt, NoVA-Satz 0% laut Dokument; netto documented by the source"
+      },
+      "catalog_field_provenance_status": {
+        "variant_id": "verified",
+        "identity.make": "verified",
+        "identity.model": "verified",
+        "identity.variant_name": "verified",
+        "identity.powertrain": "verified",
+        "identity.vehicle_class": "verified",
+        "registration.first_registration_date": "approximate",
+        "dimensions.max_permissible_mass_kg": "verified",
+        "dimensions.own_weight_kg": "approximate",
+        "performance.electric_motor_continuous_power_w": "verified",
+        "emissions.co2_wltp_gpkm": "verified",
+        "energy.consumption_wh_km.real_world": "approximate",
+        "energy.consumption_wh_km.wltp_combined": "verified",
+        "offers.0.purchase_price_excl_vat_eur": "verified",
+        "offers.0.list_price_minor": "verified",
+        "provenance.confidence": "verified"
+      },
+      "catalog_provenance_sources": [
+        {
+          "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
+          "name": "Renault Oesterreich GmbH — Renault Scenic E-Tech Preisliste und technische Daten (Oesterreich)",
+          "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
+          "retrieved": "2026-12-03",
+          "licence": "OEM price list; RESEARCH_ONLY; no redistribution rights; use via OPERATION ROADWORTHY owner directive",
+          "role": "primary_official",
+          "confidence": "official"
+        },
+        {
+          "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
+          "name": "ADAC e.V. — ADAC Autotest: Renault Scenic E-Tech Electric 220 Long Range Iconic (at6440)",
+          "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
+          "retrieved": "2026-12-06T22:05:00Z",
+          "sha256": "93317c044ac382223b1b956fedc27935b8e358d9259127ce589b4f628dad17ed",
+          "licence": "published club test; factual data quotation",
+          "role": "corroborating_measurement",
+          "confidence": "medium"
+        }
+      ],
+      "evidence_artifact_top_keys": [
+        "collected_utc",
+        "collector",
+        "evidence_id",
+        "fields",
+        "open_items",
+        "operation",
+        "primary_sources",
+        "schema_version",
+        "subject"
+      ],
+      "scenario_adapter": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": null,
+        "owner_decision_fields": null,
+        "country_pack_status": "draft",
+        "tco": {
+          "co2_gkm": 0,
+          "contains_unsourced": true,
+          "cost_provenance": {
+            "energy": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "motor_tax": "STATUTORY",
+            "nova": "STATUTORY",
+            "tyres": "UNSOURCED_DEFAULT"
+          },
+          "country_pack": "AT@1.2.0-draft",
+          "currency": "EUR",
+          "data_confidence": "official",
+          "energy_5y_eur": 5407.5,
+          "first_registration_date": "2026-01-01",
+          "first_registration_date_source": "observed",
+          "fuel_type": "ELECTRIC",
+          "inputs": {
+            "annual_km": 15000,
+            "years": 5
+          },
+          "inspection_5y_eur": 94.0,
+          "inspection_count": 1,
+          "inspection_due_dates": [
+            "2029-01-01"
+          ],
+          "inspection_intervals_years": [
+            3,
+            2,
+            1,
+            1,
+            1
+          ],
+          "inspection_unit_cost_eur": 94.0,
+          "inspection_unit_cost_max_eur": 157.32,
+          "inspection_unit_cost_min_eur": 60.3,
+          "insurance_5y_eur": 4500,
+          "list_price_eur": null,
+          "maintenance_5y_eur": 750,
+          "make": "Renault",
+          "model": "Scenic",
+          "monthly_eur": 238.34,
+          "motor_tax_horizon_eur": 1548.6,
+          "motor_tax_monthly_eur": 25.81,
+          "nova_eur": 0.0,
+          "ownership_start": "2026-01-01",
+          "power_kw": 0.0,
+          "powertrain": "bev",
+          "production_year": 2026,
+          "scenario_registration_date": null,
+          "total_5y_eur": 14300.1,
+          "tyres_5y_eur": 2000.0,
+          "variant_id": "renault.scenic.etech.220-long-range-iconic",
+          "variant_name": "Iconic 220 Long Range"
+        }
+      },
+      "inventory_rows": [
+        {
+          "canonical_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
+          "exists_in_inventory": true,
+          "in_89_pairs": true,
+          "pair_markets": [
+            "AT",
+            "DE"
+          ],
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "matrix": {
+            "tier": "TCO_READY_AT_AND_DE",
+            "at_ready": true,
+            "de_ready": true,
+            "scenario_verified": true,
+            "missing_at_fields": [],
+            "missing_de_fields": [],
+            "readiness_blockers": null
+          },
+          "strict_b17_blockers": [
+            "APPLICABLE_MARKETS_NOT_DECLARED",
+            "HUMAN_REVIEW_NOT_APPROVED",
+            "PRICE_EVIDENCE_NOT_ADMISSIBLE: MULTIPLE_PRICE_OBSERVATIONS_FOR_MARKET:2; OFFER[0]:PRICE_BASIS_NOT_ADMISSIBLE:canonical_list_price; OFFER[0]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None; OFFER[0]:SOURCE_MARKET_MISMATCH:None; OFFER[0]:SOURCE_URL_MISSING; OFFER[0]:VALUE_STATUS_NOT_VERIFIED; OFFER[1]:MISSING_PRICE_DATE; OFFER[1]:PRICE_BASIS_NOT_ADMISSIBLE:oem_list_price_brutto_eur; OFFER[1]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None; OFFER[1]:SOURCE_MARKET_MISMATCH:None; OFFER[1]:VALUE_STATUS_NOT_VERIFIED",
+            "STATUTORY_EVIDENCE_NOT_ADMISSIBLE: electric_peak_power_kw,electric_continuous_power_kw,gross_vehicle_weight_kg,wltp_consumption_kwh_100km,battery_usable_kwh,at_own_weight_kg",
+            "TECHNICAL_INCOMPLETE: missing=curb_weight_kg; assertion_issues=curb_weight_kg:ASSERTION_COUNT_NOT_1:0"
+          ],
+          "price_errors": [
+            "MULTIPLE_PRICE_OBSERVATIONS_FOR_MARKET:2",
+            "OFFER[0]:PRICE_BASIS_NOT_ADMISSIBLE:canonical_list_price",
+            "OFFER[0]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+            "OFFER[0]:SOURCE_MARKET_MISMATCH:None",
+            "OFFER[0]:SOURCE_URL_MISSING",
+            "OFFER[0]:VALUE_STATUS_NOT_VERIFIED",
+            "OFFER[1]:MISSING_PRICE_DATE",
+            "OFFER[1]:PRICE_BASIS_NOT_ADMISSIBLE:oem_list_price_brutto_eur",
+            "OFFER[1]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+            "OFFER[1]:SOURCE_MARKET_MISMATCH:None",
+            "OFFER[1]:VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "technical_complete": false,
+          "statutory_supported": false,
+          "row_digest": "ea08546a0f74da2b0566610aaecf6c33659ddc4977d9089f4b4d94f4e72319cc",
+          "offers": [
+            {
+              "market": "AT",
+              "price_value": 50490.0,
+              "currency": "EUR",
+              "price_basis": "canonical_list_price",
+              "price_date": "2026-11-02",
+              "source_id": "catalog:renault.scenic.etech.220-long-range-iconic.json",
+              "source_ids": [
+                "catalog:renault.scenic.etech.220-long-range-iconic.json"
+              ]
+            },
+            {
+              "country": "AT",
+              "market": "AT",
+              "currency": "EUR",
+              "price_value": 50490.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
+              "source_id": "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+              "note": "Renault AT Scenic Preisliste: Iconic Long Range €50,490.",
+              "source_ids": [
+                "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
+              ]
+            },
+            {
+              "country": "DE",
+              "market": "DE",
+              "currency": "EUR",
+              "price_value": 46250.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://www.renault.de/elektromodelle/scenic-e-tech-electric.html",
+              "source_id": "R-INT-058:RENAULT_DE_MY26_UPE",
+              "note": "Renault DE Scenic Iconic 220 €46,250.",
+              "source_ids": [
+                "R-INT-058:RENAULT_DE_MY26_UPE"
+              ]
+            }
+          ],
+          "specs": {
+            "electric_continuous_power_kw": 55.0,
+            "electric_peak_power_kw": 160.0,
+            "system_power_kw": null,
+            "combustion_power_kw": null,
+            "battery_usable_kwh": 89.0,
+            "battery_gross_kwh": null,
+            "battery_unspecified_kwh": null,
+            "wltp_consumption_kwh_100km": 17.6,
+            "measured_consumption_kwh_100km": 20.6,
+            "wltp_consumption_l_100km": null,
+            "wltp_range_km": null,
+            "measured_range_km": null,
+            "at_own_weight_kg": 1927.0,
+            "curb_weight_kg": null,
+            "gross_vehicle_weight_kg": 2340.0
+          }
+        },
+        {
+          "canonical_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
+          "exists_in_inventory": true,
+          "in_89_pairs": true,
+          "pair_markets": [
+            "AT",
+            "DE"
+          ],
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "matrix": {
+            "tier": "TCO_READY_AT_AND_DE",
+            "at_ready": true,
+            "de_ready": true,
+            "scenario_verified": false,
+            "missing_at_fields": [],
+            "missing_de_fields": [],
+            "readiness_blockers": null
+          },
+          "strict_b17_blockers": [
+            "APPLICABLE_MARKETS_NOT_DECLARED",
+            "ENGINE_SMOKE_EVIDENCE_NOT_RECORDED",
+            "HUMAN_REVIEW_NOT_APPROVED",
+            "PRICE_EVIDENCE_NOT_ADMISSIBLE: MULTIPLE_PRICE_OBSERVATIONS_FOR_MARKET:2; OFFER[0]:PRICE_BASIS_NOT_ADMISSIBLE:UPE (Unverbindliche Preisempfehlung, brutto); OFFER[0]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None; OFFER[0]:SOURCE_MARKET_MISMATCH:None; OFFER[0]:SOURCE_URL_MISSING; OFFER[0]:VALUE_STATUS_NOT_VERIFIED; OFFER[1]:MISSING_PRICE_DATE; OFFER[1]:PRICE_BASIS_NOT_ADMISSIBLE:oem_list_price_brutto_eur; OFFER[1]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None; OFFER[1]:SOURCE_MARKET_MISMATCH:None; OFFER[1]:VALUE_STATUS_NOT_VERIFIED",
+            "STATUTORY_EVIDENCE_NOT_ADMISSIBLE: electric_peak_power_kw,electric_continuous_power_kw,gross_vehicle_weight_kg,wltp_consumption_kwh_100km,at_own_weight_kg",
+            "TECHNICAL_INCOMPLETE: missing=curb_weight_kg,battery_gross_kwh_or_battery_usable_kwh; assertion_issues=curb_weight_kg:ASSERTION_COUNT_NOT_1:0"
+          ],
+          "price_errors": [
+            "MULTIPLE_PRICE_OBSERVATIONS_FOR_MARKET:2",
+            "OFFER[0]:PRICE_BASIS_NOT_ADMISSIBLE:UPE (Unverbindliche Preisempfehlung, brutto)",
+            "OFFER[0]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+            "OFFER[0]:SOURCE_MARKET_MISMATCH:None",
+            "OFFER[0]:SOURCE_URL_MISSING",
+            "OFFER[0]:VALUE_STATUS_NOT_VERIFIED",
+            "OFFER[1]:MISSING_PRICE_DATE",
+            "OFFER[1]:PRICE_BASIS_NOT_ADMISSIBLE:oem_list_price_brutto_eur",
+            "OFFER[1]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+            "OFFER[1]:SOURCE_MARKET_MISMATCH:None",
+            "OFFER[1]:VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "technical_complete": false,
+          "statutory_supported": false,
+          "row_digest": "f558e5020cad9987662c0e9e4478511d871b282074be5522ea6b0f9edf65f584",
+          "offers": [
+            {
+              "market": "AT",
+              "price_value": 50490.0,
+              "currency": "EUR",
+              "price_basis": "UPE (Unverbindliche Preisempfehlung, brutto)",
+              "price_date": "2026-11-02",
+              "vat_status": "brutto (inkl. 20% MwSt und NoVA, Oesterreich)",
+              "source_id": "atlas:scenic-at-iconic-electric-220-long-range",
+              "source_ids": [
+                "atlas:scenic-at-iconic-electric-220-long-range"
+              ]
+            },
+            {
+              "country": "AT",
+              "market": "AT",
+              "currency": "EUR",
+              "price_value": 50490.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
+              "source_id": "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+              "note": "Renault AT Scenic Preisliste: Iconic Long Range €50,490.",
+              "source_ids": [
+                "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
+              ]
+            },
+            {
+              "country": "DE",
+              "market": "DE",
+              "currency": "EUR",
+              "price_value": 46250.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://www.renault.de/elektromodelle/scenic-e-tech-electric.html",
+              "source_id": "R-INT-058:RENAULT_DE_MY26_UPE",
+              "note": "Renault DE Scenic Iconic 220 €46,250.",
+              "source_ids": [
+                "R-INT-058:RENAULT_DE_MY26_UPE"
+              ]
+            }
+          ],
+          "specs": {
+            "electric_continuous_power_kw": 55.0,
+            "electric_peak_power_kw": 160.0,
+            "system_power_kw": 160.0,
+            "combustion_power_kw": null,
+            "battery_usable_kwh": null,
+            "battery_gross_kwh": null,
+            "battery_unspecified_kwh": 89.0,
+            "wltp_consumption_kwh_100km": 17.6,
+            "measured_consumption_kwh_100km": null,
+            "wltp_consumption_l_100km": null,
+            "wltp_range_km": 642.0,
+            "measured_range_km": null,
+            "at_own_weight_kg": 1852.0,
+            "curb_weight_kg": null,
+            "gross_vehicle_weight_kg": 2340.0
+          }
+        }
+      ],
+      "present_in_89_pairs": true,
+      "previously_approved": false,
+      "prior_approval_evidence": "reviews.json is empty; catalog provenance.reviewed_by is null; catalog status is proposed/current; historic runs are conditional demonstrations, not approvals.",
+      "prior_demonstration": {
+        "engine_run_report_exists": true,
+        "scenario_exists": true,
+        "acceptance_class": "CONDITIONAL_SCENARIO_CANDIDATE",
+        "publication_ready": false
+      },
+      "source_documents_remain_available": {
+        "catalog_record_present": true,
+        "evidence_artifact_present": true,
+        "engine_run_present": true,
+        "raw_bytes_redistribution_status": "not all raw documents archived in repo; catalog sources include RESEARCH_ONLY licence notes",
+        "source_urls": [
+          "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
+          "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf"
+        ]
+      },
+      "required_statutory_fields_supported": {
+        "under_admission_gate": false,
+        "catalog_numeric_fields_present": {
+          "own_weight_kg": 1927,
+          "max_permissible_mass_kg": 2340,
+          "electric_continuous_power_w": 55000,
+          "consumption_wh_km": {
+            "wltp_combined": 176,
+            "real_world": 206
+          },
+          "battery_usable_wh": 89000
+        },
+        "catalog_field_provenance_approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "admission_failures": "All inventory rows fail strict admission evidence and review gates; see inventory_rows strict_b17_blockers."
+      },
+      "current_pipeline_rejects": true,
+      "rejection_reason_summary": "Conditional calculation row can pass matrix numeric checks, but strict admission rejects because price evidence metadata/date, assertion evidence metadata, applicable_markets and digest-bound review are missing; some catalog variant fields are approximate and tax packs are draft.",
+      "rejection_justified": {
+        "for_production_admission": true,
+        "for_conditional_calculation_demonstration": false,
+        "explanation": "Repository admission contract rightly rejects unverified metadata and missing review. Historic conditional runs used draft tax packs and explicit approximate/unsourced assumptions, so they are demonstrations only."
+      },
+      "former_calculations_relied_on_assumptions": {
+        "yes": true,
+        "tax_pack_draft": true,
+        "approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "sources_with_research_only_license": [
+          "Renault Oesterreich GmbH — Renault Scenic E-Tech Preisliste und technische Daten (Oesterreich)"
+        ],
+        "blocking_verifiable_status": [
+          "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
+          "AT pack VERIFIED gate (G-01..G-25; #280 field-provenance gate unmerged)",
+          "independent acceptance per mission Chore 8",
+          "DATA-RIGHTS clearance: OEM price-list license terms are RESEARCH_ONLY and forbid catalog activation per docs/data-rights-policy.md; the ROADWORTHY owner directive covers conditional-scenario use only"
+        ]
+      }
+    },
+    {
+      "control_name": "Kia EV3 Air Standard",
+      "primary_canonical_id": "kia.ev3.sv.air-standard-range.suv.my2027.bev",
+      "resolved_canonical_ids": [
+        "kia.ev3.sv.air-standard-range.suv.my2027.bev",
+        "kia.ev3.58-3-kwh-air.bev",
+        "kia.ev3.81-4-kwh-air.bev"
+      ],
+      "catalog_variant_id": "kia.ev3.standard-range-air",
+      "catalog_file": {
+        "path": "catalog/variants/kia.ev3.standard-range-air.json",
+        "exists": true,
+        "sha256": "0e6015663c27ad94af00d757f55b14482abf3c5911259cd73260dd8f75d684b2"
+      },
+      "evidence_artifact": {
+        "path": "data/research/roadworthy/kia_ev3_at_evidence_20261206.json",
+        "exists": true,
+        "sha256": "4d5d0d8ee90ba3fecc6e2a6a99685e7257768a1154695bff4517f6eb235a2b42"
+      },
+      "scenario_file": {
+        "path": "docs/roadworthy/engine_runs/scenario_kia.ev3.standard-range-air.json",
+        "exists": true,
+        "sha256": "7e898ccf95d4ffb0166bf05c26d84ac6e388fa0f7769fdfa013ef72929650986"
+      },
+      "engine_report_file": {
+        "path": "docs/roadworthy/engine_runs/report_kia.ev3.standard-range-air.html",
+        "exists": true,
+        "sha256": "7027ae87a266404ddea478c59b99e4826815b054447b0ade0f08e0a0cc1b1dcc"
+      },
+      "catalog_status": "proposed",
+      "catalog_provenance_reviewed_by": null,
+      "catalog_acceptance_class": "CONDITIONAL_SCENARIO_CANDIDATE",
+      "catalog_publication_ready": false,
+      "catalog_blocking_verifiable_status": [
+        "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
+        "AT pack VERIFIED gate (G-01..G-25; #280 field-provenance gate unmerged)",
+        "independent acceptance per mission Chore 8",
+        "DATA-RIGHTS clearance: OEM price-list license terms are RESEARCH_ONLY and forbid catalog activation per docs/data-rights-policy.md; the ROADWORTHY owner directive covers conditional-scenario use only"
+      ],
+      "catalog_price_tier": "approximate",
+      "catalog_price": {
+        "price_tier": "approximate",
+        "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+        "source_date": "2026-12-06",
+        "market": "AT",
+        "vat_basis": "AT Richtpreis brutto inkl. 20% MwSt; netto NOT printed by the source"
+      },
+      "catalog_field_provenance_status": {
+        "variant_id": "verified",
+        "identity.make": "verified",
+        "identity.model": "verified",
+        "identity.variant_name": "verified",
+        "identity.powertrain": "verified",
+        "identity.vehicle_class": "verified",
+        "registration.first_registration_date": "approximate",
+        "dimensions.max_permissible_mass_kg": "verified",
+        "dimensions.own_weight_kg": "approximate",
+        "performance.electric_motor_continuous_power_w": "verified",
+        "emissions.co2_wltp_gpkm": "verified",
+        "energy.consumption_wh_km.real_world": "approximate",
+        "energy.consumption_wh_km.wltp_combined": "verified",
+        "offers.0.purchase_price_excl_vat_eur": "approximate",
+        "offers.0.list_price_minor": "verified",
+        "provenance.confidence": "verified"
+      },
+      "catalog_provenance_sources": [
+        {
+          "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
+          "name": "Kia Austria GmbH — Kia EV3 Preisliste und technische Daten (EV3MY27/2701)",
+          "url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "retrieved": "2026-12-06T22:05:00Z",
+          "licence": "OEM price list; RESEARCH_ONLY terms; use via OPERATION ROADWORTHY owner directive",
+          "role": "primary_official",
+          "confidence": "official",
+          "sha256": "f06b0fcd2256c27c5bf4b88421199f330f3ea96609f4c1be44d88a3619c43801"
+        },
+        {
+          "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
+          "name": "ADAC e.V. — ADAC Autotest: Kia EV3 (58,3 kWh) Earth (at6480)",
+          "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6480-kia-ev3-583-kwh-earth/kia-ev3-583-kwh-earth.pdf",
+          "retrieved": "2026-12-06T22:05:00Z",
+          "sha256": "f3c9785b2517145dc2912b6deff66dc8a7bcd4ef5edb27789b3a39389ccc0f31",
+          "licence": "published club test; factual data quotation",
+          "role": "corroborating_measurement",
+          "confidence": "medium"
+        }
+      ],
+      "evidence_artifact_top_keys": [
+        "collected_utc",
+        "collector",
+        "evidence_id",
+        "fields",
+        "open_items",
+        "operation",
+        "primary_sources",
+        "schema_version",
+        "subject"
+      ],
+      "scenario_adapter": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "offers.0.purchase_price_excl_vat_eur",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": null,
+        "owner_decision_fields": null,
+        "country_pack_status": "draft",
+        "tco": {
+          "co2_gkm": 0,
+          "contains_unsourced": true,
+          "cost_provenance": {
+            "energy": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "motor_tax": "STATUTORY",
+            "nova": "STATUTORY",
+            "tyres": "UNSOURCED_DEFAULT"
+          },
+          "country_pack": "AT@1.2.0-draft",
+          "currency": "EUR",
+          "data_confidence": "official",
+          "energy_5y_eur": 4488.75,
+          "first_registration_date": "2027-01-01",
+          "first_registration_date_source": "observed",
+          "fuel_type": "ELECTRIC",
+          "inputs": {
+            "annual_km": 15000,
+            "years": 5
+          },
+          "inspection_5y_eur": 94.0,
+          "inspection_count": 1,
+          "inspection_due_dates": [
+            "2030-01-01"
+          ],
+          "inspection_intervals_years": [
+            3,
+            2,
+            1,
+            1,
+            1
+          ],
+          "inspection_unit_cost_eur": 94.0,
+          "inspection_unit_cost_max_eur": 157.32,
+          "inspection_unit_cost_min_eur": 60.3,
+          "insurance_5y_eur": 4500,
+          "list_price_eur": null,
+          "maintenance_5y_eur": 750,
+          "make": "Kia",
+          "model": "EV3",
+          "monthly_eur": 217.83,
+          "motor_tax_horizon_eur": 1237.2,
+          "motor_tax_monthly_eur": 20.62,
+          "nova_eur": 0.0,
+          "ownership_start": "2027-01-01",
+          "power_kw": 0.0,
+          "powertrain": "bev",
+          "production_year": 2027,
+          "scenario_registration_date": null,
+          "total_5y_eur": 13069.95,
+          "tyres_5y_eur": 2000.0,
+          "variant_id": "kia.ev3.standard-range-air",
+          "variant_name": "Air Standard Range"
+        }
+      },
+      "inventory_rows": [
+        {
+          "canonical_id": "kia.ev3.sv.air-standard-range.suv.my2027.bev",
+          "exists_in_inventory": true,
+          "in_89_pairs": false,
+          "pair_markets": [],
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "matrix": {
+            "tier": "BLOCKED_EVIDENCE",
+            "at_ready": false,
+            "de_ready": false,
+            "scenario_verified": false,
+            "missing_at_fields": [],
+            "missing_de_fields": [],
+            "readiness_blockers": [
+              "QUARANTINED"
+            ]
+          },
+          "strict_b17_blockers": null,
+          "price_errors": null,
+          "technical_complete": null,
+          "statutory_supported": null,
+          "row_digest": "eaa746ca27d18bfba22cb18709ec76d09d6580c89e36bd00ba363c3727e40972",
+          "offers": [
+            {
+              "market": "AT",
+              "price_value": 37490.0,
+              "currency": "EUR",
+              "price_basis": "canonical_list_price",
+              "price_date": "2026-12-06",
+              "source_id": "catalog:kia.ev3.standard-range-air.json",
+              "source_ids": [
+                "catalog:kia.ev3.standard-range-air.json"
+              ]
+            },
+            {
+              "country": "DE",
+              "market": "DE",
+              "currency": "EUR",
+              "price_value": 36190.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "price_date": "2026-12",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://www.kia.com/de/modelle/ev3/technische-daten/",
+              "source_id": "NEXUS-334:kia.ev3.sv.air-standard-range.suv.my2027.bev:de_uvp",
+              "note": "Kia DE EV3 Air 58.3 kWh FWD UVP",
+              "source_ids": [
+                "NEXUS-334:kia.ev3.sv.air-standard-range.suv.my2027.bev:de_uvp"
+              ]
+            }
+          ],
+          "specs": {
+            "electric_continuous_power_kw": 50.0,
+            "electric_peak_power_kw": 150.0,
+            "system_power_kw": null,
+            "combustion_power_kw": null,
+            "battery_usable_kwh": 58.3,
+            "battery_gross_kwh": null,
+            "battery_unspecified_kwh": null,
+            "wltp_consumption_kwh_100km": 14.9,
+            "measured_consumption_kwh_100km": 17.1,
+            "wltp_consumption_l_100km": null,
+            "wltp_range_km": 436.0,
+            "measured_range_km": null,
+            "at_own_weight_kg": 1754.0,
+            "curb_weight_kg": null,
+            "gross_vehicle_weight_kg": 2270.0
+          }
+        },
+        {
+          "canonical_id": "kia.ev3.58-3-kwh-air.bev",
+          "exists_in_inventory": true,
+          "in_89_pairs": false,
+          "pair_markets": [],
+          "identity_status": "UNRESOLVED_OBSERVATION",
+          "matrix": {
+            "tier": "BLOCKED_EVIDENCE",
+            "at_ready": false,
+            "de_ready": false,
+            "scenario_verified": false,
+            "missing_at_fields": [],
+            "missing_de_fields": [],
+            "readiness_blockers": [
+              "UNRESOLVED_IDENTITY",
+              "QUARANTINED"
+            ]
+          },
+          "strict_b17_blockers": null,
+          "price_errors": null,
+          "technical_complete": null,
+          "statutory_supported": null,
+          "row_digest": "f5546f499c325e13bca6aef42234d643e0dca6b3ffb376e8b181e9fded382750",
+          "offers": [
+            {
+              "country": "DE",
+              "market": "DE",
+              "currency": "EUR",
+              "price_value": 36190.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "price_date": "2026-10-01",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
+              "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev",
+              "note": "Kia DE EV3 Preisliste (Stand 01.10.2026) Air 58.3 kWh FWD UVP EUR 36,190 inkl. 19% MwSt",
+              "source_ids": [
+                "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev"
+              ]
+            },
+            {
+              "country": "AT",
+              "market": "AT",
+              "currency": "EUR",
+              "price_value": 37490.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+              "source_id": "R-INT-023:KIA_AT_EV3_MY27_PRICELIST",
+              "note": "Kia AT EV3 MY27 Preisliste: Air 58.3 kWh FWD 150 kW, NoVA 0%, WLTP bis zu 436 km.",
+              "source_ids": [
+                "R-INT-023:KIA_AT_EV3_MY27_PRICELIST"
+              ]
+            }
+          ],
+          "specs": {
+            "electric_continuous_power_kw": 50.0,
+            "electric_peak_power_kw": 150.0,
+            "system_power_kw": null,
+            "combustion_power_kw": null,
+            "battery_usable_kwh": 58.3,
+            "battery_gross_kwh": null,
+            "battery_unspecified_kwh": null,
+            "wltp_consumption_kwh_100km": 14.9,
+            "measured_consumption_kwh_100km": null,
+            "wltp_consumption_l_100km": null,
+            "wltp_range_km": 436.0,
+            "measured_range_km": null,
+            "at_own_weight_kg": 1725.0,
+            "curb_weight_kg": null,
+            "gross_vehicle_weight_kg": 2270.0
+          }
+        },
+        {
+          "canonical_id": "kia.ev3.81-4-kwh-air.bev",
+          "exists_in_inventory": true,
+          "in_89_pairs": false,
+          "pair_markets": [],
+          "identity_status": "UNRESOLVED_OBSERVATION",
+          "matrix": {
+            "tier": "BLOCKED_EVIDENCE",
+            "at_ready": false,
+            "de_ready": false,
+            "scenario_verified": false,
+            "missing_at_fields": [],
+            "missing_de_fields": [],
+            "readiness_blockers": [
+              "UNRESOLVED_IDENTITY",
+              "QUARANTINED"
+            ]
+          },
+          "strict_b17_blockers": null,
+          "price_errors": null,
+          "technical_complete": null,
+          "statutory_supported": null,
+          "row_digest": "a516586cfdc2816b8682c9acf6feb9a483ee90010bf9f81af5f4400d8183683c",
+          "offers": [
+            {
+              "market": "AT",
+              "price_value": 42340.0,
+              "currency": "EUR",
+              "price_basis": "observed_gross",
+              "price_date": null,
+              "source_id": "NEXUS #147",
+              "source_ids": [
+                "NEXUS #147"
+              ]
+            },
+            {
+              "country": "DE",
+              "market": "DE",
+              "currency": "EUR",
+              "price_value": 41590.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "price_date": "2026-10-01",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
+              "source_id": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev",
+              "note": "Kia DE EV3 Preisliste (Stand 01.10.2026) Air 81.4 kWh FWD UVP EUR 41,590 inkl. 19% MwSt",
+              "source_ids": [
+                "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev"
+              ]
+            },
+            {
+              "country": "AT",
+              "market": "AT",
+              "currency": "EUR",
+              "price_value": 42740.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+              "source_id": "R-INT-023:KIA_AT_EV3_MY27_PRICELIST",
+              "note": "Kia AT EV3 MY27 Preisliste: Air 81.4 kWh FWD 150 kW, NoVA 0%, WLTP bis zu 605 km (supersedes €42,340).",
+              "source_ids": [
+                "R-INT-023:KIA_AT_EV3_MY27_PRICELIST"
+              ]
+            }
+          ],
+          "specs": {
+            "electric_continuous_power_kw": 50.0,
+            "electric_peak_power_kw": 150.0,
+            "system_power_kw": null,
+            "combustion_power_kw": null,
+            "battery_usable_kwh": 81.4,
+            "battery_gross_kwh": null,
+            "battery_unspecified_kwh": null,
+            "wltp_consumption_kwh_100km": 14.9,
+            "measured_consumption_kwh_100km": null,
+            "wltp_consumption_l_100km": null,
+            "wltp_range_km": 605.0,
+            "measured_range_km": null,
+            "at_own_weight_kg": 1810.0,
+            "curb_weight_kg": null,
+            "gross_vehicle_weight_kg": 2355.0
+          }
+        }
+      ],
+      "present_in_89_pairs": false,
+      "previously_approved": false,
+      "prior_approval_evidence": "reviews.json is empty; catalog provenance.reviewed_by is null; catalog status is proposed/current; historic runs are conditional demonstrations, not approvals.",
+      "prior_demonstration": {
+        "engine_run_report_exists": true,
+        "scenario_exists": true,
+        "acceptance_class": "CONDITIONAL_SCENARIO_CANDIDATE",
+        "publication_ready": false
+      },
+      "source_documents_remain_available": {
+        "catalog_record_present": true,
+        "evidence_artifact_present": true,
+        "engine_run_present": true,
+        "raw_bytes_redistribution_status": "not all raw documents archived in repo; catalog sources include RESEARCH_ONLY licence notes",
+        "source_urls": [
+          "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6480-kia-ev3-583-kwh-earth/kia-ev3-583-kwh-earth.pdf"
+        ]
+      },
+      "required_statutory_fields_supported": {
+        "under_admission_gate": false,
+        "catalog_numeric_fields_present": {
+          "own_weight_kg": 1754,
+          "max_permissible_mass_kg": 2270,
+          "electric_continuous_power_w": 50000,
+          "consumption_wh_km": {
+            "wltp_combined": 149,
+            "real_world": 171
+          },
+          "battery_usable_wh": 58300
+        },
+        "catalog_field_provenance_approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "offers.0.purchase_price_excl_vat_eur",
+          "registration.first_registration_date"
+        ],
+        "admission_failures": "All inventory rows fail strict admission evidence and review gates; see inventory_rows strict_b17_blockers."
+      },
+      "current_pipeline_rejects": true,
+      "rejection_reason_summary": "Conditional calculation row can pass matrix numeric checks, but strict admission rejects because price evidence metadata/date, assertion evidence metadata, applicable_markets and digest-bound review are missing; some catalog variant fields are approximate and tax packs are draft.",
+      "rejection_justified": {
+        "for_production_admission": true,
+        "for_conditional_calculation_demonstration": false,
+        "explanation": "Repository admission contract rightly rejects unverified metadata and missing review. Historic conditional runs used draft tax packs and explicit approximate/unsourced assumptions, so they are demonstrations only."
+      },
+      "former_calculations_relied_on_assumptions": {
+        "yes": true,
+        "tax_pack_draft": true,
+        "approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "offers.0.purchase_price_excl_vat_eur",
+          "registration.first_registration_date"
+        ],
+        "sources_with_research_only_license": [
+          "Kia Austria GmbH — Kia EV3 Preisliste und technische Daten (EV3MY27/2701)"
+        ],
+        "blocking_verifiable_status": [
+          "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
+          "AT pack VERIFIED gate (G-01..G-25; #280 field-provenance gate unmerged)",
+          "independent acceptance per mission Chore 8",
+          "DATA-RIGHTS clearance: OEM price-list license terms are RESEARCH_ONLY and forbid catalog activation per docs/data-rights-policy.md; the ROADWORTHY owner directive covers conditional-scenario use only"
+        ]
+      }
+    },
+    {
+      "control_name": "Tesla Model Y RWD Juniper",
+      "primary_canonical_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+      "resolved_canonical_ids": [
+        "tesla.model-y.juniper.standard-rwd.my2025.bev",
+        "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+        "tesla.model-y.juniper.standard-rwd.bev"
+      ],
+      "catalog_variant_id": "tesla.model-y.hinterradantrieb.rwd",
+      "catalog_file": {
+        "path": "catalog/variants/tesla.model-y.hinterradantrieb.rwd.json",
+        "exists": true,
+        "sha256": "2e33007205c346b5528102311aa52dce93435b29bfac533a72d439575b2f60f4"
+      },
+      "evidence_artifact": {
+        "path": "data/research/roadworthy/tesla_model_y_at_evidence_20261206.json",
+        "exists": true,
+        "sha256": "bb0f65c56513b379211a717279ecde4ef73f64e1acc678b2a2c5c60247c79c36"
+      },
+      "scenario_file": {
+        "path": "docs/roadworthy/engine_runs/scenario_tesla.model-y.hinterradantrieb.rwd.json",
+        "exists": true,
+        "sha256": "5098d116d0394cbefa7b6bd1a5016049435cb4d2bd7f3ebf7f5fd2b99692e2d5"
+      },
+      "engine_report_file": {
+        "path": "docs/roadworthy/engine_runs/report_tesla.model-y.hinterradantrieb.rwd.json",
+        "exists": true,
+        "sha256": "00fc6fc008f8abcea2cc508c045b25450b87ac607173b4a7cf891f65e5e49257"
+      },
+      "catalog_status": "proposed",
+      "catalog_provenance_reviewed_by": null,
+      "catalog_acceptance_class": "CONDITIONAL_SCENARIO_CANDIDATE",
+      "catalog_publication_ready": false,
+      "catalog_blocking_verifiable_status": [
+        "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
+        "AT pack VERIFIED gate (G-01..G-25; #280 field-provenance gate unmerged)",
+        "independent acceptance per mission Chore 8",
+        "DATA-RIGHTS clearance: OEM price-list license terms are RESEARCH_ONLY and forbid catalog activation per docs/data-rights-policy.md; the ROADWORTHY owner directive covers conditional-scenario use only"
+      ],
+      "catalog_price_tier": "approximate",
+      "catalog_price": {
+        "price_tier": "approximate",
+        "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+        "source_date": "2026-02-19",
+        "market": "AT",
+        "vat_basis": "Tesla AT list price brutto inkl. 20% MwSt; netto NOT printed by any collected source"
+      },
+      "catalog_field_provenance_status": {
+        "variant_id": "verified",
+        "identity.make": "verified",
+        "identity.model": "verified",
+        "identity.variant_name": "verified",
+        "identity.powertrain": "verified",
+        "identity.vehicle_class": "verified",
+        "registration.first_registration_date": "approximate",
+        "dimensions.max_permissible_mass_kg": "approximate",
+        "dimensions.own_weight_kg": "approximate",
+        "performance.electric_motor_continuous_power_w": "verified",
+        "emissions.co2_wltp_gpkm": "verified",
+        "energy.consumption_wh_km.real_world": "approximate",
+        "energy.consumption_wh_km.wltp_combined": "verified",
+        "offers.0.purchase_price_excl_vat_eur": "approximate",
+        "offers.0.list_price_minor": "verified",
+        "provenance.confidence": "verified"
+      },
+      "catalog_provenance_sources": [
+        {
+          "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
+          "name": "ADAC e.V. — ADAC Autotest: Tesla Model Y (at6613) — test configuration 220 kW RWD (Juniper)",
+          "url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+          "retrieved": "2026-12-06T22:05:00Z",
+          "licence": "published club test; factual price quotation (Tesla AT list price)",
+          "role": "primary_official",
+          "confidence": "official",
+          "sha256": "3c117d34668362fac634e0645f754c3969510ab96011cc808afb85d811704d50"
+        },
+        {
+          "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
+          "name": "OeAMTC (auto touring) — Tesla Model Y Hinterradantrieb: Einstiegsmodell im Test (19.02.2026)",
+          "url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+          "retrieved": "2026-12-06T22:30:00Z",
+          "sha256": null,
+          "licence": "published club test; factual data quotation",
+          "role": "corroborating_measurement",
+          "confidence": "medium"
+        }
+      ],
+      "evidence_artifact_top_keys": [
+        "collected_utc",
+        "collector",
+        "evidence_id",
+        "fields",
+        "open_items",
+        "operation",
+        "primary_sources",
+        "schema_version",
+        "subject"
+      ],
+      "scenario_adapter": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.max_permissible_mass_kg",
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "offers.0.purchase_price_excl_vat_eur",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": null,
+        "owner_decision_fields": null,
+        "country_pack_status": "draft",
+        "tco": {
+          "co2_gkm": 0,
+          "contains_unsourced": true,
+          "cost_provenance": {
+            "energy": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "motor_tax": "STATUTORY",
+            "nova": "STATUTORY",
+            "tyres": "UNSOURCED_DEFAULT"
+          },
+          "country_pack": "AT@1.2.0-draft",
+          "currency": "EUR",
+          "data_confidence": "official",
+          "energy_5y_eur": 4305.0,
+          "first_registration_date": "2025-01-01",
+          "first_registration_date_source": "observed",
+          "fuel_type": "ELECTRIC",
+          "inputs": {
+            "annual_km": 15000,
+            "years": 5
+          },
+          "inspection_5y_eur": 94.0,
+          "inspection_count": 1,
+          "inspection_due_dates": [
+            "2028-01-01"
+          ],
+          "inspection_intervals_years": [
+            3,
+            2,
+            1,
+            1,
+            1
+          ],
+          "inspection_unit_cost_eur": 94.0,
+          "inspection_unit_cost_max_eur": 157.32,
+          "inspection_unit_cost_min_eur": 60.3,
+          "insurance_5y_eur": 4500,
+          "list_price_eur": null,
+          "maintenance_5y_eur": 750,
+          "make": "Tesla",
+          "model": "Model Y",
+          "monthly_eur": 238.38,
+          "motor_tax_horizon_eur": 2653.8,
+          "motor_tax_monthly_eur": 44.23,
+          "nova_eur": 0.0,
+          "ownership_start": "2025-01-01",
+          "power_kw": 0.0,
+          "powertrain": "bev",
+          "production_year": 2025,
+          "scenario_registration_date": null,
+          "total_5y_eur": 14302.8,
+          "tyres_5y_eur": 2000.0,
+          "variant_id": "tesla.model-y.hinterradantrieb.rwd",
+          "variant_name": "Hinterradantrieb"
+        }
+      },
+      "inventory_rows": [
+        {
+          "canonical_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+          "exists_in_inventory": true,
+          "in_89_pairs": true,
+          "pair_markets": [
+            "AT",
+            "DE"
+          ],
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "matrix": {
+            "tier": "TCO_READY_AT_AND_DE",
+            "at_ready": true,
+            "de_ready": true,
+            "scenario_verified": true,
+            "missing_at_fields": [],
+            "missing_de_fields": [],
+            "readiness_blockers": null
+          },
+          "strict_b17_blockers": [
+            "APPLICABLE_MARKETS_NOT_DECLARED",
+            "CONFLICT:wltp_consumption_kwh_100km",
+            "HUMAN_REVIEW_NOT_APPROVED",
+            "PRICE_EVIDENCE_NOT_ADMISSIBLE: MULTIPLE_PRICE_OBSERVATIONS_FOR_MARKET:2; OFFER[0]:PRICE_BASIS_NOT_ADMISSIBLE:canonical_list_price; OFFER[0]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None; OFFER[0]:SOURCE_MARKET_MISMATCH:None; OFFER[0]:SOURCE_URL_MISSING; OFFER[0]:VALUE_STATUS_NOT_VERIFIED; OFFER[1]:PRICE_DATE_NOT_ISO_DAY:2026-12; OFFER[1]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None; OFFER[1]:SOURCE_MARKET_MISMATCH:None; OFFER[1]:SOURCE_URL_MISSING; OFFER[1]:VALUE_STATUS_NOT_VERIFIED",
+            "STATUTORY_EVIDENCE_NOT_ADMISSIBLE: electric_continuous_power_kw,curb_weight_kg,battery_gross_kwh,at_own_weight_kg",
+            "TECHNICAL_INCOMPLETE: assertion_issues=electric_peak_power_kw:ASSERTION_COUNT_NOT_1:2,gross_vehicle_weight_kg:ASSERTION_COUNT_NOT_1:2,wltp_consumption_kwh_100km:ASSERTION_COUNT_NOT_1:2,battery_usable_kwh:ASSERTION_COUNT_NOT_1:2"
+          ],
+          "price_errors": [
+            "MULTIPLE_PRICE_OBSERVATIONS_FOR_MARKET:2",
+            "OFFER[0]:PRICE_BASIS_NOT_ADMISSIBLE:canonical_list_price",
+            "OFFER[0]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+            "OFFER[0]:SOURCE_MARKET_MISMATCH:None",
+            "OFFER[0]:SOURCE_URL_MISSING",
+            "OFFER[0]:VALUE_STATUS_NOT_VERIFIED",
+            "OFFER[1]:PRICE_DATE_NOT_ISO_DAY:2026-12",
+            "OFFER[1]:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+            "OFFER[1]:SOURCE_MARKET_MISMATCH:None",
+            "OFFER[1]:SOURCE_URL_MISSING",
+            "OFFER[1]:VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "technical_complete": false,
+          "statutory_supported": false,
+          "row_digest": "1f7bf7bea9ce118c591c0988b0e699c0b657eeb051c540ab54a274b30abd5d29",
+          "offers": [
+            {
+              "market": "AT",
+              "price_value": 39990.0,
+              "currency": "EUR",
+              "price_basis": "canonical_list_price",
+              "price_date": "2026-02-19",
+              "source_id": "catalog:tesla.model-y.hinterradantrieb.rwd.json",
+              "source_ids": [
+                "catalog:tesla.model-y.hinterradantrieb.rwd.json"
+              ]
+            },
+            {
+              "market": "AT",
+              "price_value": 39990.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12",
+              "source_id": "NEXUS #281",
+              "source_ids": [
+                "NEXUS #281"
+              ]
+            },
+            {
+              "market": "DE",
+              "price_value": 39990.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12",
+              "source_id": "NEXUS #281",
+              "source_ids": [
+                "NEXUS #281"
+              ]
+            }
+          ],
+          "specs": {
+            "electric_continuous_power_kw": 114.0,
+            "electric_peak_power_kw": 220.0,
+            "system_power_kw": null,
+            "combustion_power_kw": null,
+            "battery_usable_kwh": 60.0,
+            "battery_gross_kwh": 64.5,
+            "battery_unspecified_kwh": null,
+            "wltp_consumption_kwh_100km": 13.1,
+            "measured_consumption_kwh_100km": null,
+            "wltp_consumption_l_100km": null,
+            "wltp_range_km": 525.0,
+            "measured_range_km": 438.0,
+            "at_own_weight_kg": 1906.0,
+            "curb_weight_kg": 1981.0,
+            "gross_vehicle_weight_kg": 2416.0
+          }
+        },
+        {
+          "canonical_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+          "exists_in_inventory": true,
+          "in_89_pairs": true,
+          "pair_markets": [
+            "AT",
+            "DE"
+          ],
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "matrix": {
+            "tier": "TCO_READY_AT_AND_DE",
+            "at_ready": true,
+            "de_ready": true,
+            "scenario_verified": false,
+            "missing_at_fields": [],
+            "missing_de_fields": [],
+            "readiness_blockers": null
+          },
+          "strict_b17_blockers": [
+            "APPLICABLE_MARKETS_NOT_DECLARED",
+            "ENGINE_SMOKE_EVIDENCE_NOT_RECORDED",
+            "HUMAN_REVIEW_NOT_APPROVED",
+            "PRICE_EVIDENCE_NOT_ADMISSIBLE: PRICE_DATE_NOT_ISO_DAY:2026-12; SOURCE_KIND_NOT_VERIFIED_ALLOWED:None; SOURCE_MARKET_MISMATCH:None; SOURCE_URL_MISSING; VALUE_STATUS_NOT_VERIFIED",
+            "STATUTORY_EVIDENCE_NOT_ADMISSIBLE: electric_peak_power_kw,electric_continuous_power_kw,curb_weight_kg,gross_vehicle_weight_kg,wltp_consumption_kwh_100km,battery_gross_kwh,battery_usable_kwh,at_own_weight_kg"
+          ],
+          "price_errors": [
+            "PRICE_DATE_NOT_ISO_DAY:2026-12",
+            "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+            "SOURCE_MARKET_MISMATCH:None",
+            "SOURCE_URL_MISSING",
+            "VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "technical_complete": true,
+          "statutory_supported": false,
+          "row_digest": "070e9b9b0d158cc5b0c7c2bf3eaa6e252d03d41ac6a926f79f90f5e88c4fb2e8",
+          "offers": [
+            {
+              "market": "AT",
+              "price_value": 49990.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12",
+              "source_id": "NEXUS #281",
+              "source_ids": [
+                "NEXUS #281"
+              ]
+            },
+            {
+              "country": "DE",
+              "market": "DE",
+              "currency": "EUR",
+              "price_value": 49990.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "price_date": "2026-12-17",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+              "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+              "note": "ADAC exact trim page (Tesla Model Y Maximum Range RWD, 220 kW, 06/25-10/25): Leergewicht (EU) 1976 kg -> 1976 - 75 = 1901 kg; Grundpreis DE 49.990 EUR. Tesla AT official 30-minute power table (https://www.tesla.com/de_at/support/maximum-30-minute-power-values): Maximale Reichweite Hinterradantrieb 114 kW (rear).",
+              "source_ids": [
+                "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+              ]
+            }
+          ],
+          "specs": {
+            "electric_continuous_power_kw": 114.0,
+            "electric_peak_power_kw": 220.0,
+            "system_power_kw": null,
+            "combustion_power_kw": null,
+            "battery_usable_kwh": 79.0,
+            "battery_gross_kwh": 83.0,
+            "battery_unspecified_kwh": null,
+            "wltp_consumption_kwh_100km": 14.5,
+            "measured_consumption_kwh_100km": null,
+            "wltp_consumption_l_100km": null,
+            "wltp_range_km": 603.0,
+            "measured_range_km": null,
+            "at_own_weight_kg": 1901.0,
+            "curb_weight_kg": 2010.0,
+            "gross_vehicle_weight_kg": 2445.0
+          }
+        },
+        {
+          "canonical_id": "tesla.model-y.juniper.standard-rwd.bev",
+          "exists_in_inventory": true,
+          "in_89_pairs": false,
+          "pair_markets": [],
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "matrix": {
+            "tier": "BLOCKED_EVIDENCE",
+            "at_ready": false,
+            "de_ready": false,
+            "scenario_verified": false,
+            "missing_at_fields": [
+              "gross_vehicle_weight_kg"
+            ],
+            "missing_de_fields": [
+              "gross_vehicle_weight_kg"
+            ],
+            "readiness_blockers": [
+              "QUARANTINED"
+            ]
+          },
+          "strict_b17_blockers": null,
+          "price_errors": null,
+          "technical_complete": null,
+          "statutory_supported": null,
+          "row_digest": "66adaecb8f062ff751adc4c57e09b5886e73b2d8cc85ccc5aae745573dec6e29",
+          "offers": [
+            {
+              "market": "AT",
+              "price_value": 40990.0,
+              "currency": "EUR",
+              "price_basis": "observed_gross",
+              "price_date": "2026-10-30",
+              "source_id": "NEXUS #143",
+              "source_ids": [
+                "NEXUS #143",
+                "NEXUS #147",
+                "NEXUS #165"
+              ]
+            },
+            {
+              "market": "AT",
+              "price_value": 40990.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12-05",
+              "source_id": "NEXUS #204",
+              "source_ids": [
+                "NEXUS #204"
+              ]
+            },
+            {
+              "country": "DE",
+              "market": "DE",
+              "currency": "EUR",
+              "price_value": 39990.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "price_date": "2026-12-17",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345381/",
+              "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+              "note": "ADAC exact trim page (Tesla Model Y Standard RWD, 220 kW, ab 10/25): Zul. Gesamtgewicht 2416 kg; Grundpreis DE 39.990 EUR.",
+              "source_ids": [
+                "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+              ]
+            }
+          ],
+          "specs": {
+            "electric_continuous_power_kw": 114.0,
+            "electric_peak_power_kw": 220.0,
+            "system_power_kw": null,
+            "combustion_power_kw": null,
+            "battery_usable_kwh": null,
+            "battery_gross_kwh": null,
+            "battery_unspecified_kwh": null,
+            "wltp_consumption_kwh_100km": 13.1,
+            "measured_consumption_kwh_100km": null,
+            "wltp_consumption_l_100km": null,
+            "wltp_range_km": 534.0,
+            "measured_range_km": null,
+            "at_own_weight_kg": 1981.0,
+            "curb_weight_kg": null,
+            "gross_vehicle_weight_kg": null
+          }
+        }
+      ],
+      "present_in_89_pairs": true,
+      "previously_approved": false,
+      "prior_approval_evidence": "reviews.json is empty; catalog provenance.reviewed_by is null; catalog status is proposed/current; historic runs are conditional demonstrations, not approvals.",
+      "prior_demonstration": {
+        "engine_run_report_exists": true,
+        "scenario_exists": true,
+        "acceptance_class": "CONDITIONAL_SCENARIO_CANDIDATE",
+        "publication_ready": false
+      },
+      "source_documents_remain_available": {
+        "catalog_record_present": true,
+        "evidence_artifact_present": true,
+        "engine_run_present": true,
+        "raw_bytes_redistribution_status": "not all raw documents archived in repo; catalog sources include RESEARCH_ONLY licence notes",
+        "source_urls": [
+          "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+          "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657"
+        ]
+      },
+      "required_statutory_fields_supported": {
+        "under_admission_gate": false,
+        "catalog_numeric_fields_present": {
+          "own_weight_kg": 1906,
+          "max_permissible_mass_kg": 2416,
+          "electric_continuous_power_w": 114000,
+          "consumption_wh_km": {
+            "wltp_combined": 131,
+            "real_world": 164
+          },
+          "battery_usable_wh": 60000
+        },
+        "catalog_field_provenance_approximate_fields": [
+          "dimensions.max_permissible_mass_kg",
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "offers.0.purchase_price_excl_vat_eur",
+          "registration.first_registration_date"
+        ],
+        "admission_failures": "All inventory rows fail strict admission evidence and review gates; see inventory_rows strict_b17_blockers."
+      },
+      "current_pipeline_rejects": true,
+      "rejection_reason_summary": "Conditional calculation row can pass matrix numeric checks, but strict admission rejects because price evidence metadata/date, assertion evidence metadata, applicable_markets and digest-bound review are missing; some catalog variant fields are approximate and tax packs are draft.",
+      "rejection_justified": {
+        "for_production_admission": true,
+        "for_conditional_calculation_demonstration": false,
+        "explanation": "Repository admission contract rightly rejects unverified metadata and missing review. Historic conditional runs used draft tax packs and explicit approximate/unsourced assumptions, so they are demonstrations only."
+      },
+      "former_calculations_relied_on_assumptions": {
+        "yes": true,
+        "tax_pack_draft": true,
+        "approximate_fields": [
+          "dimensions.max_permissible_mass_kg",
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "offers.0.purchase_price_excl_vat_eur",
+          "registration.first_registration_date"
+        ],
+        "sources_with_research_only_license": [],
+        "blocking_verifiable_status": [
+          "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
+          "AT pack VERIFIED gate (G-01..G-25; #280 field-provenance gate unmerged)",
+          "independent acceptance per mission Chore 8",
+          "DATA-RIGHTS clearance: OEM price-list license terms are RESEARCH_ONLY and forbid catalog activation per docs/data-rights-policy.md; the ROADWORTHY owner directive covers conditional-scenario use only"
+        ]
+      }
+    },
+    {
+      "control_name": "Volkswagen ID.3 Neo 79 Style",
+      "primary_canonical_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+      "resolved_canonical_ids": [
+        "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+        "volkswagen.id-3.neo-170-kw-79-kwh.rwd.elektrizitaet"
+      ],
+      "catalog_variant_id": "volkswagen.id3.neo.79-style",
+      "catalog_file": {
+        "path": "catalog/variants/volkswagen.id3.neo.79-style.json",
+        "exists": true,
+        "sha256": "ed2dbe46e4a0a3ff5b64bc2a02e7534d3226ae28aa748f73ae22eb15e51fb1ba"
+      },
+      "evidence_artifact": {
+        "path": "data/research/roadworthy/vw_id3_neo_at_evidence_20261206.json",
+        "exists": true,
+        "sha256": "a974bdacc8ab205ad6835a7693477c8cb9b4a8f580a9383ba4a8d22cb8229249"
+      },
+      "scenario_file": {
+        "path": "docs/roadworthy/engine_runs/scenario_volkswagen.id3.neo.79-style.json",
+        "exists": true,
+        "sha256": "2edbf8f4fe017d38b736bff36dde931a1385b6485d294f24f2caf69709526105"
+      },
+      "engine_report_file": {
+        "path": "docs/roadworthy/engine_runs/report_volkswagen.id3.neo.79-style.json",
+        "exists": true,
+        "sha256": "177f2d9d87a7f7cf462349db15ef0c3bda027f838cbd8fa869dbf75dd05dd366"
+      },
+      "catalog_status": "proposed",
+      "catalog_provenance_reviewed_by": null,
+      "catalog_acceptance_class": "CONDITIONAL_SCENARIO_CANDIDATE",
+      "catalog_publication_ready": false,
+      "catalog_blocking_verifiable_status": [
+        "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
+        "AT pack VERIFIED gate (G-01..G-25; #280 field-provenance gate unmerged)",
+        "independent acceptance per mission Chore 8",
+        "DATA-RIGHTS clearance: OEM price-list license terms are RESEARCH_ONLY and forbid catalog activation per docs/data-rights-policy.md; the ROADWORTHY owner directive covers conditional-scenario use only"
+      ],
+      "catalog_price_tier": "approximate",
+      "catalog_price": {
+        "price_tier": "approximate",
+        "source_url": "https://www.volkswagen.at/id3/id3/preisliste",
+        "source_date": "2026-12-04",
+        "market": "AT",
+        "vat_basis": "AT starting price brutto inkl. 20% MwSt (B010 rows); netto NOT printed by the source"
+      },
+      "catalog_field_provenance_status": {
+        "variant_id": "verified",
+        "identity.make": "verified",
+        "identity.model": "verified",
+        "identity.variant_name": "verified",
+        "identity.powertrain": "verified",
+        "identity.vehicle_class": "verified",
+        "registration.first_registration_date": "approximate",
+        "dimensions.max_permissible_mass_kg": "approximate",
+        "dimensions.own_weight_kg": "approximate",
+        "performance.electric_motor_continuous_power_w": "verified",
+        "emissions.co2_wltp_gpkm": "verified",
+        "energy.consumption_wh_km.real_world": "approximate",
+        "energy.consumption_wh_km.wltp_combined": "verified",
+        "offers.0.purchase_price_excl_vat_eur": "approximate",
+        "offers.0.list_price_minor": "verified",
+        "provenance.confidence": "verified"
+      },
+      "catalog_provenance_sources": [
+        {
+          "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
+          "name": "ADAC e.V. — ADAC Autotest: VW ID.3 Neo (79 kWh) Style (at6679)",
+          "url": "https://www.volkswagen.at/id3/id3/preisliste",
+          "retrieved": "2026-12-06T22:05:00Z",
+          "licence": "Copyright Volkswagen AG; RESEARCH_ONLY per docs/data-rights-policy.md; use via OPERATION ROADWORTHY owner directive",
+          "role": "primary_official",
+          "confidence": "official",
+          "sha256": "921438dfd47f9ee81ee33a4df07cbda168365cdf0346ecb7e7b1ae218c572de6"
+        },
+        {
+          "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
+          "name": "Volkswagen AG (price-list rows captured in MOTOR-ATLAS-MISTRAL-B010) — ID.3 AT price points (Neo 125/140/170 kW; per-trim starting prices)",
+          "url": "",
+          "retrieved": null,
+          "sha256": null,
+          "licence": "published club test; factual data quotation",
+          "role": "corroborating_measurement",
+          "confidence": "medium"
+        }
+      ],
+      "evidence_artifact_top_keys": [
+        "collected_utc",
+        "collector",
+        "evidence_id",
+        "fields",
+        "open_items",
+        "operation",
+        "primary_sources",
+        "schema_version",
+        "subject"
+      ],
+      "scenario_adapter": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.max_permissible_mass_kg",
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "offers.0.purchase_price_excl_vat_eur",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": null,
+        "owner_decision_fields": null,
+        "country_pack_status": "draft",
+        "tco": {
+          "co2_gkm": 0,
+          "contains_unsourced": true,
+          "cost_provenance": {
+            "energy": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "motor_tax": "STATUTORY",
+            "nova": "STATUTORY",
+            "tyres": "UNSOURCED_DEFAULT"
+          },
+          "country_pack": "AT@1.2.0-draft",
+          "currency": "EUR",
+          "data_confidence": "official",
+          "energy_5y_eur": 4725.0,
+          "first_registration_date": "2026-01-01",
+          "first_registration_date_source": "observed",
+          "fuel_type": "ELECTRIC",
+          "inputs": {
+            "annual_km": 15000,
+            "years": 5
+          },
+          "inspection_5y_eur": 94.0,
+          "inspection_count": 1,
+          "inspection_due_dates": [
+            "2029-01-01"
+          ],
+          "inspection_intervals_years": [
+            3,
+            2,
+            1,
+            1,
+            1
+          ],
+          "inspection_unit_cost_eur": 94.0,
+          "inspection_unit_cost_max_eur": 157.32,
+          "inspection_unit_cost_min_eur": 60.3,
+          "insurance_5y_eur": 4500,
+          "list_price_eur": null,
+          "maintenance_5y_eur": 750,
+          "make": "Volkswagen",
+          "model": "ID.3",
+          "monthly_eur": 231.88,
+          "motor_tax_horizon_eur": 1843.8,
+          "motor_tax_monthly_eur": 30.73,
+          "nova_eur": 0.0,
+          "ownership_start": "2026-01-01",
+          "power_kw": 0.0,
+          "powertrain": "bev",
+          "production_year": 2026,
+          "scenario_registration_date": null,
+          "total_5y_eur": 13912.8,
+          "tyres_5y_eur": 2000.0,
+          "variant_id": "volkswagen.id3.neo.79-style",
+          "variant_name": "Style 79 kWh"
+        }
+      },
+      "inventory_rows": [
+        {
+          "canonical_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+          "exists_in_inventory": true,
+          "in_89_pairs": true,
+          "pair_markets": [
+            "AT",
+            "DE"
+          ],
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "matrix": {
+            "tier": "TCO_READY_AT_AND_DE",
+            "at_ready": true,
+            "de_ready": true,
+            "scenario_verified": true,
+            "missing_at_fields": [],
+            "missing_de_fields": [],
+            "readiness_blockers": null
+          },
+          "strict_b17_blockers": [
+            "APPLICABLE_MARKETS_NOT_DECLARED",
+            "HUMAN_REVIEW_NOT_APPROVED",
+            "PRICE_EVIDENCE_NOT_ADMISSIBLE: PRICE_BASIS_NOT_ADMISSIBLE:canonical_list_price; SOURCE_KIND_NOT_VERIFIED_ALLOWED:None; SOURCE_MARKET_MISMATCH:None; SOURCE_URL_MISSING; VALUE_STATUS_NOT_VERIFIED",
+            "STATUTORY_EVIDENCE_NOT_ADMISSIBLE: electric_peak_power_kw,electric_continuous_power_kw,gross_vehicle_weight_kg,wltp_consumption_kwh_100km,battery_gross_kwh,battery_usable_kwh,at_own_weight_kg",
+            "TECHNICAL_INCOMPLETE: missing=curb_weight_kg; assertion_issues=curb_weight_kg:ASSERTION_COUNT_NOT_1:0"
+          ],
+          "price_errors": [
+            "PRICE_BASIS_NOT_ADMISSIBLE:canonical_list_price",
+            "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+            "SOURCE_MARKET_MISMATCH:None",
+            "SOURCE_URL_MISSING",
+            "VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "technical_complete": false,
+          "statutory_supported": false,
+          "row_digest": "d6b342b0f6eaaa4835e0b7869d256134723cfd4a3c55acfc788c2178ba8d0592",
+          "offers": [
+            {
+              "market": "AT",
+              "price_value": 48490.0,
+              "currency": "EUR",
+              "price_basis": "canonical_list_price",
+              "price_date": "2026-12-04",
+              "source_id": "catalog:volkswagen.id3.neo.79-style.json",
+              "source_ids": [
+                "catalog:volkswagen.id3.neo.79-style.json"
+              ]
+            },
+            {
+              "country": "DE",
+              "market": "DE",
+              "currency": "EUR",
+              "price_value": 33995.0,
+              "price_basis": "oem_list_price_brutto_eur",
+              "vat_status": "brutto_incl_vat",
+              "source_url": "https://www.volkswagen.de/de/modelle.html/__app/up.app",
+              "source_id": "R-INT-068:VW_OPEL_DE_PRICES",
+              "note": "VW DE ID.3 Neo Trend €33,995.",
+              "source_ids": [
+                "R-INT-068:VW_OPEL_DE_PRICES"
+              ]
+            }
+          ],
+          "specs": {
+            "electric_continuous_power_kw": 70.0,
+            "electric_peak_power_kw": 170.0,
+            "system_power_kw": null,
+            "combustion_power_kw": null,
+            "battery_usable_kwh": 79.0,
+            "battery_gross_kwh": 84.0,
+            "battery_unspecified_kwh": null,
+            "wltp_consumption_kwh_100km": 14.3,
+            "measured_consumption_kwh_100km": 18.0,
+            "wltp_consumption_l_100km": null,
+            "wltp_range_km": null,
+            "measured_range_km": null,
+            "at_own_weight_kg": 1966.0,
+            "curb_weight_kg": null,
+            "gross_vehicle_weight_kg": 2430.0
+          }
+        },
+        {
+          "canonical_id": "volkswagen.id-3.neo-170-kw-79-kwh.rwd.elektrizitaet",
+          "exists_in_inventory": true,
+          "in_89_pairs": false,
+          "pair_markets": [],
+          "identity_status": "UNRESOLVED_OBSERVATION",
+          "matrix": {
+            "tier": "BLOCKED_EVIDENCE",
+            "at_ready": false,
+            "de_ready": false,
+            "scenario_verified": false,
+            "missing_at_fields": [
+              "at_eur_price",
+              "supported_powertrain"
+            ],
+            "missing_de_fields": [
+              "de_eur_price",
+              "supported_powertrain"
+            ],
+            "readiness_blockers": [
+              "UNRESOLVED_IDENTITY"
+            ]
+          },
+          "strict_b17_blockers": null,
+          "price_errors": null,
+          "technical_complete": null,
+          "statutory_supported": null,
+          "row_digest": "2dd9de4b3cac3456b0be34dd0b303913f60e612ff642f5f0bb1c86d74bdc7fb1",
+          "offers": [],
+          "specs": {
+            "electric_continuous_power_kw": null,
+            "electric_peak_power_kw": 170.0,
+            "system_power_kw": 170.0,
+            "combustion_power_kw": null,
+            "battery_usable_kwh": null,
+            "battery_gross_kwh": null,
+            "battery_unspecified_kwh": 79.0,
+            "wltp_consumption_kwh_100km": null,
+            "measured_consumption_kwh_100km": null,
+            "wltp_consumption_l_100km": null,
+            "wltp_range_km": null,
+            "measured_range_km": null,
+            "at_own_weight_kg": null,
+            "curb_weight_kg": null,
+            "gross_vehicle_weight_kg": null
+          }
+        }
+      ],
+      "present_in_89_pairs": true,
+      "previously_approved": false,
+      "prior_approval_evidence": "reviews.json is empty; catalog provenance.reviewed_by is null; catalog status is proposed/current; historic runs are conditional demonstrations, not approvals.",
+      "prior_demonstration": {
+        "engine_run_report_exists": true,
+        "scenario_exists": true,
+        "acceptance_class": "CONDITIONAL_SCENARIO_CANDIDATE",
+        "publication_ready": false
+      },
+      "source_documents_remain_available": {
+        "catalog_record_present": true,
+        "evidence_artifact_present": true,
+        "engine_run_present": true,
+        "raw_bytes_redistribution_status": "not all raw documents archived in repo; catalog sources include RESEARCH_ONLY licence notes",
+        "source_urls": [
+          "https://www.volkswagen.at/id3/id3/preisliste",
+          ""
+        ]
+      },
+      "required_statutory_fields_supported": {
+        "under_admission_gate": false,
+        "catalog_numeric_fields_present": {
+          "own_weight_kg": 1966,
+          "max_permissible_mass_kg": 2430,
+          "electric_continuous_power_w": 70000,
+          "consumption_wh_km": {
+            "wltp_combined": 143,
+            "real_world": 180
+          },
+          "battery_usable_wh": 79000
+        },
+        "catalog_field_provenance_approximate_fields": [
+          "dimensions.max_permissible_mass_kg",
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "offers.0.purchase_price_excl_vat_eur",
+          "registration.first_registration_date"
+        ],
+        "admission_failures": "All inventory rows fail strict admission evidence and review gates; see inventory_rows strict_b17_blockers."
+      },
+      "current_pipeline_rejects": true,
+      "rejection_reason_summary": "Conditional calculation row can pass matrix numeric checks, but strict admission rejects because price evidence metadata/date, assertion evidence metadata, applicable_markets and digest-bound review are missing; some catalog variant fields are approximate and tax packs are draft.",
+      "rejection_justified": {
+        "for_production_admission": true,
+        "for_conditional_calculation_demonstration": false,
+        "explanation": "Repository admission contract rightly rejects unverified metadata and missing review. Historic conditional runs used draft tax packs and explicit approximate/unsourced assumptions, so they are demonstrations only."
+      },
+      "former_calculations_relied_on_assumptions": {
+        "yes": true,
+        "tax_pack_draft": true,
+        "approximate_fields": [
+          "dimensions.max_permissible_mass_kg",
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "offers.0.purchase_price_excl_vat_eur",
+          "registration.first_registration_date"
+        ],
+        "sources_with_research_only_license": [
+          "ADAC e.V. — ADAC Autotest: VW ID.3 Neo (79 kWh) Style (at6679)"
+        ],
+        "blocking_verifiable_status": [
+          "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
+          "AT pack VERIFIED gate (G-01..G-25; #280 field-provenance gate unmerged)",
+          "independent acceptance per mission Chore 8",
+          "DATA-RIGHTS clearance: OEM price-list license terms are RESEARCH_ONLY and forbid catalog activation per docs/data-rights-policy.md; the ROADWORTHY owner directive covers conditional-scenario use only"
+        ]
+      }
+    }
+  ]
+}

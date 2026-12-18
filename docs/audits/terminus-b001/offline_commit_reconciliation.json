@@ -1,0 +1,27 @@
+{
+  "offline_commits_found": [
+    {
+      "abbrev": "1f79150d",
+      "full_sha": "1f79150d29a9727b3fc4713a979f58dc83c07771",
+      "message": "R-INT-EUROPE-II: B002 completion - exact-37 research register, offline handoff, audit report",
+      "branch": "origin/data/rosetta-europe-ii-ingest"
+    },
+    {
+      "abbrev": "b0234fe3",
+      "full_sha": "b0234fe36eb3084986c042a688817b8e8598ed9a",
+      "message": "R-INT-EUROPE-II: B002 corrective audit - retract DE_ONLY, smart price contamination quarantine, market reclassification, technical fields audit",
+      "branch": "origin/data/rosetta-europe-ii-ingest"
+    }
+  ],
+  "offline_commits_in_current_branch_before": false,
+  "offline_commits_integrated": [
+    "1f79150d29a9727b3fc4713a979f58dc83c07771",
+    "b0234fe36eb3084986c042a688817b8e8598ed9a"
+  ],
+  "offline_commits_superseded": [],
+  "offline_commits_unrecoverable": [],
+  "unique_changes": [
+    "3 research files: b002_completion_report.json, exact_37_register.json, offline_research_handoff.json"
+  ],
+  "integration_method": "git cherry-pick (clean, no conflicts)"
+}

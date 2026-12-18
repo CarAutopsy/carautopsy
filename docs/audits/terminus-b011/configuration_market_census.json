@@ -1,0 +1,34 @@
+{
+  "operation": "TERMINUS B011",
+  "method": "Segment via scripts/build_r_int_009_artifacts.classify_inventory_segment; AT/DE applicability counted from market_observations market labels in consolidated_vehicle_inventory.json (no applicable_markets field exists in inventory rows).",
+  "TOTAL_UNIQUE_CONFIGURATIONS": 1353,
+  "COMMERCIAL_CONFIGURATIONS": 1121,
+  "HISTORICAL_CONFIGURATIONS": 186,
+  "LIMITED_PRODUCTION_CONFIGURATIONS": 1,
+  "NON_EUROPEAN_RESEARCH_CONFIGURATIONS": 45,
+  "OTHER_POWERTRAIN_CONFIGURATIONS": 992,
+  "BEV_CONFIGURATIONS": 361,
+  "AT_APPLICABLE_CONFIGURATIONS": 586,
+  "DE_APPLICABLE_CONFIGURATIONS": 574,
+  "AT_ONLY_CONFIGURATIONS": 272,
+  "DE_ONLY_CONFIGURATIONS": 260,
+  "DUAL_MARKET_CONFIGURATIONS": 314,
+  "UNDETERMINED_MARKET_CONFIGURATIONS": 507,
+  "TOTAL_APPLICABLE_MARKET_PAIRS": 1160,
+  "READINESS_MATRIX_READY_MARKET_PAIRS": 89,
+  "counts_by_tier": {
+    "BLOCKED_EVIDENCE": 805,
+    "EU_LIMITED_PRODUCTION": 1,
+    "NON_EU_OR_HISTORICAL_RESEARCH": 231,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 271,
+    "TCO_READY_AT_AND_DE": 44,
+    "TCO_READY_DE": 1
+  },
+  "not_recomputed_from_b009": {
+    "TECHNICALLY_COMPLETE_MARKET_PAIRS": 64,
+    "EVIDENCE_APPROVED_MARKET_PAIRS": 446,
+    "CALCULATION_READY_MARKET_PAIRS": 8,
+    "reason": "B009 figures have no in-repo generation method; not reproduced here (no invented method). Readiness-matrix ready pairs above are the reproducible membership count."
+  },
+  "b002_37_note": "B002 batch (37) is a subset of the above; per-row classification in b002_37_classification.json."
+}

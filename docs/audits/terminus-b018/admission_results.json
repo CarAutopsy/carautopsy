@@ -1,0 +1,23 @@
+{
+  "operation": "TERMINUS B018 task 7",
+  "agent": "OpenCode 2",
+  "vs_parent_35d3e252": {
+    "exit": 0,
+    "result": "Admission checks passed for 0 candidates. SQLite and JSON IDs agree."
+  },
+  "vs_main_2595b9a": {
+    "exit": 1,
+    "result": "EXPECTED_REFUSAL",
+    "summary": "BEV admission refused: 37 B002 rows held (identity/evidence) + pre-existing held rows",
+    "refusal_error_lines": 37,
+    "first_refusals": [
+      "bmw.ix3.50-m-sportpaket.xdrive.awd.bev: identity or evidence hold",
+      "fiat.grande-panda-electric.52-8-kwh.pop.bev: identity or evidence hold",
+      "hyundai.inster.42-kwh.trend.fwd.bev: identity or evidence hold",
+      "hyundai.inster.49-kwh.cross.fwd.bev: identity or evidence hold",
+      "hyundai.inster.49-kwh.lounge.fwd.bev: identity or evidence hold"
+    ]
+  },
+  "explanation": "The 37 B002 rows are not approved for production and are expected to be refused against main. No hold was weakened to change this.",
+  "b018_admission_probes_13": "13/13 pass (tests/test_ledger_admission.py::AdmissionProbesB015) plus 9 correction guardrail probes"
+}

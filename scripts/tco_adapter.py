@@ -22,6 +22,13 @@ if str(SCRIPTS) not in sys.path:
 from validate_tco_readiness import SUPPORTED_POWERTRAINS  # noqa: E402
 
 EVIDENCE_STATUSES = ("verified", "approximate", "unavailable", "owner_decision_required")
+# Declared annotation statuses that must never promote a field to verified.
+# They are preserved as ``declared_status`` and fail closed as an owner
+# decision ("research_only") or a rejected-evidence validation failure.
+DECLARED_ONLY_STATUSES = ("research_only", "rejected")
+# Offer identity fields whose evidence is the offer document itself, never
+# the record-level price block (no cross-document verification).
+OFFER_IDENTITY_FIELDS = frozenset({"country", "currency"})
 
 # (engine path, accepted source paths, mandatory, value validator)
 FIELD_MAP: tuple[tuple[str, tuple[str, ...], bool, str], ...] = (
@@ -157,33 +164,101 @@ def _valid_value(kind: str, value: Any) -> bool:
     return False
 
 
+def _offer_at(record: dict[str, Any], offer_index: int) -> dict[str, Any] | None:
+    """The offer at an exact non-negative index, or None (never a fallback)."""
+    offers = record.get("offers")
+    if not isinstance(offers, list):
+        return None
+    if type(offer_index) is not int or not 0 <= offer_index < len(offers):
+        return None
+    offer = offers[offer_index]
+    return offer if isinstance(offer, dict) else None
+
+
+def _offer_identity_annotation(
+    annotations: dict[str, Any], engine_path: str, field: str, offer_index: int
+) -> dict[str, Any] | None:
+    """Field-level annotation for an offer identity field, in strict order.
+
+    Exact path for the mapped offer first, then the offer's own parent
+    (``offers.<i>``), then the documented collection parent (``offers``).
+    An annotation for one offer is never inherited by another offer.
+    """
+    if offer_index and engine_path.startswith("offers.0."):
+        # The mapped offer is not offer 0: never read offer 0's annotation.
+        candidates = [f"offers.{offer_index}.{field}"]
+    else:
+        candidates = [engine_path]
+    candidates.extend((f"offers.{offer_index}", "offers"))
+    for key in candidates:
+        annotation = annotations.get(key)
+        if isinstance(annotation, dict):
+            return annotation
+    return None
+
+
 def _field_provenance(record: dict[str, Any], engine_path: str, offer_index: int = 0) -> dict[str, Any]:
     annotations = record.get("field_provenance")
+    parts = engine_path.split(".")
+    offer_field = parts[2] if len(parts) == 3 and parts[0] == "offers" and parts[2] in OFFER_IDENTITY_FIELDS else None
     annotation = None
     if isinstance(annotations, dict):
-        annotation = annotations.get(engine_path)
-        if not isinstance(annotation, dict) and offer_index and engine_path.startswith("offers.0."):
-            annotation = annotations.get(f"offers.{offer_index}.{engine_path[len('offers.0.'):]}", None)
+        if offer_field is not None:
+            annotation = _offer_identity_annotation(annotations, engine_path, offer_field, offer_index)
+        else:
+            annotation = annotations.get(engine_path)
+            if not isinstance(annotation, dict) and offer_index and engine_path.startswith("offers.0."):
+                annotation = annotations.get(f"offers.{offer_index}.{engine_path[len('offers.0.'):]}", None)
     if not isinstance(annotation, dict):
         annotation = {}
     price = record.get("price") if isinstance(record.get("price"), dict) else {}
     price_tier = price.get("price_tier")
+    offer = _offer_at(record, offer_index) if offer_field is not None else None
+    declared_status = None
     if engine_path == "offers.0.purchase_price_excl_vat_eur" and price_tier == "approximate":
         status = "approximate"
     elif annotation.get("status") in EVIDENCE_STATUSES:
         status = annotation["status"]
+    elif annotation.get("status") in DECLARED_ONLY_STATUSES:
+        # Never promote declared research-only or rejected evidence.
+        declared_status = annotation["status"]
+        status = "owner_decision_required"
+    elif offer_field is not None:
+        # Offer identity evidence comes only from the exact offer document:
+        # explicit value plus an offer-scoped URL (annotation or the offer's
+        # own source_url). The record-level price source never verifies it.
+        country = str(offer.get("country") or "").strip().upper() if offer else ""
+        market = str(offer.get("market") or "").strip().upper() if offer else ""
+        declared = None
+        if offer is not None:
+            declared = offer.get("country") or offer.get("market") if offer_field == "country" else offer.get("currency")
+        inconsistent = bool(country and market and country != market)
+        if offer is not None and declared and not inconsistent and (annotation.get("source_url") or offer.get("source_url")):
+            status = "verified"
+        else:
+            status = "owner_decision_required"
     else:
         status = "verified" if annotation.get("source_url") else "owner_decision_required"
-    return {
+    if offer_field is not None:
+        # Only offer-scoped evidence is reported for offer identity fields.
+        source_url = annotation.get("source_url") or (offer.get("source_url") if offer else None)
+        market = annotation.get("market") or (offer.get("country") or offer.get("market") if offer else None)
+    else:
+        source_url = annotation.get("source_url") or price.get("source_url")
+        market = annotation.get("market") or price.get("market")
+    result = {
         "status": status,
-        "source_url": annotation.get("source_url") or price.get("source_url"),
+        "source_url": source_url,
         "source_date": annotation.get("source_date") or price.get("source_date"),
         "confidence": annotation.get("confidence") or price.get("confidence"),
         "price_tier": price_tier,
-        "market": annotation.get("market") or price.get("market"),
+        "market": market,
         "vat_basis": annotation.get("vat_basis") or price.get("vat_basis"),
         "limitation": annotation.get("limitation"),
     }
+    if declared_status is not None:
+        result["declared_status"] = declared_status
+    return result
 
 
 def _applicable_mandatory(engine_path: str, powertrain: str | None) -> bool:
@@ -266,6 +341,14 @@ def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str
                 missing.append(engine_path)
             continue
         prov = _field_provenance(record, engine_path, offer_index)
+        if prov.get("declared_status") == "rejected":
+            # Explicitly rejected evidence is never accepted silently.
+            validation_failures.append(f"{engine_path} has rejected evidence")
+            unmapped.append(engine_path)
+            if mandatory and applicable:
+                missing.append(engine_path)
+            provenance.append({"field": engine_path, **prov})
+            continue
         if prov["status"] == "owner_decision_required":
             owner_decision.append(engine_path)
             unmapped.append(engine_path)

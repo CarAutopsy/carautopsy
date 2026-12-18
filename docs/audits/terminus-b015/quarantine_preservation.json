@@ -1,0 +1,72 @@
+{
+  "operation": "TERMINUS B015",
+  "task": "Preserve 13 previously cleared Tesla/XPENG technical fields and durable quarantine notices",
+  "rows": {
+    "tesla.model-3.highland.standard-rwd.bev": {
+      "spec_fields_all_null": false,
+      "checked_fields": [
+        "electric_continuous_power_kw",
+        "wltp_consumption_kwh_100km",
+        "wltp_range_km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "quarantine_notices": 2,
+      "durable_hold": "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS",
+      "notice_sources": [
+        "TERMINUS-B005-S008",
+        "TERMINUS-B011-STATUTORY-BOUNDARY"
+      ]
+    },
+    "tesla.model-3.highland.long-range-rwd.bev": {
+      "spec_fields_all_null": false,
+      "checked_fields": [
+        "electric_continuous_power_kw",
+        "wltp_consumption_kwh_100km",
+        "wltp_range_km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "quarantine_notices": 2,
+      "durable_hold": "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS",
+      "notice_sources": [
+        "TERMINUS-B005-S008",
+        "TERMINUS-B011-STATUTORY-BOUNDARY"
+      ]
+    },
+    "tesla.model-3.highland.performance.bev": {
+      "spec_fields_all_null": false,
+      "checked_fields": [
+        "electric_continuous_power_kw",
+        "wltp_consumption_kwh_100km",
+        "wltp_range_km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "quarantine_notices": 2,
+      "durable_hold": "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS",
+      "notice_sources": [
+        "TERMINUS-B005-S008",
+        "TERMINUS-B011-STATUTORY-BOUNDARY"
+      ]
+    },
+    "xpeng.g9l.standard.rwd.my2026.bev": {
+      "spec_fields_all_null": true,
+      "checked_fields": [
+        "electric_continuous_power_kw",
+        "wltp_consumption_kwh_100km",
+        "wltp_range_km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "quarantine_notices": 2,
+      "durable_hold": "XPENG_G9L_CONFLATED_IDENTITY_QUARANTINED",
+      "notice_sources": [
+        "TERMINUS-B005-S005",
+        "TERMINUS-B011-STATUTORY-BOUNDARY"
+      ]
+    }
+  },
+  "durable_holds_total": 5,
+  "result": "FAIL"
+}

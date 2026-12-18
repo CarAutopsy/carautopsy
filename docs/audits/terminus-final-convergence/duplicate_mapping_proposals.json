@@ -1,0 +1,29 @@
+{
+  "proposals": [
+    {
+      "candidate": "smart.5.pro.rwd.bev",
+      "existing": "smart.5.pro.rwd.my2026.bev",
+      "action": "map_to_existing",
+      "delete_candidate": false
+    },
+    {
+      "candidate": "smart.5.premium.rwd.bev",
+      "existing": "smart.5.premium.rwd.my2026.bev",
+      "action": "map_to_existing",
+      "delete_candidate": false
+    },
+    {
+      "candidate": "smart.5.brabus.awd.bev",
+      "existing": "smart.5.brabus.awd.my2026.bev",
+      "action": "map_to_existing",
+      "delete_candidate": false
+    },
+    {
+      "candidate": "smart.5.pro-plus.rwd.bev",
+      "existing": null,
+      "action": "keep_distinct",
+      "note": "plus sign must not collapse to Pro"
+    }
+  ],
+  "false_duplicate_defect_fixed": true
+}

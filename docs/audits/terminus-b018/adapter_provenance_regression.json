@@ -1,0 +1,101 @@
+{
+  "operation": "TERMINUS B018 task 3",
+  "agent": "OpenCode 2",
+  "file": "scripts/tco_adapter.py",
+  "function": "_field_provenance",
+  "reproduction": {
+    "command": "python -m pytest tests/test_roadworthy_readiness.py -vv",
+    "failure": "test_adapter_accepts_renault_5_record: owner_decision_fields == ['offers.0.country','offers.0.currency'], expected []"
+  },
+  "b016_r1_reference_only": {
+    "head": "a5626e6f35be11c4a00e4329bc06b274ddb9a595",
+    "cherry_picked": false
+  },
+  "coordinator_suspected_defects_confirmed_in_reference": [
+    {
+      "defect": "price.get(\"source_url\") verifies offer country/currency without explicit field support",
+      "confirmed": true,
+      "resolution": "Offer identity evidence is strictly offer-scoped: annotation for the exact offer path, documented parent offers.<i>/offers annotation, or the offer's own source_url. The record-level price source is never consulted for offers.<i>.country/currency."
+    },
+    {
+      "defect": "Invalid offer indices fall back to the first offer",
+      "confirmed": true,
+      "resolution": "_offer_at() accepts only exact integer indices 0 <= i < len(offers); any other index returns no offer and the field fails closed to owner_decision_required. Negative indices never select the last offer."
+    },
+    {
+      "defect": "Country/currency collected without a matching evidence relationship",
+      "confirmed": true,
+      "resolution": "A value is verified only when the exact offer declares country (or market) / currency AND carries offer-scoped evidence (annotation URL or its own source_url); conflicting country vs market fails closed."
+    },
+    {
+      "defect": "Missing negative regression tests",
+      "confirmed": true,
+      "resolution": "Added 12 case matrix (see cases)."
+    }
+  ],
+  "legitimate_contract": "Offer identity fields are properties of one exact offer document. Explicit annotation statuses always win. Declared research_only and rejected evidence is never promoted (preserved as declared_status; rejected becomes a validation failure).",
+  "cases": [
+    {
+      "case": "correct Renault 5 record",
+      "type": "positive",
+      "result": "PASS (test_adapter_accepts_renault_5_record)"
+    },
+    {
+      "case": "explicit country/currency evidence",
+      "type": "positive",
+      "result": "PASS (test_offer_identity_explicit_country_currency_evidence)"
+    },
+    {
+      "case": "documented valid parent inheritance",
+      "type": "positive",
+      "result": "PASS (test_offer_identity_valid_parent_inheritance)"
+    },
+    {
+      "case": "price-only source URL",
+      "type": "negative",
+      "result": "PASS (test_offer_identity_price_only_source_does_not_verify)"
+    },
+    {
+      "case": "missing country",
+      "type": "negative",
+      "result": "PASS (test_offer_identity_missing_country_is_not_accepted)"
+    },
+    {
+      "case": "missing currency",
+      "type": "negative",
+      "result": "PASS (test_offer_identity_missing_currency_is_not_accepted)"
+    },
+    {
+      "case": "inconsistent market",
+      "type": "negative",
+      "result": "PASS (test_offer_identity_inconsistent_market_requires_owner)"
+    },
+    {
+      "case": "multiple offers / no cross-offer inheritance",
+      "type": "negative",
+      "result": "PASS (test_offer_identity_multiple_offers_no_cross_offer_inheritance)"
+    },
+    {
+      "case": "invalid offer index",
+      "type": "negative",
+      "result": "PASS (test_offer_identity_invalid_offer_index_no_fallback)"
+    },
+    {
+      "case": "negative offer index",
+      "type": "negative",
+      "result": "PASS (test_offer_identity_negative_offer_index_no_fallback)"
+    },
+    {
+      "case": "research-only source",
+      "type": "negative",
+      "result": "PASS (test_offer_identity_research_only_source_preserved)"
+    },
+    {
+      "case": "explicitly rejected evidence",
+      "type": "negative",
+      "result": "PASS (test_offer_identity_rejected_evidence_never_accepted)"
+    }
+  ],
+  "execution": "python -m pytest tests/test_roadworthy_readiness.py -q -> 19 passed",
+  "fixture_provenance": "Renault 5 catalogue record unchanged: it already declares offer country AT, currency EUR, market AT and the offer's own Renault AT price-list source_url; no fixture edit was required or made."
+}

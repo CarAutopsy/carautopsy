@@ -9,15 +9,15 @@
     "Non-European research": 45
   },
   "counts_by_tier": {
-    "BLOCKED_EVIDENCE": 801,
+    "BLOCKED_EVIDENCE": 805,
     "EU_LIMITED_PRODUCTION": 1,
     "NON_EU_OR_HISTORICAL_RESEARCH": 231,
     "PARTIAL_MISSING_STATUTORY_FIELDS": 271,
-    "TCO_READY_AT_AND_DE": 48,
+    "TCO_READY_AT_AND_DE": 44,
     "TCO_READY_DE": 1
   },
   "tco_ready_by_powertrain": {
-    "BEV": 48,
+    "BEV": 44,
     "ICE": 1
   },
   "entries": [
@@ -568,9 +568,16 @@
       "readiness_blockers": [
         "UNRESOLVED_IDENTITY"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
       "missing_de_fields": [
-        "de_eur_price"
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -3340,6 +3347,26 @@
       "missing_de_fields": []
     },
     {
+      "config_id": "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+      "make": "BMW",
+      "model": "iX3",
+      "variant": "50 M Sportpaket xDrive",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev",
       "make": "BMW",
       "model": "iX3 40 sDrive (Neue Klasse NA5, MY2026)",
@@ -4000,6 +4027,23 @@
       ]
     },
     {
+      "config_id": "citroen.c3.citro-n-standard-range-you.bev",
+      "make": "Citroen",
+      "model": "C3 / e-C3",
+      "variant": "Citroën ë- Standard Range You",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.elektrizitaet",
       "make": "Citroen",
       "model": "C3 / e-C3",
@@ -4058,6 +4102,40 @@
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
       ]
+    },
+    {
+      "config_id": "citroen.c3.elektromotor-113-standard-range.bev",
+      "make": "Citroen",
+      "model": "C3 / e-C3",
+      "variant": "ë- Elektromotor 113 Standard-Range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "citroen.c3.standard-range-you.bev",
+      "make": "Citroen",
+      "model": "C3 / e-C3",
+      "variant": "ë- Standard Range You",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "citroen.c3.iii-seit-2024.max-elektromotor-113-standard-range.fwd.elektrizitaet",
@@ -4198,40 +4276,6 @@
       ]
     },
     {
-      "config_id": "citroen.c3.elektromotor-113-standard-range.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "ë- Elektromotor 113 Standard-Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "citroen.c3.citro-n-standard-range-you.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "Citroën ë- Standard Range You",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
       "config_id": "citroen.c3.iii-seit-2024.outdoor-turbo-100.fwd.ice-petrol",
       "make": "Citroen",
       "model": "C3 / e-C3",
@@ -4252,23 +4296,6 @@
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
       ]
-    },
-    {
-      "config_id": "citroen.c3.standard-range-you.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "ë- Standard Range You",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
     },
     {
       "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektro-113-extended-range.fwd.elektrizitaet",
@@ -4665,6 +4692,40 @@
       ]
     },
     {
+      "config_id": "cupra.born.vz.bev",
+      "make": "Cupra",
+      "model": "Born",
+      "variant": "VZ",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "cupra.born.e-boost-58-kwh.bev",
+      "make": "Cupra",
+      "model": "Born",
+      "variant": "e-Boost (58 kWh)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.heckantrieb.strom",
       "make": "Cupra",
       "model": "Born",
@@ -4820,40 +4881,6 @@
         "de_eur_price",
         "supported_powertrain"
       ]
-    },
-    {
-      "config_id": "cupra.born.vz.bev",
-      "make": "Cupra",
-      "model": "Born",
-      "variant": "VZ",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "cupra.born.e-boost-58-kwh.bev",
-      "make": "Cupra",
-      "model": "Born",
-      "variant": "e-Boost (58 kWh)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
     },
     {
       "config_id": "cupra.formentor.1-5-l-tsi-110-kw-150-ps-6-gang.ice-petrol",
@@ -6322,11 +6349,14 @@
       "missing_at_fields": [
         "at_eur_price",
         "consumption_kwh_100km",
-        "electric_continuous_power_kw"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -6927,8 +6957,12 @@
         "UNRESOLVED_IDENTITY",
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "fiat.600e.600-elektro-pop.bev",
@@ -6945,8 +6979,12 @@
         "UNRESOLVED_IDENTITY",
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "fiat.600e.laprima.bev",
@@ -6960,10 +6998,15 @@
       "de_ready": false,
       "scenario_verified": false,
       "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "fiat.doblo.e-kastenwagen-l1-e-antrieb-100-kw-e.elektrizitaet",
@@ -7155,6 +7198,37 @@
       ]
     },
     {
+      "config_id": "fiat.grande-panda.elektro.my2026.bev",
+      "make": "Fiat",
+      "model": "Grande Panda",
+      "variant": "Elektro",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
+      "scenario_verified": true,
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "fiat.grande-panda.elektro-pop.bev",
+      "make": "Fiat",
+      "model": "Grande Panda",
+      "variant": "Elektro POP",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "fiat.grande-panda.icon-hybrid-t-gen3-48v.ice-petrol",
       "make": "Fiat",
       "model": "Grande Panda",
@@ -7231,23 +7305,6 @@
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
       ]
-    },
-    {
-      "config_id": "fiat.grande-panda.elektro-pop.bev",
-      "make": "Fiat",
-      "model": "Grande Panda",
-      "variant": "Elektro POP",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
     },
     {
       "config_id": "fiat.grande-panda.icon-1-2-turbo-t-gen3.ice-petrol",
@@ -7328,20 +7385,6 @@
       ]
     },
     {
-      "config_id": "fiat.grande-panda.elektro.my2026.bev",
-      "make": "Fiat",
-      "model": "Grande Panda",
-      "variant": "Elektro",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
-      "scenario_verified": true,
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
       "config_id": "fiat.grande-panda.hybrid.my2026.hev",
       "make": "Fiat",
       "model": "Grande Panda",
@@ -7377,13 +7420,32 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
         "de_eur_price",
         "supported_powertrain"
       ]
+    },
+    {
+      "config_id": "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+      "make": "Fiat",
+      "model": "Grande Panda Electric",
+      "variant": "52.8 kWh Pop",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
     },
     {
       "config_id": "fiat.pandina.cross-1-0-hybrid-65-12v-rsg.ice-petrol",
@@ -7721,7 +7783,9 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
     },
     {
       "config_id": "ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev",
@@ -7738,7 +7802,9 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
     },
     {
       "config_id": "ford.explorer-ev.my27-75.premium-extended-range-77-kwh-awd-250-kw.my2027.bev",
@@ -7754,8 +7820,14 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "ford.explorer-ev.my27-75.premium-extended-range-79-kwh-rwd-210-kw.my2027.bev",
@@ -7771,8 +7843,14 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev",
@@ -7788,8 +7866,14 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "ford.explorer-ev.my27-75.select-extended-range-77-kwh-awd-250-kw.my2027.bev",
@@ -7805,8 +7889,14 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "ford.explorer-ev.my27-75.select-extended-range-79-kwh-rwd-210-kw.my2027.bev",
@@ -7822,8 +7912,14 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev",
@@ -7840,24 +7936,9 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
-      "make": "Ford",
-      "model": "Explorer EV",
-      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
     },
     {
       "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
@@ -7873,8 +7954,36 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km"
+      ]
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "ford.focus.deh-4th-gen-st-st-edition-discontinued-saarlouis-production-ended-2025-11-historical.st-2-3-ecoboost-206-kw-280-ps-6mt-7at-st-edition.fwd.my2024.ice",
@@ -8660,9 +8769,15 @@
       ],
       "missing_at_fields": [
         "at_eur_price",
-        "electric_continuous_power_kw"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "forthing.5er.eu-2026.5-range-extender-reev.rwd.my2026.erev",
@@ -9601,6 +9716,106 @@
         "fuel_consumption_l_100km",
         "co2_wltp_gpkm"
       ]
+    },
+    {
+      "config_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "42 kWh Trend",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.cross.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Cross",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Lounge",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Prime",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Trend",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
     },
     {
       "config_id": "hyundai.kona.kona-ii-sx2-my26.elektro-go-64-8-kwh-150-kw-204-ps-k6eg2.unknown",
@@ -10879,14 +11094,40 @@
       "readiness_blockers": [
         "UNRESOLVED_IDENTITY"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "kia.ev3.58-3-kwh-air.bev",
       "make": "Kia",
       "model": "EV3",
       "variant": "(58,3 kWh) Air",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev3.58-3-kwh-earth.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(58,3 kWh) Earth",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "BLOCKED_EVIDENCE",
@@ -10919,6 +11160,94 @@
       "missing_de_fields": []
     },
     {
+      "config_id": "kia.ev3.81-4-kwh-earth.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(81,4 kWh) Earth",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev3.81-4-kwh-awd-earth.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(81,4 kWh) Earth AWD (195 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev3.81-4-kwh-awd-gt.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(81,4 kWh) GT AWD (215 kW)",
+      "powertrain": "BEV",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev3.81-4-kwh-gt-line.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(81,4 kWh) GT-Line",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev3.81-4-kwh-awd-gt-line.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(81,4 kWh) GT-Line AWD (195 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "kia.ev3.sv.air-standard-range.suv.my2027.bev",
       "make": "Kia",
       "model": "EV3",
@@ -10936,10 +11265,118 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "kia.ev3.58-3-kwh-earth.bev",
+      "config_id": "kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev",
       "make": "Kia",
-      "model": "EV3",
-      "variant": "(58,3 kWh) Earth",
+      "model": "EV4",
+      "variant": "Fastback 58.3 kWh FWD Earth (150 kW)",
+      "powertrain": "BEV",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Fastback 81.4 kWh FWD Earth (150 kW)",
+      "powertrain": "BEV",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev4.hb.58-3-kwh-fwd-150-kw-air.hatchback.my2027.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Hatchback 58.3 kWh FWD Air (150 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev4.hb.81-4-kwh-awd-195-kw-earth.hatchback.my2027.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Hatchback 81.4 kWh AWD Earth (195 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev4.hb.81-4-kwh-fwd-150-kw-air.hatchback.my2027.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Hatchback 81.4 kWh FWD Air (150 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev5.ov.81-4-kwh-awd-195-kw-air.suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV5",
+      "variant": "81.4 kWh AWD Air (195 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev5.ov.81-4-kwh-fwd-158-kw-air.suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV5",
+      "variant": "81.4 kWh FWD Air (158 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "BLOCKED_EVIDENCE",
@@ -10967,7 +11404,9 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw"
+      ],
       "missing_de_fields": []
     },
     {
@@ -11005,10 +11444,27 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+      "config_id": "kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
       "make": "Kia",
       "model": "EV6",
-      "variant": "Earth 63.0 kWh RWD (125 kW)",
+      "variant": "Air Plus 84.0 kWh AWD (239 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Air Plus 84.0 kWh RWD (168 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "BLOCKED_EVIDENCE",
@@ -11039,23 +11495,6 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "GT-Line 84.0 kWh AWD (239 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
       "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
       "make": "Kia",
       "model": "EV6",
@@ -11070,6 +11509,42 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Earth 63.0 kWh RWD (125 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "GT-Line 84.0 kWh AWD (239 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [
+        "electric_continuous_power_kw"
+      ],
       "missing_de_fields": []
     },
     {
@@ -11098,6 +11573,95 @@
         "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
+    },
+    {
+      "config_id": "kia.ev9.mv1.76-1-kwh-rwd-160-kw-air.suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV9",
+      "variant": "76.1 kWh RWD Air (160 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev9.mv1.99-8-kwh-awd-283-kw-earth.suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV9",
+      "variant": "99.8 kWh AWD Earth (283 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev9.mv1.99-8-kwh-awd-374-kw-gt.suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV9",
+      "variant": "99.8 kWh AWD GT (374 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev9.mv1.99-8-kwh-rwd-150-kw-air.suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV9",
+      "variant": "99.8 kWh RWD Air (150 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev",
+      "make": "Kia",
+      "model": "Niro",
+      "variant": "EV 150 kW (64.8 kWh)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "kia.niro.sg2.1-6-gdi-plug-in-hybrid-125-8-kw.fwd.crossover-suv.my2025.phev",
@@ -11148,23 +11712,6 @@
         "fuel_consumption_l_100km",
         "co2_wltp_gpkm"
       ]
-    },
-    {
-      "config_id": "kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev",
-      "make": "Kia",
-      "model": "Niro",
-      "variant": "EV 150 kW (64.8 kWh)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
     },
     {
       "config_id": "kia.niro.sg2-2022-2026.core-titan-1-6-gdi-hybrid-101-5-kw.fwd.crossover-suv.my2026.hev",
@@ -11561,9 +12108,16 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev",
@@ -11581,9 +12135,14 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
@@ -11601,11 +12160,35 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price"
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
       ]
+    },
+    {
+      "config_id": "lucid.gravity.grand-touring.awd.bev",
+      "make": "Lucid",
+      "model": "Gravity",
+      "variant": "Grand Touring AWD",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
     },
     {
       "config_id": "mg.hs-phev-comfort-luxury.standard.phev",
@@ -11711,6 +12294,24 @@
       "missing_de_fields": []
     },
     {
+      "config_id": "mg.mg4-ev-urban.luxury-design-edition.bev",
+      "make": "MG",
+      "model": "MG4 EV Urban",
+      "variant": "Luxury / Design Edition",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "mg.mg4-ev-urban.comfort-standard-range.unknown",
       "make": "MG",
       "model": "MG4 EV Urban",
@@ -11733,24 +12334,6 @@
         "de_eur_price",
         "supported_powertrain"
       ]
-    },
-    {
-      "config_id": "mg.mg4-ev-urban.luxury-design-edition.bev",
-      "make": "MG",
-      "model": "MG4 EV Urban",
-      "variant": "Luxury / Design Edition",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY",
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
     },
     {
       "config_id": "mg.mg4-ev-urban.comfort-long-range.unknown",
@@ -11776,10 +12359,10 @@
       ]
     },
     {
-      "config_id": "mg.mgs5-ev.comfort-standard-range.bev",
+      "config_id": "mg.mgs5-ev.comfort-long-range.bev",
       "make": "MG",
       "model": "MGS5 EV",
-      "variant": "Comfort Standard Range",
+      "variant": "Comfort Long Range",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "BLOCKED_EVIDENCE",
@@ -11794,10 +12377,10 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "mg.mgs5-ev.comfort-long-range.bev",
+      "config_id": "mg.mgs5-ev.comfort-standard-range.bev",
       "make": "MG",
       "model": "MGS5 EV",
-      "variant": "Comfort Long Range",
+      "variant": "Comfort Standard Range",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "BLOCKED_EVIDENCE",
@@ -12078,6 +12661,66 @@
         "de_eur_price",
         "supported_powertrain"
       ]
+    },
+    {
+      "config_id": "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "variant": "245 Long Range Takumi Plus",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "mazda.6e.258-homura-plus.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "variant": "258 Homura Plus",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "mazda.6e.258-takumi.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "variant": "258 Takumi",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
     },
     {
       "config_id": "mazda.cx-30.cx-30-dm-mj26-mj27.cx-30-g140-6mt-2wd-prime-line-stand-dec-2026.unknown",
@@ -13899,6 +14542,20 @@
       "missing_de_fields": []
     },
     {
+      "config_id": "nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
+      "make": "Nissan",
+      "model": "Leaf",
+      "variant": "Engage+",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
+      "scenario_verified": true,
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev",
       "make": "Nissan",
       "model": "Leaf",
@@ -13933,20 +14590,6 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
-      "make": "Nissan",
-      "model": "Leaf",
-      "variant": "Engage+",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
-      "scenario_verified": true,
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
       "config_id": "nissan.leaf-40kwh.leaf-40kwh.bev",
       "make": "Nissan",
       "model": "Leaf 40KWH",
@@ -13961,6 +14604,66 @@
         "UNRESOLVED_IDENTITY"
       ],
       "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "nissan.micra.40-kwh.advance.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "40 kWh Advance",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "nissan.micra.40-kwh.engage.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "40 kWh Engage",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "nissan.micra.52-kwh.evolve.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "52 kWh Evolve",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -14322,6 +15025,23 @@
       ]
     },
     {
+      "config_id": "opel.astra.electric-gs.bev",
+      "make": "Opel",
+      "model": "Astra",
+      "variant": "Electric GS",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "opel.astra.l-seit-2021-facelift-2026.start-electric-156.fwd.elektrizitaet",
       "make": "Opel",
       "model": "Astra",
@@ -14426,10 +15146,44 @@
       ]
     },
     {
-      "config_id": "opel.astra.electric-gs.bev",
+      "config_id": "opel.corsa.electric-136-ps.bev",
       "make": "Opel",
-      "model": "Astra",
-      "variant": "Electric GS",
+      "model": "Corsa",
+      "variant": "Electric 136 PS",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
+      "make": "Opel",
+      "model": "Corsa",
+      "variant": "Electric 156 PS / 115 kW",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "opel.corsa.electric-long-range.bev",
+      "make": "Opel",
+      "model": "Corsa",
+      "variant": "Electric Long Range",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "BLOCKED_EVIDENCE",
@@ -14644,57 +15398,6 @@
       ]
     },
     {
-      "config_id": "opel.corsa.electric-136-ps.bev",
-      "make": "Opel",
-      "model": "Corsa",
-      "variant": "Electric 136 PS",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
-      "make": "Opel",
-      "model": "Corsa",
-      "variant": "Electric 156 PS / 115 kW",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "opel.corsa.electric-long-range.bev",
-      "make": "Opel",
-      "model": "Corsa",
-      "variant": "Electric Long Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
       "config_id": "opel.corsa.corsa-f-facelift-ab-ende-2023.ice-entry-stand-dec-2026.unknown",
       "make": "Opel",
       "model": "Corsa",
@@ -14881,6 +15584,43 @@
       ]
     },
     {
+      "config_id": "opel.frontera-electric.gs.fwd.bev",
+      "make": "Opel",
+      "model": "Frontera Electric",
+      "variant": "GS",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "opel.grandland.electric-long-range-97-kwh-gs.bev",
+      "make": "Opel",
+      "model": "Grandland",
+      "variant": "Electric Long Range (97 kWh) GS",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.elektrizitaet",
       "make": "Opel",
       "model": "Grandland",
@@ -15056,21 +15796,23 @@
       ]
     },
     {
-      "config_id": "opel.grandland.electric-long-range-97-kwh-gs.bev",
+      "config_id": "opel.mokka.b-seit-2020.start-electric-156.fwd.elektrizitaet",
       "make": "Opel",
-      "model": "Grandland",
-      "variant": "Electric Long Range (97 kWh) GS",
-      "powertrain": "BEV",
+      "model": "Mokka",
+      "variant": "START Electric 156",
+      "powertrain": "Elektrizitaet",
       "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
     },
     {
       "config_id": "opel.mokka.b-seit-2020.gs-hybrid-145.fwd.ice-petrol",
@@ -15129,25 +15871,6 @@
       "missing_de_fields": [
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
-      ]
-    },
-    {
-      "config_id": "opel.mokka.b-seit-2020.start-electric-156.fwd.elektrizitaet",
-      "make": "Opel",
-      "model": "Mokka",
-      "variant": "START Electric 156",
-      "powertrain": "Elektrizitaet",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "supported_powertrain"
-      ],
-      "missing_de_fields": [
-        "supported_powertrain"
       ]
     },
     {
@@ -15229,6 +15952,24 @@
       ]
     },
     {
+      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
+      "make": "Peugeot",
+      "model": "2008 / E-2008",
+      "variant": "ë- ELEKTRO 156 (51 kWh)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.elektrizitaet",
       "make": "Peugeot",
       "model": "2008 / E-2008",
@@ -15266,24 +16007,6 @@
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
       ]
-    },
-    {
-      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "ë- ELEKTRO 156 (51 kWh)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY",
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
     },
     {
       "config_id": "peugeot.2008.ii-seit-2020.hybrid-145-automatik.fwd.ice-petrol",
@@ -15454,6 +16177,23 @@
       ]
     },
     {
+      "config_id": "peugeot.208.e-156-gt.bev",
+      "make": "Peugeot",
+      "model": "208 / E-208",
+      "variant": "e- 156 GT",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.elektrizitaet",
       "make": "Peugeot",
       "model": "208 / E-208",
@@ -15598,23 +16338,6 @@
       ]
     },
     {
-      "config_id": "peugeot.208.e-156-gt.bev",
-      "make": "Peugeot",
-      "model": "208 / E-208",
-      "variant": "e- 156 GT",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
       "config_id": "peugeot.208.208-ii-facelift-ab-11-2023.e-allure-plus-156-ps-115-kw-51-kwh.unknown",
       "make": "Peugeot",
       "model": "208 / E-208",
@@ -15698,6 +16421,23 @@
       ]
     },
     {
+      "config_id": "peugeot.3008.e-210-gt.bev",
+      "make": "Peugeot",
+      "model": "3008 / E-3008",
+      "variant": "e- 210 GT",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.elektrizitaet",
       "make": "Peugeot",
       "model": "3008 / E-3008",
@@ -15734,6 +16474,56 @@
       "missing_de_fields": [
         "supported_powertrain"
       ]
+    },
+    {
+      "config_id": "peugeot.3008.e-dual-motor-320-awd.my2024.bev",
+      "make": "Peugeot",
+      "model": "3008 / E-3008",
+      "variant": "E- Dual Motor 320 AWD",
+      "powertrain": "BEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "peugeot.3008.e-electric-210-allure-gt.my2024.bev",
+      "make": "Peugeot",
+      "model": "3008 / E-3008",
+      "variant": "E- Electric 210 (Allure / GT)",
+      "powertrain": "BEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "peugeot.3008.e-long-range-230.my2024.bev",
+      "make": "Peugeot",
+      "model": "3008 / E-3008",
+      "variant": "E- Long Range 230",
+      "powertrain": "BEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
     },
     {
       "config_id": "peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.elektrizitaet",
@@ -15801,60 +16591,10 @@
       ]
     },
     {
-      "config_id": "peugeot.3008.e-dual-motor-320-awd.my2024.bev",
+      "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
       "make": "Peugeot",
-      "model": "3008 / E-3008",
-      "variant": "E- Dual Motor 320 AWD",
-      "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "peugeot.3008.e-electric-210-allure-gt.my2024.bev",
-      "make": "Peugeot",
-      "model": "3008 / E-3008",
-      "variant": "E- Electric 210 (Allure / GT)",
-      "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "peugeot.3008.e-long-range-230.my2024.bev",
-      "make": "Peugeot",
-      "model": "3008 / E-3008",
-      "variant": "E- Long Range 230",
-      "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "peugeot.3008.e-210-gt.bev",
-      "make": "Peugeot",
-      "model": "3008 / E-3008",
-      "variant": "e- 210 GT",
+      "model": "308 / E-308",
+      "variant": "Style Elektro 156 (55.4 kWh)",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "BLOCKED_EVIDENCE",
@@ -15862,7 +16602,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
+        "QUARANTINED"
       ],
       "missing_at_fields": [],
       "missing_de_fields": []
@@ -15962,23 +16702,6 @@
         "fuel_consumption_l_100km",
         "co2_wltp_gpkm"
       ]
-    },
-    {
-      "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
-      "make": "Peugeot",
-      "model": "308 / E-308",
-      "variant": "Style Elektro 156 (55.4 kWh)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
     },
     {
       "config_id": "peugeot.308.p5-facelift-2025-2026.allure-hybrid-145-e-dsc6.fwd.hatchback.my2026.hev",
@@ -16227,6 +16950,23 @@
       ]
     },
     {
+      "config_id": "peugeot.5008.e-230-long-range-gt-exclusive.bev",
+      "make": "Peugeot",
+      "model": "5008 / E-5008",
+      "variant": "e- 230 Long Range GT Exclusive",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.elektrizitaet",
       "make": "Peugeot",
       "model": "5008 / E-5008",
@@ -16309,23 +17049,6 @@
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
       ]
-    },
-    {
-      "config_id": "peugeot.5008.e-230-long-range-gt-exclusive.bev",
-      "make": "Peugeot",
-      "model": "5008 / E-5008",
-      "variant": "e- 230 Long Range GT Exclusive",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
     },
     {
       "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
@@ -16925,6 +17648,46 @@
       "missing_de_fields": []
     },
     {
+      "config_id": "renault.r4-e-tech.52-kwh.advance.bev",
+      "make": "Renault",
+      "model": "R4 E-Tech",
+      "variant": "52 kWh Advance",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev",
+      "make": "Renault",
+      "model": "R4 E-Tech",
+      "variant": "52 kWh Iconic plein sud",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "renault.rafale.i-seit-2024.atelier-alpine-hyper-hybrid-e-tech-4x4-300-plug-in.awd.ice-petrol",
       "make": "Renault",
       "model": "Rafale",
@@ -17115,16 +17878,19 @@
       ]
     },
     {
-      "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "config_id": "renault.r5.electric-150-comfort-range-52-kwh-techno.bev",
       "make": "Renault",
       "model": "Renault 5 E-Tech",
-      "variant": "Techno 150 Comfort Range",
+      "variant": "Electric 150 Comfort Range (52 kWh) Techno",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
-      "scenario_verified": true,
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "missing_at_fields": [],
       "missing_de_fields": []
     },
@@ -17173,6 +17939,20 @@
       "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "make": "Renault",
+      "model": "Renault 5 E-Tech",
+      "variant": "Techno 150 Comfort Range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
+      "scenario_verified": true,
       "missing_at_fields": [],
       "missing_de_fields": []
     },
@@ -17249,25 +18029,16 @@
       "readiness_blockers": [
         "UNRESOLVED_IDENTITY"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "renault.r5.electric-150-comfort-range-52-kwh-techno.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Electric 150 Comfort Range (52 kWh) Techno",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "renault.r5.evolution-120-ps-urban-range-my26.unknown",
@@ -17350,20 +18121,6 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
-      "make": "Renault",
-      "model": "Scenic E-Tech",
-      "variant": "Iconic 220 Long Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
-      "scenario_verified": true,
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
       "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
       "make": "Renault",
       "model": "Scenic E-Tech",
@@ -17402,6 +18159,20 @@
       "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
+      "make": "Renault",
+      "model": "Scenic E-Tech",
+      "variant": "Iconic 220 Long Range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
+      "scenario_verified": true,
       "missing_at_fields": [],
       "missing_de_fields": []
     },
@@ -17502,10 +18273,13 @@
       ],
       "missing_at_fields": [
         "at_eur_price",
-        "electric_continuous_power_kw"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price"
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -17552,9 +18326,14 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev",
@@ -17572,9 +18351,16 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "seat.arona.1-0-l-tsi-70-kw-95-ps-5-gang.frontantrieb.ice-petrol",
@@ -18330,6 +19116,71 @@
       ]
     },
     {
+      "config_id": "skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "85x",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "skoda.elroq.koda-85.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "Škoda 85",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "skoda.elroq.50.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "50",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "50 (125 kW / 170 PS)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "skoda.elroq.60.bev",
       "make": "Skoda",
       "model": "Elroq",
@@ -18344,6 +19195,20 @@
         "UNRESOLVED_IDENTITY",
         "QUARANTINED"
       ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "60 (150 kW / 204 PS)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
+      "scenario_verified": true,
       "missing_at_fields": [],
       "missing_de_fields": []
     },
@@ -18382,6 +19247,20 @@
       "missing_de_fields": []
     },
     {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "85 (210 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
+      "scenario_verified": true,
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "skoda.elroq.85x.bev",
       "make": "Skoda",
       "model": "Elroq",
@@ -18400,10 +19279,10 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev",
+      "config_id": "skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev",
       "make": "Skoda",
       "model": "Elroq",
-      "variant": "85x",
+      "variant": "RS",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "BLOCKED_EVIDENCE",
@@ -18435,98 +19314,6 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "50 (125 kW / 170 PS)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "60 (150 kW / 204 PS)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
-      "scenario_verified": true,
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "85 (210 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
-      "scenario_verified": true,
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "skoda.elroq.gen1-2024.60.rwd.suv.my2024.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "60",
-      "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "RS",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "skoda.elroq.50.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "50",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
       "config_id": "skoda.elroq.gen1-2024.50.rwd.suv.my2024.bev",
       "make": "Skoda",
       "model": "Elroq",
@@ -18549,20 +19336,19 @@
       ]
     },
     {
-      "config_id": "skoda.elroq.koda-85.bev",
+      "config_id": "skoda.elroq.gen1-2024.60.rwd.suv.my2024.bev",
       "make": "Skoda",
       "model": "Elroq",
-      "variant": "Škoda 85",
+      "variant": "60",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
+      "missing_at_fields": [
+        "at_own_weight_kg"
       ],
-      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -18739,8 +19525,15 @@
       "readiness_blockers": [
         "UNRESOLVED_IDENTITY"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "skoda.elroq-50-52-kwh-net-125-kw-peak-70-kw-30-min-my2026.standard.unknown",
@@ -18824,8 +19617,15 @@
       "readiness_blockers": [
         "UNRESOLVED_IDENTITY"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "skoda.elroq-85-77-kwh-net-210-kw-peak-89-kw-30-min-my2026.standard.unknown",
@@ -18864,6 +19664,56 @@
       "missing_de_fields": []
     },
     {
+      "config_id": "skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85x",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "RS",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "skoda.enyaq.gen1-2021.60.rwd.suv.my2021.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "60",
+      "powertrain": "BEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "skoda.enyaq.60-suv.bev",
       "make": "Skoda",
       "model": "Enyaq",
@@ -18895,7 +19745,25 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "skoda.enyaq.gen1-2021.85.rwd.suv.my2023.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85",
+      "powertrain": "BEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -18912,6 +19780,23 @@
       "readiness_blockers": [
         "UNRESOLVED_IDENTITY",
         "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "skoda.enyaq.85-rwd.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85 RWD",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
       ],
       "missing_at_fields": [],
       "missing_de_fields": []
@@ -18935,6 +19820,25 @@
       "missing_de_fields": []
     },
     {
+      "config_id": "skoda.enyaq.gen1-2021.85x.awd.suv.my2023.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85x",
+      "powertrain": "BEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "skoda.enyaq.85x-suv.bev",
       "make": "Skoda",
       "model": "Enyaq",
@@ -18953,10 +19857,46 @@
       "missing_de_fields": []
     },
     {
+      "config_id": "skoda.enyaq.85x-awd.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85x AWD",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "skoda.enyaq.85x-selection-suv.bev",
       "make": "Skoda",
       "model": "Enyaq",
       "variant": "85x Selection (SUV)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "skoda.enyaq.85x-sportline.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85x Sportline",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "BLOCKED_EVIDENCE",
@@ -19007,20 +19947,22 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+      "config_id": "skoda.enyaq.gen1-2021.rs.awd.suv.my2022.bev",
       "make": "Skoda",
       "model": "Enyaq",
       "variant": "RS",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -19064,22 +20006,6 @@
         "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
-    },
-    {
-      "config_id": "skoda.enyaq.gen1-2021.60.rwd.suv.my2021.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "60",
-      "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq.gen1-2021.80.rwd.suv.my2021.bev",
@@ -19128,130 +20054,6 @@
         "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
-    },
-    {
-      "config_id": "skoda.enyaq.gen1-2021.85.rwd.suv.my2023.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "85",
-      "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "85x",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "skoda.enyaq.gen1-2021.85x.awd.suv.my2023.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "85x",
-      "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "skoda.enyaq.gen1-2021.rs.awd.suv.my2022.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "RS",
-      "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "skoda.enyaq.85-rwd.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "85 RWD",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "skoda.enyaq.85x-awd.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "85x AWD",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY",
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "skoda.enyaq.85x-sportline.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "85x Sportline",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY",
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq.bev-140-kw-190-ps-1-elektromotor-60.strom",
@@ -19348,6 +20150,85 @@
       ]
     },
     {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "60",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.85.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "85",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "85",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "85x",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "RS",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "skoda.enyaq-coupe.gen1-2021.rs.awd.suv.my2022.bev",
       "make": "Skoda",
       "model": "Enyaq Coupe",
@@ -19367,48 +20248,38 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
-      "make": "Skoda",
-      "model": "Enyaq Coupe",
-      "variant": "60",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+      "config_id": "skoda.enyaq-coupe.gen1-2021.85.rwd.suv.my2023.bev",
       "make": "Skoda",
       "model": "Enyaq Coupe",
       "variant": "85",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
-      "config_id": "skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+      "config_id": "skoda.enyaq-coupe.gen1-2021.85x.awd.suv.my2023.bev",
       "make": "Skoda",
       "model": "Enyaq Coupe",
-      "variant": "RS",
+      "variant": "85x",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -19458,75 +20329,6 @@
         "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
-    },
-    {
-      "config_id": "skoda.enyaq-coupe.gen1-2021.85.rwd.suv.my2023.bev",
-      "make": "Skoda",
-      "model": "Enyaq Coupe",
-      "variant": "85",
-      "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
-      "make": "Skoda",
-      "model": "Enyaq Coupe",
-      "variant": "85x",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "skoda.enyaq-coupe.gen1-2021.85x.awd.suv.my2023.bev",
-      "make": "Skoda",
-      "model": "Enyaq Coupe",
-      "variant": "85x",
-      "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "skoda.enyaq-coupe.85.bev",
-      "make": "Skoda",
-      "model": "Enyaq Coupe",
-      "variant": "85",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq-coupe.bev-140-kw-190-ps-1-elektromotor-60.strom",
@@ -23876,6 +24678,66 @@
       ]
     },
     {
+      "config_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "49 kWh Club",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "61 kWh Comfort ALLGRIP-e",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "61 kWh Comfort+",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "tesla.model-3.highland.long-range-awd.my2023.bev",
       "make": "Tesla",
       "model": "Model 3",
@@ -23994,7 +24856,9 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -24004,12 +24868,21 @@
       "variant": "Standard Range RWD",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
-      "scenario_verified": true,
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED",
+        "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+      ],
+      "missing_at_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "tesla.model-3.standard-rwd.bev",
@@ -24026,9 +24899,14 @@
         "UNRESOLVED_IDENTITY",
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
       "missing_de_fields": [
-        "de_eur_price"
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -24046,9 +24924,15 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "tesla.model-3.highland.long-range-rwd.bev",
@@ -24057,12 +24941,23 @@
       "variant": "Long Range RWD",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "readiness_blockers": [
+        "QUARANTINED",
+        "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+      ],
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "tesla.model-3.highland.performance.bev",
@@ -24071,12 +24966,23 @@
       "variant": "Performance",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "readiness_blockers": [
+        "QUARANTINED",
+        "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+      ],
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "tesla.model-3.highland.standard-rwd.my2026.bev",
@@ -24092,8 +24998,16 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "tesla.model-s.facelift-2016.100d.awd.my2017.bev",
@@ -24323,8 +25237,12 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
@@ -24386,8 +25304,12 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
@@ -24881,6 +25803,26 @@
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
       ]
+    },
+    {
+      "config_id": "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
+      "make": "Toyota",
+      "model": "Urban Cruiser",
+      "variant": "61 kWh Teamplayer",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
     },
     {
       "config_id": "toyota.yaris.yaris-iv-facelift-xp21-stand-oct-2026.active-1-5l-hybrid-e-cvt.unknown",
@@ -25816,6 +26758,66 @@
       ]
     },
     {
+      "config_id": "volkswagen.id-polo.37-kwh.life.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "37 kWh Life",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "volkswagen.id-polo.52-kwh.life.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "52 kWh Life",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "volkswagen.id-polo.52-kwh.style.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "52 kWh Style",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
       "make": "Volkswagen",
       "model": "ID. Polo",
@@ -25850,6 +26852,40 @@
       "missing_de_fields": []
     },
     {
+      "config_id": "volkswagen.id-3.neo-50-kwh-life.bev",
+      "make": "Volkswagen",
+      "model": "ID.3",
+      "variant": "Neo (50 kWh) Life",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
+      "make": "Volkswagen",
+      "model": "ID.3",
+      "variant": "ID.3 Neo (50 kWh) Life",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
       "make": "Volkswagen",
       "model": "ID.3",
@@ -25861,6 +26897,26 @@
       "de_ready": true,
       "scenario_verified": true,
       "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
+      "make": "Volkswagen",
+      "model": "ID.3",
+      "variant": "ID.3 Neo Trend",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -25931,58 +26987,6 @@
         "de_eur_price",
         "supported_powertrain"
       ]
-    },
-    {
-      "config_id": "volkswagen.id-3.neo-50-kwh-life.bev",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "variant": "Neo (50 kWh) Life",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "variant": "ID.3 Neo Trend",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY",
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "variant": "ID.3 Neo (50 kWh) Life",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev",
@@ -26057,6 +27061,23 @@
         "de_eur_price",
         "supported_powertrain"
       ]
+    },
+    {
+      "config_id": "volkswagen.id-7.id-7-pro.bev",
+      "make": "Volkswagen",
+      "model": "ID.7",
+      "variant": "ID.7 Pro",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.elektrizitaet",
@@ -26149,23 +27170,6 @@
         "de_eur_price",
         "supported_powertrain"
       ]
-    },
-    {
-      "config_id": "volkswagen.id-7.id-7-pro.bev",
-      "make": "Volkswagen",
-      "model": "ID.7",
-      "variant": "ID.7 Pro",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev",
@@ -26463,6 +27467,57 @@
       ]
     },
     {
+      "config_id": "volkswagen.polo.id-life-155-kw-211-ps-52-kwh.bev",
+      "make": "Volkswagen",
+      "model": "Polo",
+      "variant": "ID. Life 155 kW (211 PS) 52 kWh",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "volkswagen.polo.id-life-85-kw-115-ps-37-kwh.bev",
+      "make": "Volkswagen",
+      "model": "Polo",
+      "variant": "ID. Life 85 kW (115 PS) 37 kWh",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
+      "make": "Volkswagen",
+      "model": "Polo",
+      "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "volkswagen.polo.basis-59-kw.fwd.ice-petrol",
       "make": "Volkswagen",
       "model": "Polo",
@@ -26540,57 +27595,6 @@
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
       ]
-    },
-    {
-      "config_id": "volkswagen.polo.id-life-155-kw-211-ps-52-kwh.bev",
-      "make": "Volkswagen",
-      "model": "Polo",
-      "variant": "ID. Life 155 kW (211 PS) 52 kWh",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "volkswagen.polo.id-life-85-kw-115-ps-37-kwh.bev",
-      "make": "Volkswagen",
-      "model": "Polo",
-      "variant": "ID. Life 85 kW (115 PS) 37 kWh",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
-      "make": "Volkswagen",
-      "model": "Polo",
-      "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.polo.life-tsi-dsg-70-kw-95-ps.ice-petrol",
@@ -27931,6 +28935,86 @@
       ]
     },
     {
+      "config_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Single Motor Extended Range Plus",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Single Motor Extended Range Ultra",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "volvo.es90.twin-motor-performance.plus.awd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Twin Motor Performance Plus AWD",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "volvo.es90.twin-motor.ultra.awd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Twin Motor Ultra AWD",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
       "make": "XPeng",
       "model": "G6",
@@ -27944,7 +29028,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -27961,7 +29048,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -27978,7 +29068,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28016,7 +29109,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28054,7 +29150,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28092,7 +29191,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28110,9 +29212,16 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
@@ -28129,9 +29238,16 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
@@ -28159,20 +29275,6 @@
       ]
     },
     {
-      "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
-      "make": "XPeng",
-      "model": "G9L",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
       "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
       "make": "XPeng",
       "model": "G9L",
@@ -28186,8 +29288,42 @@
       "readiness_blockers": [
         "UNRESOLVED_IDENTITY"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED",
+        "XPENG_G9L_CONFLATED_IDENTITY_QUARANTINED"
+      ],
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "xpeng.l03.d03v.long-range.rwd.my2026.bev",
@@ -28204,7 +29340,9 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": []
     },
@@ -28223,7 +29361,9 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": []
     },
@@ -28242,7 +29382,9 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": []
     },
@@ -28282,7 +29424,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28370,7 +29515,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28387,7 +29535,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28404,7 +29555,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28421,7 +29575,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28438,7 +29595,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28455,7 +29615,70 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "zeekr.7x.core.rwd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "variant": "Core",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "zeekr.7x.long-range.rwd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "variant": "Long Range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "zeekr.7x.privilege.awd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "variant": "Privilege AWD",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
+      "missing_at_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28600,330 +29823,10 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Air Plus 84.0 kWh RWD (168 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Air Plus 84.0 kWh AWD (239 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev3.81-4-kwh-earth.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(81,4 kWh) Earth",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev3.81-4-kwh-gt-line.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(81,4 kWh) GT-Line",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev3.81-4-kwh-awd-earth.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(81,4 kWh) Earth AWD (195 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev3.81-4-kwh-awd-gt-line.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(81,4 kWh) GT-Line AWD (195 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev3.81-4-kwh-awd-gt.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(81,4 kWh) GT AWD (215 kW)",
-      "powertrain": "BEV",
-      "segment": "Non-European research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY",
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev9.mv1.76-1-kwh-rwd-160-kw-air.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV9",
-      "variant": "76.1 kWh RWD Air (160 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY",
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev9.mv1.99-8-kwh-rwd-150-kw-air.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV9",
-      "variant": "99.8 kWh RWD Air (150 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY",
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev9.mv1.99-8-kwh-awd-283-kw-earth.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV9",
-      "variant": "99.8 kWh AWD Earth (283 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY",
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev9.mv1.99-8-kwh-awd-374-kw-gt.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV9",
-      "variant": "99.8 kWh AWD GT (374 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY",
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev5.ov.81-4-kwh-fwd-158-kw-air.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV5",
-      "variant": "81.4 kWh FWD Air (158 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY",
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev5.ov.81-4-kwh-awd-195-kw-air.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV5",
-      "variant": "81.4 kWh AWD Air (195 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev4.hb.58-3-kwh-fwd-150-kw-air.hatchback.my2027.bev",
-      "make": "Kia",
-      "model": "EV4",
-      "variant": "Hatchback 58.3 kWh FWD Air (150 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev4.hb.81-4-kwh-fwd-150-kw-air.hatchback.my2027.bev",
-      "make": "Kia",
-      "model": "EV4",
-      "variant": "Hatchback 81.4 kWh FWD Air (150 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev4.hb.81-4-kwh-awd-195-kw-earth.hatchback.my2027.bev",
-      "make": "Kia",
-      "model": "EV4",
-      "variant": "Hatchback 81.4 kWh AWD Earth (195 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev",
-      "make": "Kia",
-      "model": "EV4",
-      "variant": "Fastback 58.3 kWh FWD Earth (150 kW)",
-      "powertrain": "BEV",
-      "segment": "Non-European research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY",
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev",
-      "make": "Kia",
-      "model": "EV4",
-      "variant": "Fastback 81.4 kWh FWD Earth (150 kW)",
-      "powertrain": "BEV",
-      "segment": "Non-European research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY",
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "zeekr.7x.long-range.rwd.bev",
-      "make": "Zeekr",
-      "model": "7X",
-      "variant": "Long Range",
+      "config_id": "smart.5.brabus.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Brabus AWD",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "BLOCKED_EVIDENCE",
@@ -28940,10 +29843,10 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "zeekr.7x.core.rwd.bev",
-      "make": "Zeekr",
-      "model": "7X",
-      "variant": "Core",
+      "config_id": "smart.5.premium.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Premium",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "BLOCKED_EVIDENCE",
@@ -28960,350 +29863,10 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "zeekr.7x.privilege.awd.bev",
-      "make": "Zeekr",
-      "model": "7X",
-      "variant": "Privilege AWD",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "lucid.gravity.grand-touring.awd.bev",
-      "make": "Lucid",
-      "model": "Gravity",
-      "variant": "Grand Touring AWD",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
-      "make": "Volvo",
-      "model": "ES90",
-      "variant": "Single Motor Extended Range Plus",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
-      "make": "Volvo",
-      "model": "ES90",
-      "variant": "Single Motor Extended Range Ultra",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "volvo.es90.twin-motor-performance.plus.awd.bev",
-      "make": "Volvo",
-      "model": "ES90",
-      "variant": "Twin Motor Performance Plus AWD",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "volvo.es90.twin-motor.ultra.awd.bev",
-      "make": "Volvo",
-      "model": "ES90",
-      "variant": "Twin Motor Ultra AWD",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "volkswagen.id-polo.37-kwh.life.fwd.bev",
-      "make": "Volkswagen",
-      "model": "ID. Polo",
-      "variant": "37 kWh Life",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "volkswagen.id-polo.52-kwh.life.fwd.bev",
-      "make": "Volkswagen",
-      "model": "ID. Polo",
-      "variant": "52 kWh Life",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "volkswagen.id-polo.52-kwh.style.fwd.bev",
-      "make": "Volkswagen",
-      "model": "ID. Polo",
-      "variant": "52 kWh Style",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "fiat.grande-panda-electric.52-8-kwh.pop.bev",
-      "make": "Fiat",
-      "model": "Grande Panda Electric",
-      "variant": "52.8 kWh Pop",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "renault.r4-e-tech.52-kwh.advance.bev",
-      "make": "Renault",
-      "model": "R4 E-Tech",
-      "variant": "52 kWh Advance",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev",
-      "make": "Renault",
-      "model": "R4 E-Tech",
-      "variant": "52 kWh Iconic plein sud",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "nissan.micra.40-kwh.engage.fwd.bev",
-      "make": "Nissan",
-      "model": "Micra",
-      "variant": "40 kWh Engage",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "nissan.micra.40-kwh.advance.fwd.bev",
-      "make": "Nissan",
-      "model": "Micra",
-      "variant": "40 kWh Advance",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "nissan.micra.52-kwh.evolve.fwd.bev",
-      "make": "Nissan",
-      "model": "Micra",
-      "variant": "52 kWh Evolve",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
-      "make": "Suzuki",
-      "model": "e Vitara",
-      "variant": "49 kWh Club",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
-      "make": "Suzuki",
-      "model": "e Vitara",
-      "variant": "61 kWh Comfort+",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
-      "make": "Suzuki",
-      "model": "e Vitara",
-      "variant": "61 kWh Comfort ALLGRIP-e",
+      "config_id": "smart.5.premium-awd.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Premium AWD",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "BLOCKED_EVIDENCE",
@@ -29364,286 +29927,6 @@
       "make": "smart",
       "model": "#5",
       "variant": "Pro+ Black Collection",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "smart.5.premium.rwd.bev",
-      "make": "smart",
-      "model": "#5",
-      "variant": "Premium",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "smart.5.premium-awd.awd.bev",
-      "make": "smart",
-      "model": "#5",
-      "variant": "Premium AWD",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "smart.5.brabus.awd.bev",
-      "make": "smart",
-      "model": "#5",
-      "variant": "Brabus AWD",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "mazda.6e.258-takumi.rwd.bev",
-      "make": "Mazda",
-      "model": "6e",
-      "variant": "258 Takumi",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "mazda.6e.245-long-range-takumi-plus.rwd.bev",
-      "make": "Mazda",
-      "model": "6e",
-      "variant": "245 Long Range Takumi Plus",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "mazda.6e.258-homura-plus.rwd.bev",
-      "make": "Mazda",
-      "model": "6e",
-      "variant": "258 Homura Plus",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
-      "make": "Toyota",
-      "model": "Urban Cruiser",
-      "variant": "61 kWh Teamplayer",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "hyundai.inster.42-kwh.trend.fwd.bev",
-      "make": "Hyundai",
-      "model": "Inster",
-      "variant": "42 kWh Trend",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "hyundai.inster.49-kwh.trend.fwd.bev",
-      "make": "Hyundai",
-      "model": "Inster",
-      "variant": "49 kWh Trend",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "hyundai.inster.49-kwh.cross.fwd.bev",
-      "make": "Hyundai",
-      "model": "Inster",
-      "variant": "49 kWh Cross",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
-      "make": "Hyundai",
-      "model": "Inster",
-      "variant": "49 kWh Lounge",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "hyundai.inster.49-kwh.prime.fwd.bev",
-      "make": "Hyundai",
-      "model": "Inster",
-      "variant": "49 kWh Prime",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "opel.frontera-electric.gs.fwd.bev",
-      "make": "Opel",
-      "model": "Frontera Electric",
-      "variant": "GS",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
-      ],
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
-      "make": "BMW",
-      "model": "iX3",
-      "variant": "50 M Sportpaket xDrive",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "BLOCKED_EVIDENCE",

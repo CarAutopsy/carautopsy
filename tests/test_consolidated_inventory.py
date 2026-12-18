@@ -175,7 +175,13 @@ class ConsolidatedInventoryTests(unittest.TestCase):
         json_obs = self.inv.get("identifier_observations", [])
         db_obs_count = self.conn.execute("SELECT COUNT(*) FROM identifier_observations").fetchone()[0]
 
-        json_link_count = sum(len(c.get("identifiers", [])) for c in self.inv["configurations"])
+        # DB links are link-schema identifiers only (observation_id present);
+        # config-level manual identifiers ({system, value, source_url}) are
+        # JSON observations, not configuration_identifier_links rows.
+        json_link_count = sum(
+            1 for c in self.inv["configurations"] for i in c.get("identifiers", [])
+            if isinstance(i, dict) and "observation_id" in i
+        )
         db_link_count = self.conn.execute("SELECT COUNT(*) FROM configuration_identifier_links").fetchone()[0]
         if self.is_owner_internal:
             self.assertGreater(db_link_count, 0)
@@ -239,8 +245,22 @@ class ConsolidatedInventoryTests(unittest.TestCase):
                 self.assertNotIn(row.get("source_issue"), RESTRICTED_ISSUES)
             for cfg in self.inv["configurations"]:
                 for ident in cfg.get("identifiers", []):
-                    self.assertIs(ident["public_export_allowed"], True)
-                    self.assertIn(ident["rights_status"], cvi.PUBLIC_EXPORT_RIGHTS_ALLOWLIST)
+                    if "observation_id" in ident:
+                        # Link-schema identifier: strict rights allowlist.
+                        self.assertIs(ident["public_export_allowed"], True)
+                        self.assertIn(ident["rights_status"], cvi.PUBLIC_EXPORT_RIGHTS_ALLOWLIST)
+                    else:
+                        # Config-level manual identifier ({system, value,
+                        # source_url}): must carry a public source URL and
+                        # must not claim restricted rights.
+                        self.assertTrue(
+                            str(ident.get("source_url") or "").startswith("https://"),
+                            f"{cfg['config_id']} manual identifier lacks public source URL",
+                        )
+                        self.assertNotIn(
+                            ident.get("rights_status"),
+                            ("EUROTAX_RESTRICTED", "LOCAL_ONLY"),
+                        )
 
             # Leading-zero preservation still holds for any public DE_HSN_TSN rows; otherwise
             # verify the parser keeps leading zeros and never defaults to an exportable license.

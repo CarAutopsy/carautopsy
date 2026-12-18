@@ -1,0 +1,100 @@
+{
+  "operation": "TERMINUS B021",
+  "agent": "OpenCode 2",
+  "note": "Every item is PENDING. No policy was approved or invented by this operation.",
+  "dependencies": [
+    {
+      "id": "POL-01-STRICT-READINESS",
+      "question": "Define or retire the strict-calculation-ready aggregate; historical definitions (B009 8, B017 0) are contradictory.",
+      "affects": [
+        "readiness_contract",
+        "reporting"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "POL-02-LEGACY-METADATA",
+      "question": "Accept the legacy evidence migration policy (map legacy labels only after document verification) or keep legacy records research-only.",
+      "affects": [
+        "REPAIR-01",
+        "REPAIR-02",
+        "REPAIR-04"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "POL-03-PRICE-BASIS-MAPPING",
+      "question": "Approve which legacy price bases map to uvp_gross/bdp_gross after document verification.",
+      "affects": [
+        "price gate"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "POL-04-SOURCE-KIND-MAPPING",
+      "question": "Approve mapping of legacy source_kind classes to admission classes (ADAC/OEM/COC/REGISTRATION).",
+      "affects": [
+        "price + statutory gate"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "POL-05-SQLITE-PROVENANCE",
+      "question": "Apply the prepared additive SQLite provenance migration to the production database?",
+      "affects": [
+        "REPAIR-08"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "POL-06-DE-ONLY-NO-AT-WEIGHT",
+      "question": "Confirm DE-only scope configurations do not require an AT own weight.",
+      "affects": [
+        "6 AT-not-offered configurations"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "POL-07-MULTI-OFFER-RULE",
+      "question": "Define the active admissible offer per market (25 pairs; 9 value conflicts).",
+      "affects": [
+        "REPAIR-03"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "POL-08-LEGACY-CATALOG-REUSE",
+      "question": "Authorize rights/evidence review before reusing Roadworthy catalog provenance.",
+      "affects": [
+        "REPAIR-09",
+        "8 pairs"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "POL-09-OWNERSHIP-MODE",
+      "question": "Define ownership-mode price/depreciation/financing policy (DE ownership cost unsupported by engine contract).",
+      "affects": [
+        "readiness contract"
+      ],
+      "status": "UNDEFINED_POLICY"
+    },
+    {
+      "id": "POL-10-MARKET-APPLICABILITY-APPROVAL",
+      "question": "Approve market applicability from evidence (6 AT-not-offered) and the definition of observed-offer applicability.",
+      "affects": [
+        "census",
+        "all 89 pairs lack applicable_markets"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "POL-11-HUMAN-REVIEW",
+      "question": "Independent reviewer must record digest-bound approvals; the register is empty.",
+      "affects": [
+        "REPAIR-07"
+      ],
+      "status": "PENDING"
+    }
+  ]
+}

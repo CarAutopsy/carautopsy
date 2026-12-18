@@ -28,23 +28,23 @@
       "Non-European research": 45
     },
     "counts_by_tier": {
-      "BLOCKED_EVIDENCE": 801,
+      "BLOCKED_EVIDENCE": 805,
       "EU_LIMITED_PRODUCTION": 1,
       "NON_EU_OR_HISTORICAL_RESEARCH": 231,
       "PARTIAL_MISSING_STATUTORY_FIELDS": 271,
-      "TCO_READY_AT_AND_DE": 48,
+      "TCO_READY_AT_AND_DE": 44,
       "TCO_READY_DE": 1
     },
     "tco_ready_by_powertrain": {
-      "BEV": 48,
+      "BEV": 44,
       "ICE": 1
     }
   },
   "ev_tco_scenarios_10_summary": {
-    "count": 10,
+    "count": 9,
     "markets": {
       "AT": 8,
-      "DE": 2
+      "DE": 1
     },
     "config_ids": [
       "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
@@ -55,7 +55,6 @@
       "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
       "tesla.model-y.juniper.standard-rwd.my2025.bev",
       "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
-      "tesla.model-3.highland.standard-rwd.bev",
       "fiat.grande-panda.elektro.my2026.bev"
     ]
   }

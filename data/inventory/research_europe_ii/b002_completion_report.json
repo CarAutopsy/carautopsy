@@ -1,0 +1,104 @@
+{
+  "operation": "OPERATION ROSETTA EUROPE II - B002 COMPLETION",
+  "result_head": "e479088ff1944713a21b36f6efb7baa2f57b6968",
+  "branch": "data/rosetta-europe-ii-ingest",
+  "configs_audited": 37,
+  "existing_evidence_recovered": 0,
+  "ingestion_mapping_defects": 2,
+  "duplicate_identities": 2,
+  "at_prices_missing": 37,
+  "continuous_power_missing": 37,
+  "own_weight_missing": 37,
+  "gross_weight_missing": 37,
+  "german_prices_verified": 37,
+  "wltp_verified": 37,
+  "de_only_confirmed": 0,
+  "final_research_register_path": "data/inventory/research_europe_ii/exact_37_register.json",
+  "offline_handoff_path": "data/inventory/research_europe_ii/offline_research_handoff.json",
+  "ingestion_mapping_defect_details": [
+    "smart.5.pro.rwd.bev is a semantic duplicate of existing smart.5.pro.rwd.my2026.bev (same make+model+variant). Should have been an update, not a new entry.",
+    "smart.5.premium.rwd.bev is a semantic duplicate of existing smart.5.premium.rwd.my2026.bev (same make+model+variant). Should have been an update, not a new entry."
+  ],
+  "existing_1316_validated": true,
+  "existing_1316_note": "Build script (build_r_int_009_artifacts.py) ran successfully. Segments and tiers consistent. No evidence or readiness classification changes to pre-existing configs.",
+  "notes": "All 4 missing fields (at_eur_price, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg) are genuinely absent from original research submissions. No local evidence recovered. No fabrication. DE prices and WLTP consumption verified against PART 3-6 evidence tables (ADAC Priority 2). All 37 configs are DE-only (no AT prices).",
+  "market_classifications": {
+    "DE_OBSERVED_AT_UNKNOWN": 31,
+    "AT_AND_DE_CONFIRMED": 6,
+    "DE_ONLY_CONFIRMED": 0,
+    "HISTORICAL": 0,
+    "IDENTITY_UNRESOLVED": 0
+  },
+  "de_only_confirmed_retracted": "Previous DE_ONLY_CONFIRMED=37 was incorrect. Missing Austrian evidence does not establish Austrian commercial unavailability. Reclassified as DE_OBSERVED_AT_UNKNOWN (31) and AT_AND_DE_CONFIRMED (6).",
+  "smart_price_contamination": {
+    "affected_identity": "smart.5.pro.rwd.my2026.bev",
+    "existing_de_price": 51400,
+    "existing_wltp": 18.5,
+    "existing_peak_kw": 250,
+    "existing_continuous_kw": 78,
+    "existing_eu_weight_kg": 2125,
+    "existing_gvw_kg": 2700,
+    "adac_pro": {
+      "price": 45900,
+      "peak_kw": 250,
+      "continuous_kw": 78,
+      "eu_weight_kg": 2200,
+      "gvw_kg": 2700,
+      "wltp": 18.5,
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339567/"
+    },
+    "adac_pro_plus": {
+      "price": 51400,
+      "peak_kw": 267,
+      "continuous_kw": 85,
+      "eu_weight_kg": 2260,
+      "gvw_kg": 2760,
+      "wltp": 18.4,
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339568/"
+    },
+    "finding": "Existing identity has Pro+ price (51400) conflated with Pro technical specs (250 kW, 78 kW, 2125 kg, 18.5 kWh/100km). Price contamination. Existing price 51400 quarantined from verified financial calculations. New config smart.5.pro.rwd.bev correctly uses Pro price 45900.",
+    "existing_ready_records_at_risk": 1
+  },
+  "vw_id_polo_correction": {
+    "official_vw_austria": {
+      "life_37kwh_85kw": {
+        "price": 27990,
+        "continuous_kw": 45,
+        "gvw_kg": 2000
+      },
+      "life_37kwh_99kw": {
+        "price": 29990,
+        "continuous_kw": 45,
+        "gvw_kg": 2020
+      },
+      "life_52kwh_155kw": {
+        "price": 33790,
+        "continuous_kw": 45,
+        "gvw_kg": 2020
+      },
+      "style_52kwh_155kw": {
+        "price": 37490,
+        "continuous_kw": null,
+        "gvw_kg": null
+      }
+    },
+    "ingested_de_prices": {
+      "37-kwh.life": 29195,
+      "52-kwh.life": 33795,
+      "52-kwh.style": 36995
+    },
+    "status": "AMBIGUOUS_37KWH_LIFE - ADAC entry may correspond to either 85 kW or 99 kW variant. Official VW Austria technical tables needed for resolution. Marked PENDING_RETRIEVAL.",
+    "pending_external_retrieval": true
+  },
+  "technical_fields_audit": {
+    "all_37_have_empty_spec_provenance": true,
+    "all_37_have_empty_spec_assertions": true,
+    "all_37_missing_peak_power": true,
+    "all_37_missing_continuous_power": true,
+    "all_37_missing_battery_capacity": true,
+    "all_37_missing_eu_weight": true,
+    "all_37_missing_gvw": true,
+    "root_cause": "Ingestion process extracted only DE price and WLTP consumption from ADAC evidence tables. Technical fields (peak power, Nennleistung, battery capacity, EU unladen weight, GVW, HSN/TSN, production dates) were not extracted. ADAC configuration-specific detail pages contain these in technical tables but were not parsed. Manufacturer model-family landing pages alone are insufficient for exact variant attribution.",
+    "recovery_status": "PENDING_RETRIEVAL - requires ADAC configuration-specific detail page parsing or OEM technical data sheets"
+  }
+}

@@ -1,0 +1,6357 @@
+{
+  "operation": "TERMINUS B021 task 5",
+  "pinned_input": {
+    "ref": "a990f730c31264bf6a7973e3edb35d5d9eca3e8a",
+    "note": "same pinned inventory as B020 database reference; read-only from git"
+  },
+  "counts": {
+    "pairs": 89,
+    "stage_status": {
+      "01_original_source": {
+        "PRESENT": 74,
+        "SOURCE_ID_ONLY": 15
+      },
+      "02_research_receipt": {
+        "LINKED": 89
+      },
+      "03_inventory_assertion": {
+        "PRESENT": 89
+      },
+      "04_json_normalization": {
+        "METADATA_MISSING": 89
+      },
+      "05_sqlite_projection": {
+        "PRESERVED": 89
+      },
+      "06_evidence_gate": {
+        "FAIL": 89
+      },
+      "07_readiness_matrix": {
+        "READY": 89
+      },
+      "08_adapter": {
+        "NOT_ACCEPTED": 89
+      },
+      "09_engine_dispatch": {
+        "SCENARIO_MEMBER": 22,
+        "STATIC_CONTRACT_ONLY": 67
+      },
+      "10_approval_register": {
+        "NO_APPROVAL": 89
+      }
+    },
+    "first_loss_stage": {
+      "04_json_normalization": 89
+    },
+    "sqlite_loss_pairs": 0
+  },
+  "b018_set_reproduced": {
+    "pinned_input": {
+      "ref": "a990f730c31264bf6a7973e3edb35d5d9eca3e8a",
+      "inventory_sha256": "acfe048802f64b56bb36a2a2e312122a2cf1f34ce8e956e60896318aa101bf3f"
+    },
+    "pair_set": {
+      "pairs": 89,
+      "unique_configs": 45,
+      "by_market": {
+        "AT": 44,
+        "DE": 45
+      }
+    },
+    "denominator_all_offers": {
+      "offers": 114,
+      "legacy_price_basis": 103,
+      "missing_iso_day": 86,
+      "missing_iso_day_detail": {
+        "date_missing": 72,
+        "month_only": 14
+      },
+      "missing_url": 40,
+      "multi_offer_pairs": 25,
+      "pairs_with_differing_values": 9,
+      "conflicting_values": {
+        "dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev::AT": [
+          17990.0,
+          19690.0
+        ],
+        "leapmotor.b05.life.rwd.my2026.bev::AT": [
+          26990.0,
+          28490.0
+        ],
+        "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev::AT": [
+          34890.0,
+          36590.0
+        ],
+        "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev::DE": [
+          29490.0,
+          31490.0
+        ],
+        "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev::AT": [
+          46680.0,
+          47480.0
+        ],
+        "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev::AT": [
+          47480.0,
+          53750.0
+        ],
+        "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev::AT": [
+          43980.0,
+          44780.0
+        ],
+        "smart.3.pro.rwd.my2026.bev::AT": [
+          35700.0,
+          36300.0
+        ],
+        "smart.5.pulse.awd.my2026.bev::AT": [
+          50990.0,
+          54100.0
+        ]
+      }
+    },
+    "denominator_selected_offers": {
+      "offers": 89,
+      "pairs_without_selected_offer": 0,
+      "legacy_price_basis": 79,
+      "missing_iso_day": 61,
+      "missing_url": 38
+    },
+    "denominator_assertions": {
+      "assertions": 317,
+      "configs": 45
+    },
+    "denominator_distinct_source_documents": 113
+  },
+  "b020_reported": {
+    "offers": 114,
+    "assertions": 317,
+    "legacy_price_bases": 103,
+    "missing_iso_day": 86,
+    "missing_urls": 40,
+    "multi_offer_pairs": 25,
+    "conflicting_offer_values": 9
+  },
+  "difference_explanations": [
+    {
+      "metric": "legacy price bases",
+      "b020": 103,
+      "b018": 79,
+      "delta": 24,
+      "denominator": "B020 counts all 114 offers on the 45 pair configurations; B018 counts the 89 selected offers (one per pair). The 24 extra are non-selected offers with the same legacy labels."
+    },
+    {
+      "metric": "missing ISO day",
+      "b020": 86,
+      "b018": 61,
+      "delta": 25,
+      "denominator": "same 114 vs 89 offer denominators (72 date-missing + 14 month-only across all offers)."
+    },
+    {
+      "metric": "missing URL",
+      "b020": 40,
+      "b018": 38,
+      "delta": 2,
+      "denominator": "same 114 vs 89 offer denominators."
+    },
+    {
+      "metric": "multi-offer pairs",
+      "b020": 25,
+      "b018": 25,
+      "delta": 0,
+      "denominator": "pair-level denominator is shared (89 pairs)."
+    },
+    {
+      "metric": "assertions",
+      "b020": 317,
+      "b018": "45 configs flagged (assertion count varies by source list)",
+      "delta": "denominator: B020 counts every assertion on the 45 configs; B018 counted rejected assertion fields per required field."
+    },
+    {
+      "metric": "distinct source documents",
+      "value": 113,
+      "denominator": "distinct source_id values across the 114 offers and 317 assertions."
+    }
+  ],
+  "e_category_investigation": {
+    "pairs": [
+      "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev::AT",
+      "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev::DE",
+      "renault.scenic.i.iconic-220-long-range.suv.my2026.bev::AT",
+      "renault.scenic.i.iconic-220-long-range.suv.my2026.bev::DE",
+      "tesla.model-y.juniper.standard-rwd.my2025.bev::AT",
+      "tesla.model-y.juniper.standard-rwd.my2025.bev::DE",
+      "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev::AT",
+      "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev::DE"
+    ],
+    "finding": "EVIDENCE_LOST_IN_JSON_PROJECTION is secondary-only (275 occurrences across these 8 pairs). Upstream catalog/variants records carry field_provenance for these positive controls; the consolidated inventory offer/assertion objects never received that metadata (source_kind, source_market, value_status are absent).",
+    "existed_upstream": true,
+    "dropped_in_projection": true,
+    "sqlite_involvement": "none (D category 0; per-config SQLite parity preserved)",
+    "repair": "No production values copied: catalog statuses are legacy and the catalog source bytes are RESEARCH_ONLY (B020 REPAIR-09/10). Shadow migration preserves them as UNREVIEWED with declared labels; production repair requires rights/evidence review and owner policy."
+  },
+  "pairs": [
+    {
+      "pair_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev::AT",
+      "canonical_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "NEXUS-333:byd.seal.excellence",
+            "R-INT-028:BYD_AT_SEAL_FOLDER",
+            "R-INT-088:V15_WAVE4_OPENCODE_ADAC_BYD"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 8
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            8,
+            2,
+            0
+          ],
+          "json": [
+            8,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev::DE",
+      "canonical_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "NEXUS-333:byd.seal.de.excellence",
+            "NEXUS-333:byd.seal.excellence",
+            "R-INT-028:BYD_AT_SEAL_FOLDER"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 8
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            8,
+            2,
+            0
+          ],
+          "json": [
+            8,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev::AT",
+      "canonical_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "NEXUS-333:byd.sealion-7.design",
+            "R-INT-028:BYD_DE_SEALION7_MANUAL",
+            "R-INT-057:BYD_KIA_DE_2026",
+            "R-INT-063:PEUGEOT_BYD_AT_PRICES",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            2,
+            0
+          ],
+          "json": [
+            5,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev::DE",
+      "canonical_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "NEXUS-333:byd.sealion-7.de.design",
+            "NEXUS-333:byd.sealion-7.design",
+            "R-INT-028:BYD_DE_SEALION7_MANUAL",
+            "R-INT-057:BYD_KIA_DE_2026",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            2,
+            0
+          ],
+          "json": [
+            5,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev::AT",
+      "canonical_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "NEXUS-333:byd.sealion-7.excellence",
+            "R-INT-028:BYD_DE_SEALION7_MANUAL",
+            "R-INT-057:BYD_KIA_DE_2026",
+            "R-INT-063:PEUGEOT_BYD_AT_PRICES",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            2,
+            0
+          ],
+          "json": [
+            5,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev::DE",
+      "canonical_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "NEXUS-333:byd.sealion-7.de.excellence",
+            "NEXUS-333:byd.sealion-7.excellence",
+            "R-INT-028:BYD_DE_SEALION7_MANUAL",
+            "R-INT-057:BYD_KIA_DE_2026",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            2,
+            0
+          ],
+          "json": [
+            5,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev::AT",
+      "canonical_id": "dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-049:DACIA_AT_DE_SPRING_2025_2026",
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-expression-electric-80",
+            "atlas:motor_atlas_mistral_b002_20261203.json:spring-de-expression-electric-80",
+            "atlas:spring-at-expression-electric-80"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 16
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            16,
+            4,
+            0
+          ],
+          "json": [
+            16,
+            4,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev::DE",
+      "canonical_id": "dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-060:DE_AT_ONLY_SWEEP",
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-expression-electric-80",
+            "atlas:motor_atlas_mistral_b002_20261203.json:spring-de-expression-electric-80",
+            "atlas:spring-de-expression-electric-80"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 16
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            16,
+            4,
+            0
+          ],
+          "json": [
+            16,
+            4,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev::AT",
+      "canonical_id": "dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-049:DACIA_AT_DE_SPRING_2025_2026",
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-journey-electric-80",
+            "atlas:motor_atlas_mistral_b002_20261203.json:spring-de-journey-electric-80",
+            "atlas:spring-at-journey-electric-80"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 16
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            16,
+            4,
+            0
+          ],
+          "json": [
+            16,
+            4,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev::DE",
+      "canonical_id": "dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-060:DE_AT_ONLY_SWEEP",
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-journey-electric-80",
+            "atlas:motor_atlas_mistral_b002_20261203.json:spring-de-journey-electric-80",
+            "atlas:spring-de-journey-electric-80"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 16
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            16,
+            4,
+            0
+          ],
+          "json": [
+            16,
+            4,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "fiat.grande-panda.elektro.my2026.bev::AT",
+      "canonical_id": "fiat.grande-panda.elektro.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "SOURCE_ID_ONLY",
+          "source_ids": [
+            "NEXUS #93",
+            "R-INT-095:V15_WAVE8_OPENCODE_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 4
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            4,
+            2,
+            0
+          ],
+          "json": [
+            4,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "fiat.grande-panda.elektro.my2026.bev::DE",
+      "canonical_id": "fiat.grande-panda.elektro.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-095:V15_WAVE8_OPENCODE_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 4
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            4,
+            2,
+            0
+          ],
+          "json": [
+            4,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev::AT",
+      "canonical_id": "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "SOURCE_ID_ONLY",
+          "source_ids": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Black Edition",
+            "NEXUS-320:row-33",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 3
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            3,
+            2,
+            0
+          ],
+          "json": [
+            3,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev::DE",
+      "canonical_id": "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Black Edition",
+            "R-INT-069:FORD_AT_DE_MASTER",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 3
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            3,
+            2,
+            0
+          ],
+          "json": [
+            3,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev::AT",
+      "canonical_id": "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "SOURCE_ID_ONLY",
+          "source_ids": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:BlueCruise Edition",
+            "NEXUS-320:row-32",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 3
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            3,
+            2,
+            0
+          ],
+          "json": [
+            3,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev::DE",
+      "canonical_id": "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:BlueCruise Edition",
+            "R-INT-031:FORD_DE_PUMA_GENE_2026",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 3
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            3,
+            2,
+            0
+          ],
+          "json": [
+            3,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev::AT",
+      "canonical_id": "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "SOURCE_ID_ONLY",
+          "source_ids": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E",
+            "NEXUS-320:row-30",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 3
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            3,
+            2,
+            0
+          ],
+          "json": [
+            3,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev::DE",
+      "canonical_id": "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E",
+            "R-INT-031:FORD_DE_PUMA_GENE_2026",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 3
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            3,
+            2,
+            0
+          ],
+          "json": [
+            3,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev::AT",
+      "canonical_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "SOURCE_ID_ONLY",
+          "source_ids": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E Premium",
+            "NEXUS-320:row-31",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 3
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            3,
+            2,
+            0
+          ],
+          "json": [
+            3,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev::DE",
+      "canonical_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E Premium",
+            "R-INT-031:FORD_DE_PUMA_GENE_2026",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 3
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            3,
+            2,
+            0
+          ],
+          "json": [
+            3,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev::AT",
+      "canonical_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Premium",
+            "R-INT-069:FORD_AT_DE_MASTER",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 3
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            3,
+            2,
+            0
+          ],
+          "json": [
+            3,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev::DE",
+      "canonical_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "SOURCE_ID_ONLY",
+          "source_ids": [
+            "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Premium",
+            "NEXUS-320:row-35",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 3
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            3,
+            2,
+            0
+          ],
+          "json": [
+            3,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "leapmotor.b05.life.rwd.my2026.bev::AT",
+      "canonical_id": "leapmotor.b05.life.rwd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "197:G13-LS-001",
+            "NEXUS #197",
+            "R-INT-037:LEAPMOTOR_AT_DE_2026",
+            "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 7
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            7,
+            3,
+            0
+          ],
+          "json": [
+            7,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "leapmotor.b05.life.rwd.my2026.bev::DE",
+      "canonical_id": "leapmotor.b05.life.rwd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "197:G13-LS-001",
+            "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 7
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            7,
+            3,
+            0
+          ],
+          "json": [
+            7,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev::AT",
+      "canonical_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "197:G13-LS-003",
+            "R-INT-095:V15_WAVE8_OPENCODE_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 6
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            6,
+            2,
+            0
+          ],
+          "json": [
+            6,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev::DE",
+      "canonical_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "197:G13-LS-003",
+            "R-INT-037:LEAPMOTOR_AT_DE_2026",
+            "R-INT-095:V15_WAVE8_OPENCODE_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 6
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            6,
+            2,
+            0
+          ],
+          "json": [
+            6,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev::AT",
+      "canonical_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "197:G13-LS-002",
+            "R-INT-095:V15_WAVE8_OPENCODE_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 6
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            6,
+            2,
+            0
+          ],
+          "json": [
+            6,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev::DE",
+      "canonical_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "197:G13-LS-002",
+            "R-INT-037:LEAPMOTOR_AT_DE_2026",
+            "R-INT-095:V15_WAVE8_OPENCODE_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 6
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            6,
+            2,
+            0
+          ],
+          "json": [
+            6,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "mg.mg3.zp22-2025-2026.1-5-petrol-5mt-85-kw.fwd.hatchback.my2026.ice::DE",
+      "canonical_id": "mg.mg3.zp22-2025-2026.1-5-petrol-5mt-85-kw.fwd.hatchback.my2026.ice",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "NEXUS-322:MG-MG3-ZP22-15PETROL-85-5MT"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 4
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            4,
+            1,
+            0
+          ],
+          "json": [
+            4,
+            1,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "nissan.leaf.gen3-2026.engage.fwd.my2026.bev::AT",
+      "canonical_id": "nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "SOURCE_ID_ONLY",
+          "source_ids": [
+            "NEXUS-320:row-14",
+            "R-INT-095:V15_WAVE8_OPENCODE_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 4
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            4,
+            2,
+            0
+          ],
+          "json": [
+            4,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "nissan.leaf.gen3-2026.engage.fwd.my2026.bev::DE",
+      "canonical_id": "nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-052:NISSAN_AT_DE_2026",
+            "R-INT-095:V15_WAVE8_OPENCODE_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 4
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            4,
+            2,
+            0
+          ],
+          "json": [
+            4,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev::AT",
+      "canonical_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_MEGANE_PRICELIST_20261102",
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+            "atlas:megane-at-esprit-alpine-electric-220",
+            "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-esprit-alpine-electric-220"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            3,
+            0
+          ],
+          "json": [
+            9,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev::DE",
+      "canonical_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-080:RENAULT_PEUGEOT_ADAC",
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-esprit-alpine-electric-220"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            3,
+            0
+          ],
+          "json": [
+            9,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev::AT",
+      "canonical_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC",
+            "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
+            "atlas:r4-at-techno-electric-150"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            3,
+            0
+          ],
+          "json": [
+            9,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev::DE",
+      "canonical_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-058:RENAULT_DE_MY26_UPE",
+            "R-INT-086:V15_WAVE3_BATCH11_12_ADAC",
+            "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            3,
+            0
+          ],
+          "json": [
+            9,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev::AT",
+      "canonical_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150",
+            "atlas:r5-at-roland-garros-electric-150"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            3,
+            0
+          ],
+          "json": [
+            9,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev::DE",
+      "canonical_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-058:RENAULT_DE_MY26_UPE",
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            3,
+            0
+          ],
+          "json": [
+            9,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev::AT",
+      "canonical_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+            "catalog:renault.5.etech.52kwh-150.json"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            3,
+            0
+          ],
+          "json": [
+            9,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev::DE",
+      "canonical_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-060:DE_AT_ONLY_SWEEP",
+            "catalog:renault.5.etech.52kwh-150.json"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            3,
+            0
+          ],
+          "json": [
+            9,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev::AT",
+      "canonical_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120",
+            "atlas:r5-at-techno-electric-120"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            3,
+            0
+          ],
+          "json": [
+            9,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev::DE",
+      "canonical_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-058:RENAULT_DE_MY26_UPE",
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            3,
+            0
+          ],
+          "json": [
+            9,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev::AT",
+      "canonical_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+            "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-150",
+            "atlas:r5-at-techno-electric-150"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 7
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            7,
+            3,
+            0
+          ],
+          "json": [
+            7,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev::DE",
+      "canonical_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-060:DE_AT_ONLY_SWEEP",
+            "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-150"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 7
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            7,
+            3,
+            0
+          ],
+          "json": [
+            7,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev::AT",
+      "canonical_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+            "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-techno-electric-150-comfort-range"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            3,
+            0
+          ],
+          "json": [
+            5,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev::DE",
+      "canonical_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-060:DE_AT_ONLY_SWEEP",
+            "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-techno-electric-150-comfort-range",
+            "atlas:r5-de-techno-electric-150-comfort-range"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            3,
+            0
+          ],
+          "json": [
+            5,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev::AT",
+      "canonical_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-esprit-alpine-electric-220-long-range",
+            "atlas:scenic-at-esprit-alpine-electric-220-long-range"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 8
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            8,
+            3,
+            0
+          ],
+          "json": [
+            8,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev::DE",
+      "canonical_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-058:RENAULT_DE_MY26_UPE",
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-esprit-alpine-electric-220-long-range"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 8
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            8,
+            3,
+            0
+          ],
+          "json": [
+            8,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev::AT",
+      "canonical_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+            "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-iconic-electric-220-long-range",
+            "atlas:scenic-at-iconic-electric-220-long-range"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 8
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            8,
+            3,
+            0
+          ],
+          "json": [
+            8,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev::DE",
+      "canonical_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-058:RENAULT_DE_MY26_UPE",
+            "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-iconic-electric-220-long-range"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 8
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            8,
+            3,
+            0
+          ],
+          "json": [
+            8,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev::AT",
+      "canonical_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+            "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort",
+            "atlas:scenic-at-techno-electric-220-comfort"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            3,
+            0
+          ],
+          "json": [
+            9,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev::DE",
+      "canonical_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-032:RENAULT_DE_BASE_UPE_2026",
+            "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            3,
+            0
+          ],
+          "json": [
+            9,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev::AT",
+      "canonical_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+            "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-long-range",
+            "atlas:scenic-at-techno-electric-220-long-range"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 8
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            8,
+            3,
+            0
+          ],
+          "json": [
+            8,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev::DE",
+      "canonical_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-058:RENAULT_DE_MY26_UPE",
+            "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+            "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-long-range"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 8
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            8,
+            3,
+            0
+          ],
+          "json": [
+            8,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev::AT",
+      "canonical_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+            "catalog:renault.scenic.etech.220-long-range-iconic.json"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 7
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            7,
+            3,
+            0
+          ],
+          "json": [
+            7,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev::DE",
+      "canonical_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-058:RENAULT_DE_MY26_UPE",
+            "catalog:renault.scenic.etech.220-long-range-iconic.json"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 7
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            7,
+            3,
+            0
+          ],
+          "json": [
+            7,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev::AT",
+      "canonical_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "153:FIRST100-QWEN-Q01-SKODA-ELROQ-50-125KW-HIST",
+            "R-INT-064:SKODA_HYUNDAI_AT_PRICES",
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            2,
+            0
+          ],
+          "json": [
+            5,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev::DE",
+      "canonical_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "153:FIRST100-QWEN-Q01-SKODA-ELROQ-50-125KW-HIST",
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            2,
+            0
+          ],
+          "json": [
+            5,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev::AT",
+      "canonical_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "153:FIRST100-QWEN-Q01-SKODA-ELROQ-60-150KW-HIST",
+            "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
+            "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            2,
+            0
+          ],
+          "json": [
+            5,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev::DE",
+      "canonical_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "153:FIRST100-QWEN-Q01-SKODA-ELROQ-60-150KW-HIST",
+            "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
+            "R-INT-055:SKODA_DE_202610"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            2,
+            0
+          ],
+          "json": [
+            5,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev::AT",
+      "canonical_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "153:FIRST100-QWEN-Q01-SKODA-ELROQ-85-210KW-EIGENGEWICHT",
+            "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
+            "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            2,
+            0
+          ],
+          "json": [
+            5,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev::DE",
+      "canonical_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "153:FIRST100-QWEN-Q01-SKODA-ELROQ-85-210KW-EIGENGEWICHT",
+            "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
+            "R-INT-055:SKODA_DE_202610"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            2,
+            0
+          ],
+          "json": [
+            5,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev::AT",
+      "canonical_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "285:skoda.enyaq.facelift-2025.60",
+            "NEXUS #285",
+            "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+            "R-INT-084:V15_WAVE3_BATCH9_SKODA_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 8
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            8,
+            3,
+            0
+          ],
+          "json": [
+            8,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev::DE",
+      "canonical_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "285:skoda.enyaq.facelift-2025.60",
+            "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+            "R-INT-055:SKODA_DE_202610",
+            "R-INT-084:V15_WAVE3_BATCH9_SKODA_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 8
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            8,
+            3,
+            0
+          ],
+          "json": [
+            8,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev::AT",
+      "canonical_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "285:skoda.enyaq-coupe.facelift-2025.60",
+            "NEXUS #285",
+            "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+            "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+            "R-INT-084:V15_WAVE3_BATCH9_SKODA_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 6
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            6,
+            3,
+            0
+          ],
+          "json": [
+            6,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev::DE",
+      "canonical_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "285:skoda.enyaq-coupe.facelift-2025.60",
+            "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+            "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+            "R-INT-055:SKODA_DE_202610",
+            "R-INT-084:V15_WAVE3_BATCH9_SKODA_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 6
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            6,
+            3,
+            0
+          ],
+          "json": [
+            6,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev::AT",
+      "canonical_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "285:skoda.enyaq-coupe.facelift-2025.85",
+            "NEXUS #285",
+            "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+            "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+            "R-INT-084:V15_WAVE3_BATCH9_SKODA_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 6
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            6,
+            3,
+            0
+          ],
+          "json": [
+            6,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev::DE",
+      "canonical_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "285:skoda.enyaq-coupe.facelift-2025.85",
+            "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+            "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+            "R-INT-055:SKODA_DE_202610",
+            "R-INT-084:V15_WAVE3_BATCH9_SKODA_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 6
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            6,
+            3,
+            0
+          ],
+          "json": [
+            6,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev::AT",
+      "canonical_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "159:NX-159-1",
+            "NEXUS #159",
+            "R-INT-053:SUZUKI_AT_DE_EVITARA_2026",
+            "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            3,
+            0
+          ],
+          "json": [
+            5,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev::DE",
+      "canonical_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "159:NX-159-1",
+            "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+            "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            3,
+            0
+          ],
+          "json": [
+            5,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev::AT",
+      "canonical_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "159:NX-159-2",
+            "NEXUS #159",
+            "R-INT-053:SUZUKI_AT_DE_EVITARA_2026",
+            "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            3,
+            0
+          ],
+          "json": [
+            5,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev::DE",
+      "canonical_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "159:NX-159-2",
+            "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+            "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 5
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            5,
+            3,
+            0
+          ],
+          "json": [
+            5,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "tesla.model-y.juniper.long-range-awd.my2025.bev::AT",
+      "canonical_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "SOURCE_ID_ONLY",
+          "source_ids": [
+            "281:tesla.model-y.juniper.long-range-awd",
+            "NEXUS #281",
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            2,
+            0
+          ],
+          "json": [
+            9,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "tesla.model-y.juniper.long-range-awd.my2025.bev::DE",
+      "canonical_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "281:tesla.model-y.juniper.long-range-awd",
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            2,
+            0
+          ],
+          "json": [
+            9,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev::AT",
+      "canonical_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "SOURCE_ID_ONLY",
+          "source_ids": [
+            "281:tesla.model-y.juniper.long-range-rwd",
+            "NEXUS #281",
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            2,
+            0
+          ],
+          "json": [
+            9,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev::DE",
+      "canonical_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "281:tesla.model-y.juniper.long-range-rwd",
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 9
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            9,
+            2,
+            0
+          ],
+          "json": [
+            9,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "tesla.model-y.juniper.performance.awd.my2025.bev::AT",
+      "canonical_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "SOURCE_ID_ONLY",
+          "source_ids": [
+            "281:tesla.model-y.juniper.performance",
+            "NEXUS #281",
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 11
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            11,
+            2,
+            0
+          ],
+          "json": [
+            11,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "tesla.model-y.juniper.performance.awd.my2025.bev::DE",
+      "canonical_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "281:tesla.model-y.juniper.performance",
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 11
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            11,
+            2,
+            0
+          ],
+          "json": [
+            11,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "tesla.model-y.juniper.standard-rwd.my2025.bev::AT",
+      "canonical_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "SOURCE_ID_ONLY",
+          "source_ids": [
+            "281:tesla.model-y.juniper.standard-rwd",
+            "NEXUS #281",
+            "catalog:tesla.model-y.hinterradantrieb.rwd.json"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 14
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            14,
+            3,
+            0
+          ],
+          "json": [
+            14,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "tesla.model-y.juniper.standard-rwd.my2025.bev::DE",
+      "canonical_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "SOURCE_ID_ONLY",
+          "source_ids": [
+            "281:tesla.model-y.juniper.standard-rwd",
+            "NEXUS #281",
+            "catalog:tesla.model-y.hinterradantrieb.rwd.json"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 14
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            14,
+            3,
+            0
+          ],
+          "json": [
+            14,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev::AT",
+      "canonical_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "SOURCE_ID_ONLY",
+          "source_ids": [
+            "catalog:volkswagen.id3.neo.79-style.json"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 8
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": true,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            8,
+            2,
+            0
+          ],
+          "json": [
+            8,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev::DE",
+      "canonical_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "R-INT-068:VW_OPEL_DE_PRICES",
+            "catalog:volkswagen.id3.neo.79-style.json"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 8
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            8,
+            2,
+            0
+          ],
+          "json": [
+            8,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "smart.3.pro.rwd.my2026.bev::AT",
+      "canonical_id": "smart.3.pro.rwd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "197:G13-LS-004",
+            "NEXUS #197",
+            "R-INT-062:BMW_SMART_AT_PRICES",
+            "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 7
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            7,
+            3,
+            0
+          ],
+          "json": [
+            7,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "smart.3.pro.rwd.my2026.bev::DE",
+      "canonical_id": "smart.3.pro.rwd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "197:G13-LS-004",
+            "R-INT-059:SMART_DE_LIST_PRICES",
+            "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 7
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            7,
+            3,
+            0
+          ],
+          "json": [
+            7,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "smart.5.brabus.awd.my2026.bev::AT",
+      "canonical_id": "smart.5.brabus.awd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "SOURCE_ID_ONLY",
+          "source_ids": [
+            "197:G13-LS-009",
+            "NEXUS #197",
+            "R-INT-038:SMART_EUROPE_SPECS_2026",
+            "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+            "R-INT-087:V15_WAVE4_FREEBUFF_ADAC_MERBAG"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 7
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            7,
+            2,
+            0
+          ],
+          "json": [
+            7,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "SCENARIO_MEMBER"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "smart.5.brabus.awd.my2026.bev::DE",
+      "canonical_id": "smart.5.brabus.awd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "197:G13-LS-009",
+            "R-INT-038:SMART_EUROPE_SPECS_2026",
+            "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+            "R-INT-087:V15_WAVE4_FREEBUFF_ADAC_MERBAG"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 7
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            7,
+            2,
+            0
+          ],
+          "json": [
+            7,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "smart.5.premium.rwd.my2026.bev::AT",
+      "canonical_id": "smart.5.premium.rwd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "SOURCE_ID_ONLY",
+          "source_ids": [
+            "197:G13-LS-007",
+            "NEXUS #197",
+            "R-INT-038:SMART_EUROPE_SPECS_2026",
+            "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 7
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            7,
+            2,
+            0
+          ],
+          "json": [
+            7,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "smart.5.premium.rwd.my2026.bev::DE",
+      "canonical_id": "smart.5.premium.rwd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "197:G13-LS-007",
+            "R-INT-038:SMART_EUROPE_SPECS_2026",
+            "R-INT-059:SMART_DE_LIST_PRICES",
+            "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 7
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            7,
+            2,
+            0
+          ],
+          "json": [
+            7,
+            2,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "smart.5.pulse.awd.my2026.bev::AT",
+      "canonical_id": "smart.5.pulse.awd.my2026.bev",
+      "market": "AT",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "197:G13-LS-008",
+            "NEXUS #197",
+            "R-INT-038:SMART_EUROPE_SPECS_2026",
+            "R-INT-062:BMW_SMART_AT_PRICES",
+            "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 7
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": false,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            7,
+            3,
+            0
+          ],
+          "json": [
+            7,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    },
+    {
+      "pair_id": "smart.5.pulse.awd.my2026.bev::DE",
+      "canonical_id": "smart.5.pulse.awd.my2026.bev",
+      "market": "DE",
+      "stages": {
+        "01_original_source": {
+          "status": "PRESENT",
+          "source_ids": [
+            "197:G13-LS-008",
+            "R-INT-038:SMART_EUROPE_SPECS_2026",
+            "R-INT-059:SMART_DE_LIST_PRICES",
+            "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
+          ]
+        },
+        "02_research_receipt": {
+          "status": "LINKED",
+          "receipt_files": [],
+          "b020_register_reference": true
+        },
+        "03_inventory_assertion": {
+          "status": "PRESENT",
+          "assertions": 7
+        },
+        "04_json_normalization": {
+          "status": "METADATA_MISSING",
+          "offer_has_url": true,
+          "offer_has_iso_day": false,
+          "assertion_metadata": "LEGACY_SCHEMA"
+        },
+        "05_sqlite_projection": {
+          "status": "PRESERVED",
+          "db": [
+            7,
+            3,
+            0
+          ],
+          "json": [
+            7,
+            3,
+            0
+          ]
+        },
+        "06_evidence_gate": {
+          "status": "FAIL",
+          "offer_failures": [
+            "LEGACY_OFFER_METADATA"
+          ],
+          "assertion_failures": [
+            "LEGACY_ASSERTION_METADATA"
+          ]
+        },
+        "07_readiness_matrix": {
+          "status": "READY",
+          "tier": "TCO_READY_AT_AND_DE"
+        },
+        "08_adapter": {
+          "status": "NOT_ACCEPTED",
+          "owner_decision_fields": "LEGACY_METADATA"
+        },
+        "09_engine_dispatch": {
+          "status": "STATIC_CONTRACT_ONLY"
+        },
+        "10_approval_register": {
+          "status": "NO_APPROVAL"
+        }
+      },
+      "first_loss_stage": "04_json_normalization",
+      "loss_classification": "JSON projection/legacy schema: metadata never present in inventory record",
+      "sqlite_loss": false
+    }
+  ]
+}

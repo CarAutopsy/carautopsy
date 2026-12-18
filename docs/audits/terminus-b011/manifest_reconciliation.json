@@ -1,0 +1,57 @@
+{
+  "operation": "TERMINUS B011",
+  "manifests": {
+    "data/research/terminus_b010": {
+      "manifest": "data\\research\\terminus_b010\\SHA256SUMS",
+      "entries": 10,
+      "verified": 10,
+      "mismatches": []
+    },
+    "data/research/terminus_b002": {
+      "manifest": "data\\research\\terminus_b002\\SHA256SUMS",
+      "entries": 19,
+      "verified": 18,
+      "mismatches": [
+        {
+          "file": "TERMINUS-B002-REPORT.md",
+          "error": "hash_mismatch"
+        }
+      ]
+    },
+    "docs/audits/terminus-b009": {
+      "manifest": "docs\\audits\\terminus-b009\\SHA256SUMS",
+      "entries": 11,
+      "verified": 11,
+      "mismatches": []
+    },
+    "docs/audits/terminus-b006": {
+      "manifest": "docs\\audits\\terminus-b006\\SHA256SUMS",
+      "entries": 12,
+      "verified": 12,
+      "mismatches": []
+    }
+  },
+  "summary": {
+    "data/research/terminus_b010": {
+      "entries": 10,
+      "verified": 10,
+      "mismatches": 0
+    },
+    "data/research/terminus_b002": {
+      "entries": 19,
+      "verified": 18,
+      "mismatches": 1
+    },
+    "docs/audits/terminus-b009": {
+      "entries": 11,
+      "verified": 11,
+      "mismatches": 0
+    },
+    "docs/audits/terminus-b006": {
+      "entries": 12,
+      "verified": 12,
+      "mismatches": 0
+    }
+  },
+  "note": "SHA256SUMS verified against current working-tree bytes. Mismatches, if any, are listed per manifest; no hash was regenerated to mask a mismatch."
+}

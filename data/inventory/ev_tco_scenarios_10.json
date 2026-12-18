@@ -1,11 +1,17 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "scenarios_count": 10,
-  "withheld": [],
+  "scenarios_count": 9,
+  "withheld": [
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.bev",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE"
+    }
+  ],
   "markets": {
     "AT": 8,
-    "DE": 2
+    "DE": 1
   },
   "scenarios": [
     {
@@ -319,47 +325,6 @@
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
         "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
         "R-INT-055:SKODA_DE_202610"
-      ],
-      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
-    },
-    {
-      "config_id": "tesla.model-3.highland.standard-rwd.bev",
-      "label": "Tesla Model 3 Highland SR RWD (DE)",
-      "market": "DE",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Standard Range RWD",
-      "consumption_kwh_100km": 15.8,
-      "consumption_basis": "real_world",
-      "list_price_eur": 39990.0,
-      "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 5.17,
-      "motor_tax_horizon_eur": 0.0,
-      "energy_5y_eur": 4287.33,
-      "maintenance_5y_eur": 750,
-      "insurance_5y_eur": 4500,
-      "tyres_5y_eur": 2000.0,
-      "inspection_5y_eur": 166.9,
-      "total_5y_eur": 11704.23,
-      "monthly_eur": 195.07,
-      "operating_5y_excl_list_eur": 11704.23,
-      "country_pack": "DE@0.1.0-draft",
-      "country_pack_status": "draft",
-      "cost_provenance": {
-        "nova": "UNSOURCED_DEFAULT",
-        "motor_tax": "STATUTORY",
-        "energy": "MARKET_ESTIMATE",
-        "maintenance": "UNSOURCED_DEFAULT",
-        "insurance": "UNSOURCED_DEFAULT",
-        "tyres": "UNSOURCED_DEFAULT",
-        "inspection": "MARKET_ESTIMATE"
-      },
-      "source_ids": [
-        "curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
-        "curated:142:4",
-        "curated:169:Model 3 Highland SR",
-        "136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
-        "142:NX-142-6"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },

@@ -47,7 +47,10 @@ test("consolidated inventory merges all eligible research and canonical sources"
   assert.ok(m3sr);
   assert.ok(m3sr.fields.some(([k, v]) => k === "Usable battery" && v === "60 kWh"));
   assert.ok(m3sr.fields.some(([k, v]) => k === "Peak electric power" && v === "208 kW"));
-  assert.ok(m3sr.fields.some(([k]) => k === "AT own weight (Eigengewicht)"));;
+  // AT own weight is never conflated with ADAC curb mass (F02): this row has
+  // no Austrian Eigengewicht, so the statutory field label must be absent
+  // while the reported EU curb weight stays visible below.
+  assert.ok(!m3sr.fields.some(([k]) => k === "AT own weight (Eigengewicht)"));
   assert.ok(m3sr.fields.some(([k, v]) => k === "Curb weight (EU / reported)" && v === "1847 kg"));
 
   const m3sr26 = teslaResolved.find(r => r.id === "tesla.model-3.highland.standard-rwd.my2026.bev");

@@ -1,0 +1,35 @@
+{
+  "operation": "TERMINUS B018",
+  "blockers": [
+    {
+      "id": "NO_DIGEST_BOUND_APPROVALS",
+      "severity": "release-gate",
+      "detail": "data/admission/reviews.json is empty: 0 of 89 matrix-ready pairs have a digest-bound human approval; 0 strict-ready. Owner approval required."
+    },
+    {
+      "id": "LEGACY_ASSERTION_METADATA",
+      "severity": "release-gate",
+      "detail": "Legacy consolidated offers/assertions lack source_kind, source_market and value_status: 89/89 pairs fail price evidence rules, 89/89 lack statutory support. Not a SQLite/JSON serialization loss (parity failures 0); the metadata was never in the source records."
+    },
+    {
+      "id": "B017_MANIFEST_LINE_ENDINGS",
+      "severity": "minor",
+      "detail": "B017 SHA256SUMS hashes CRLF working-tree bytes (0/10 match Git blobs, 10/10 match CRLF projection). Content intact; FreeBUF manifest left unmodified."
+    },
+    {
+      "id": "B002_EVIDENCE_GAPS",
+      "severity": "release-gate",
+      "detail": "13 unresolved identities, 19 unresolved AT prices, 37 AT own weights unavailable, Tesla 8 cells SOURCE_BLOCKED. 19 unsent acquisition drafts prepared."
+    },
+    {
+      "id": "B020_COORDINATION",
+      "severity": "coordination",
+      "detail": "Readiness trace published in readiness_pipeline_trace.json for FreeBUF B020; no evidence approved by this operation."
+    },
+    {
+      "id": "CI_WEB_BUILD",
+      "severity": "ci",
+      "detail": "Local web pipeline fully green (94/94 tests, lint, typecheck, build, 2/2 e2e). CI runs on the self-hosted runner are queued; conclusion pending."
+    }
+  ]
+}

@@ -292,6 +292,11 @@ def _normalize_missing_tco_fields(
                 add(f"AT:{f}")
             for f in m.get("missing_de_fields") or []:
                 add(f"DE:{f}")
+            # Numerically complete rows can still be blocked by identity /
+            # quarantine / price holds; surface those instead of reporting
+            # an empty (falsely complete) missing-field list.
+            for blocker in m.get("readiness_blockers") or []:
+                add(f"readiness_blocker:{blocker}")
 
     for raw in assignment.get("missing_mandatory_fields") or []:
         low = raw.lower()

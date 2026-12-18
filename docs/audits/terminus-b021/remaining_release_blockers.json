@@ -1,0 +1,58 @@
+{
+  "operation": "TERMINUS B021",
+  "blockers": [
+    {
+      "id": "NO_DIGEST_BOUND_APPROVALS",
+      "severity": "release-gate",
+      "detail": "data/admission/reviews.json is empty: 0 of 89 matrix-ready pairs approved; 0 customer-calculation eligible."
+    },
+    {
+      "id": "LEGACY_EVIDENCE_METADATA",
+      "severity": "release-gate",
+      "detail": "114 offers / 317 assertions with legacy schema: source_kind/source_market/value_status absent; 103 legacy price bases; 86 missing ISO day; 40 missing URL; 40 continuous-power assertions without 30-min basis. Migration infrastructure implemented; production repair gated by owner policy (POL-02..04)."
+    },
+    {
+      "id": "MULTI_OFFER_POLICY",
+      "severity": "release-gate",
+      "detail": "25 pairs with multiple offers; 9 value conflicts; active-offer rule undefined (POL-07)."
+    },
+    {
+      "id": "MARKET_SCOPE_UNAPPROVED",
+      "severity": "release-gate",
+      "detail": "89 pairs lack applicable_markets; 6 AT-not-offered evidence decisions pending owner (POL-06/POL-10); 507 configurations market undetermined."
+    },
+    {
+      "id": "TECHNICAL_INCOMPLETE",
+      "severity": "release-gate",
+      "detail": "83 of 89 pairs technically incomplete; 19 unsent acquisition groups."
+    },
+    {
+      "id": "STRICT_READINESS_UNDEFINED",
+      "severity": "policy",
+      "detail": "Contradictory historical definitions; proposed contract shadow-only (POL-01)."
+    },
+    {
+      "id": "OWNERSHIP_MODE_UNDEFINED",
+      "severity": "policy",
+      "detail": "No depreciation/residual/financing policy; DE ownership unsupported by engine contract (POL-09)."
+    },
+    {
+      "id": "RESEARCH_MANIFESTS_CRLF",
+      "severity": "minor",
+      "detail": "B017/B020 SHA256SUMS hash CRLF working-tree bytes; portable LF replacements generated; originals preserved."
+    },
+    {
+      "id": "CI_PENDING",
+      "severity": "ci",
+      "detail": "Self-hosted runner runs queued at publication; local equivalents green."
+    }
+  ],
+  "external_evidence": {
+    "unresolved_identities": 13,
+    "unresolved_at_prices": 19,
+    "at_own_weights_unavailable": 37,
+    "tesla_source_blocked_cells": 8,
+    "unsent_acquisition_groups": 19
+  },
+  "owner_decisions_pending": 112
+}

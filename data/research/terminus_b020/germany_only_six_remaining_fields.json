@@ -1,0 +1,1802 @@
+{
+  "schema_version": "carautopsy.terminus_b020.germany_only_six_remaining_fields.v1",
+  "operation": "TERMINUS B020 — EVIDENCE ELIGIBILITY FORENSICS",
+  "agent": "FreeBUF",
+  "generated_at": "2026-12-18T00:00:00Z",
+  "database_reference_head": "a990f730c31264bf6a7973e3edb35d5d9eca3e8a",
+  "database_reference_tree": "a123a03c4de153318bfa0097392985972ecbec99",
+  "counts": {
+    "candidates_reviewed": 6,
+    "at_non_availability_evidence_hash_verified": 6,
+    "at_own_weight_required_for_de_only": 0,
+    "germany_only_admission_ready": 0,
+    "germany_only_potentially_recoverable": 6,
+    "remaining_fields_total_rows": 6,
+    "remaining_field_occurrences": 84
+  },
+  "policy_notes": [
+    "DE alone is a valid admission scope when supported by market research. AT own weight is not required for DE-only admission and must not be requested if the owner accepts the archived AT non-availability evidence.",
+    "The six DE offers already use uvp_gross, EUR, ADAC direct URL and 2026-12 month date; the remaining offer failures are date precision and missing source_kind/source_market/value_status.",
+    "The six spec assertions already carry source_kind ADAC and source_market DE, and the direct ADAC URL is stored in source_id rather than source_url; value_status and 30_MIN basis are missing. Transform only after document verification; no silent VERIFIED.",
+    "No admission, approval or external contact is made by B020."
+  ],
+  "rows": [
+    {
+      "canonical_id": "lucid.gravity.grand-touring.awd.bev",
+      "make": "Lucid",
+      "model": "Gravity",
+      "trim": "Grand Touring AWD",
+      "variant": "Grand Touring AWD",
+      "current_inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "current_generation": null,
+      "same_row_digest": "0fecb791f02e8b160cdcef9d97d1ff2ebb9d44060f9e1ea44281c5bfe56e24e7",
+      "at_availability": "AT_NOT_OFFERED_EVIDENCE_PENDING_OWNER_APPROVAL",
+      "at_non_availability_decision": {
+        "decision_id": "MKT-NOT-OFFERED-LUCID-GRAVITY",
+        "decision_status": "READY_FOR_OWNER_DECISION",
+        "human_approval_status": "PENDING",
+        "source_document": "TERMINUS-B005-S036 — Lucid de-de Gravity page",
+        "source_url": "https://www.lucidmotors.com/de-de/gravity",
+        "source_locator": "Official Lucid de-de model page: Germany/Switzerland market only; no Austria offer",
+        "source_original_value": "Germany/Switzerland only; no Austria market/offer",
+        "source_sha256": "e71605cb4580a11befa54bfcf2c3ca049a86ab903bab70a9bdcd1f3857d65eb2",
+        "archive_relative_path": "b005_supplemental/036.bin",
+        "archive_exists": true,
+        "archive_sha256_actual": "e71605cb4580a11befa54bfcf2c3ca049a86ab903bab70a9bdcd1f3857d65eb2",
+        "archive_sha256_matches": true,
+        "effective_date": null,
+        "effective_date_precision": "NOT_APPLICABLE",
+        "independent_importer_statement_present": false
+      },
+      "at_own_weight_required_for_de_only": false,
+      "at_own_weight_request_should_not_be_sent_if_owner_accepts_non_availability": true,
+      "de_price_observation": {
+        "country": "DE",
+        "market": "DE",
+        "currency": "EUR",
+        "price_value": 119300.0,
+        "price_basis": "uvp_gross",
+        "price_date": "2026-12",
+        "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lucid/gravity/1generation/340257/",
+        "source_id": "R-INT-EUROPE-II",
+        "note": "ADAC DE Grundpreis Grand Touring AWD (ab 01/26) = 119.300 EUR, WLTP 18.9 kWh/100 km (Priority 2).",
+        "source_ids": [
+          "R-INT-EUROPE-II"
+        ]
+      },
+      "de_price_eligibility": {
+        "eligible": false,
+        "evaluated_offer_count": 1,
+        "primary_offer": {
+          "market": "DE",
+          "price_value": 119300.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "R-INT-EUROPE-II",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lucid/gravity/1generation/340257/",
+          "source_kind": null,
+          "source_market": null,
+          "value_status": null
+        },
+        "offer_checks": [
+          {
+            "offer": {
+              "market": "DE",
+              "price_value": 119300.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12",
+              "source_id": "R-INT-EUROPE-II",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lucid/gravity/1generation/340257/",
+              "source_kind": null,
+              "source_market": null,
+              "value_status": null
+            },
+            "errors": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+              "SOURCE_MARKET_MISMATCH:None",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_NOT_ISO_DAY:2026-12"
+            ],
+            "error_codes": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED",
+              "SOURCE_MARKET_MISMATCH",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_PRECISION_OR_VALUE"
+            ]
+          }
+        ],
+        "reasons": [
+          "PRICE_DATE_NOT_ISO_DAY:2026-12",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+          "SOURCE_MARKET_MISMATCH:None",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ],
+        "error_codes": [
+          "PRICE_DATE_PRECISION_OR_VALUE",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED",
+          "SOURCE_MARKET_MISMATCH",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ],
+        "distinct_offer_prices": [
+          119300.0
+        ]
+      },
+      "de_technical_missing_fields": [],
+      "de_present_battery_fields": [
+        "battery_gross_kwh"
+      ],
+      "de_assertion_issues": [],
+      "de_assertion_evidence_failures": [
+        {
+          "field": "electric_peak_power_kw",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED",
+            "CONTINUOUS_POWER_BASIS_NOT_30_MIN"
+          ]
+        },
+        {
+          "field": "curb_weight_kg",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "battery_gross_kwh",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        }
+      ],
+      "de_current_evidence_flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "AT_OWN_WEIGHT_MISSING",
+        "RESEARCH_ONLY_HOLD"
+      ],
+      "de_active_holds": [],
+      "de_human_review": {
+        "status": "NOT_REVIEWED",
+        "decision": null,
+        "reviewer": null,
+        "markets": [],
+        "sha256_matches": false,
+        "approval_recorded": false
+      },
+      "remaining_de_admission_fields": [
+        {
+          "field": "identity_status",
+          "current": "UNRESOLVED_OBSERVATION",
+          "required": "RESOLVED_CONFIGURATION",
+          "type": "OWNER_IDENTITY_APPROVAL_AND_ENGINEERING_UPDATE"
+        },
+        {
+          "field": "assertion.electric_peak_power_kw",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.electric_continuous_power_kw",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED",
+            "CONTINUOUS_POWER_BASIS_NOT_30_MIN"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.curb_weight_kg",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.gross_vehicle_weight_kg",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.wltp_consumption_kwh_100km",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.battery_gross_kwh",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.price_date",
+          "current": "2026-12",
+          "required": "ISO day YYYY-MM-DD supported by the current German offer document",
+          "type": "DATE_PRECISION"
+        },
+        {
+          "field": "market_observations.DE.source_kind",
+          "current": null,
+          "required": "ADAC or OEM allowed for DE uvp_gross",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.source_market",
+          "current": null,
+          "required": "DE",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.value_status",
+          "current": null,
+          "required": "VERIFIED after document review",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "applicable_markets",
+          "current": null,
+          "required": "[\"DE\"] after owner accepts AT non-availability",
+          "type": "OWNER_MARKET_APPLICABILITY_DECISION"
+        },
+        {
+          "field": "reviews.json",
+          "current": "absent",
+          "required": "digest-bound APPROVED review with reviewer and markets=['DE']; sha256=ledger_admission.digest(row)",
+          "type": "INDEPENDENT_HUMAN_REVIEW"
+        },
+        {
+          "field": "ledger_admission.engine_check",
+          "current": "not run for this row",
+          "required": "DE smoke calculation passes after all fields/review are present",
+          "type": "RUNTIME_SMOKE_TEST"
+        }
+      ],
+      "remaining_de_admission_fields_count": 14,
+      "remaining_owner_approvals": [
+        {
+          "decision_id": "MKT-NOT-OFFERED-LUCID-GRAVITY",
+          "approval": "market applicability: AT excluded, DE scope only; does NOT approve DE admission"
+        },
+        {
+          "decision_id": "ID-RESOLVE-LUCID-GRAVITY-GRAND-TOURING-AWD-BEV",
+          "approval": "identity resolution/confirmation"
+        }
+      ],
+      "potentially_recoverable": true,
+      "admission_ready": false,
+      "production_admission_eligible": false,
+      "exact_remaining_blockers": [
+        "identity_status=UNRESOLVED_OBSERVATION",
+        "applicable_markets absent / AT non-availability owner decision pending",
+        "DE offer price_date month-only 2026-12; source_kind/source_market/value_status missing",
+        "spec assertion evidence lacks source_url/value_status and 30_MIN basis (source_kind ADAC and source_market DE already present; URL is in source_id)",
+        "digest-bound APPROVED review absent",
+        "DE engine smoke not run"
+      ]
+    },
+    {
+      "canonical_id": "renault.r4-e-tech.52-kwh.advance.bev",
+      "make": "Renault",
+      "model": "R4 E-Tech",
+      "trim": "52 kWh Advance",
+      "variant": "52 kWh Advance",
+      "current_inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "current_generation": null,
+      "same_row_digest": "ca774454256ab8d5d8450078c70df599179e78b3c38f1f9d05d6ef57817273eb",
+      "at_availability": "AT_NOT_OFFERED_EVIDENCE_PENDING_OWNER_APPROVAL",
+      "at_non_availability_decision": {
+        "decision_id": "MKT-NOT-OFFERED-RENAULT-ADVANCE",
+        "decision_status": "READY_FOR_OWNER_DECISION",
+        "human_approval_status": "PENDING",
+        "source_document": "TERMINUS-B002-S051 — Renault AT R4 E-Tech price list",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+        "source_locator": "Official Renault AT R4 E-Tech price list — model lineup Evolution/Techno/Iconic; Advance not listed",
+        "source_original_value": "Evolution / Techno / Iconic; Advance is not in the Austrian lineup",
+        "source_sha256": "8afb0ed6b9c58f84f57886488c8c7e05763b5cc41a36765a78eec4f9697f2d1a",
+        "archive_relative_path": "b005_original/051.bin",
+        "archive_exists": true,
+        "archive_sha256_actual": "8afb0ed6b9c58f84f57886488c8c7e05763b5cc41a36765a78eec4f9697f2d1a",
+        "archive_sha256_matches": true,
+        "effective_date": null,
+        "effective_date_precision": "NOT_APPLICABLE",
+        "independent_importer_statement_present": false
+      },
+      "at_own_weight_required_for_de_only": false,
+      "at_own_weight_request_should_not_be_sent_if_owner_accepts_non_availability": true,
+      "de_price_observation": {
+        "country": "DE",
+        "market": "DE",
+        "currency": "EUR",
+        "price_value": 31880.0,
+        "price_basis": "uvp_gross",
+        "price_date": "2026-12",
+        "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/",
+        "source_id": "R-INT-EUROPE-II",
+        "note": "ADAC DE Grundpreis R4 E-Tech 150 Comfort Range (52 kWh) Advance (ab 12/25) = 31.880 EUR, WLTP 14.9 kWh/100 km (Priority 2).",
+        "source_ids": [
+          "R-INT-EUROPE-II"
+        ]
+      },
+      "de_price_eligibility": {
+        "eligible": false,
+        "evaluated_offer_count": 1,
+        "primary_offer": {
+          "market": "DE",
+          "price_value": 31880.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "R-INT-EUROPE-II",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/",
+          "source_kind": null,
+          "source_market": null,
+          "value_status": null
+        },
+        "offer_checks": [
+          {
+            "offer": {
+              "market": "DE",
+              "price_value": 31880.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12",
+              "source_id": "R-INT-EUROPE-II",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/",
+              "source_kind": null,
+              "source_market": null,
+              "value_status": null
+            },
+            "errors": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+              "SOURCE_MARKET_MISMATCH:None",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_NOT_ISO_DAY:2026-12"
+            ],
+            "error_codes": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED",
+              "SOURCE_MARKET_MISMATCH",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_PRECISION_OR_VALUE"
+            ]
+          }
+        ],
+        "reasons": [
+          "PRICE_DATE_NOT_ISO_DAY:2026-12",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+          "SOURCE_MARKET_MISMATCH:None",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ],
+        "error_codes": [
+          "PRICE_DATE_PRECISION_OR_VALUE",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED",
+          "SOURCE_MARKET_MISMATCH",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ],
+        "distinct_offer_prices": [
+          31880.0
+        ]
+      },
+      "de_technical_missing_fields": [],
+      "de_present_battery_fields": [
+        "battery_usable_kwh"
+      ],
+      "de_assertion_issues": [],
+      "de_assertion_evidence_failures": [
+        {
+          "field": "electric_peak_power_kw",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED",
+            "CONTINUOUS_POWER_BASIS_NOT_30_MIN"
+          ]
+        },
+        {
+          "field": "curb_weight_kg",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "battery_usable_kwh",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        }
+      ],
+      "de_current_evidence_flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "HOLD_WLTP_CONFLICT",
+        "AT_OWN_WEIGHT_MISSING",
+        "RESEARCH_ONLY_HOLD"
+      ],
+      "de_active_holds": [],
+      "de_human_review": {
+        "status": "NOT_REVIEWED",
+        "decision": null,
+        "reviewer": null,
+        "markets": [],
+        "sha256_matches": false,
+        "approval_recorded": false
+      },
+      "remaining_de_admission_fields": [
+        {
+          "field": "identity_status",
+          "current": "UNRESOLVED_OBSERVATION",
+          "required": "RESOLVED_CONFIGURATION",
+          "type": "OWNER_IDENTITY_APPROVAL_AND_ENGINEERING_UPDATE"
+        },
+        {
+          "field": "assertion.electric_peak_power_kw",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.electric_continuous_power_kw",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED",
+            "CONTINUOUS_POWER_BASIS_NOT_30_MIN"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.curb_weight_kg",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.gross_vehicle_weight_kg",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.wltp_consumption_kwh_100km",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.battery_usable_kwh",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.price_date",
+          "current": "2026-12",
+          "required": "ISO day YYYY-MM-DD supported by the current German offer document",
+          "type": "DATE_PRECISION"
+        },
+        {
+          "field": "market_observations.DE.source_kind",
+          "current": null,
+          "required": "ADAC or OEM allowed for DE uvp_gross",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.source_market",
+          "current": null,
+          "required": "DE",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.value_status",
+          "current": null,
+          "required": "VERIFIED after document review",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "applicable_markets",
+          "current": null,
+          "required": "[\"DE\"] after owner accepts AT non-availability",
+          "type": "OWNER_MARKET_APPLICABILITY_DECISION"
+        },
+        {
+          "field": "reviews.json",
+          "current": "absent",
+          "required": "digest-bound APPROVED review with reviewer and markets=['DE']; sha256=ledger_admission.digest(row)",
+          "type": "INDEPENDENT_HUMAN_REVIEW"
+        },
+        {
+          "field": "ledger_admission.engine_check",
+          "current": "not run for this row",
+          "required": "DE smoke calculation passes after all fields/review are present",
+          "type": "RUNTIME_SMOKE_TEST"
+        }
+      ],
+      "remaining_de_admission_fields_count": 14,
+      "remaining_owner_approvals": [
+        {
+          "decision_id": "MKT-NOT-OFFERED-RENAULT-ADVANCE",
+          "approval": "market applicability: AT excluded, DE scope only; does NOT approve DE admission"
+        },
+        {
+          "decision_id": "ID-RESOLVE-RENAULT-R4-E-TECH-52-KWH-ADVANCE-BEV",
+          "approval": "identity resolution/confirmation"
+        }
+      ],
+      "potentially_recoverable": true,
+      "admission_ready": false,
+      "production_admission_eligible": false,
+      "exact_remaining_blockers": [
+        "identity_status=UNRESOLVED_OBSERVATION",
+        "applicable_markets absent / AT non-availability owner decision pending",
+        "DE offer price_date month-only 2026-12; source_kind/source_market/value_status missing",
+        "spec assertion evidence lacks source_url/value_status and 30_MIN basis (source_kind ADAC and source_market DE already present; URL is in source_id)",
+        "digest-bound APPROVED review absent",
+        "DE engine smoke not run"
+      ]
+    },
+    {
+      "canonical_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "42 kWh Trend",
+      "variant": "42 kWh Trend",
+      "current_inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "current_generation": null,
+      "same_row_digest": "8c8f41701951f6ee79da83693feb0d370a97d9c1e63816651be2e8dcb7c80572",
+      "at_availability": "AT_NOT_OFFERED_EVIDENCE_PENDING_OWNER_APPROVAL",
+      "at_non_availability_decision": {
+        "decision_id": "MKT-NOT-OFFERED-HYUNDAI-42-TREND",
+        "decision_status": "READY_FOR_OWNER_DECISION",
+        "human_approval_status": "PENDING",
+        "source_document": "TERMINUS-B005-S017 — Hyundai Austria Inster Preisliste Juli 2026",
+        "source_url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+        "source_locator": "Preisliste Juli 2026 and hyundai.at/inster/preise — lineup Smart Line / Comfort Line / Cross Line only",
+        "source_original_value": "only Smart Line / Comfort Line / Cross Line; Trend is not offered in AT",
+        "source_sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_relative_path": "b005_supplemental/017.bin",
+        "archive_exists": true,
+        "archive_sha256_actual": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_sha256_matches": true,
+        "effective_date": null,
+        "effective_date_precision": "NOT_APPLICABLE",
+        "independent_importer_statement_present": false
+      },
+      "at_own_weight_required_for_de_only": false,
+      "at_own_weight_request_should_not_be_sent_if_owner_accepts_non_availability": true,
+      "de_price_observation": {
+        "country": "DE",
+        "market": "DE",
+        "currency": "EUR",
+        "price_value": 26650.0,
+        "price_basis": "uvp_gross",
+        "price_date": "2026-12",
+        "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337913/",
+        "source_id": "R-INT-EUROPE-II",
+        "note": "ADAC DE Grundpreis Inster (42 kWh) Trend (ab 01/25) = 26.650 EUR, WLTP 14.3 kWh/100 km (Priority 2).",
+        "source_ids": [
+          "R-INT-EUROPE-II"
+        ]
+      },
+      "de_price_eligibility": {
+        "eligible": false,
+        "evaluated_offer_count": 1,
+        "primary_offer": {
+          "market": "DE",
+          "price_value": 26650.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "R-INT-EUROPE-II",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337913/",
+          "source_kind": null,
+          "source_market": null,
+          "value_status": null
+        },
+        "offer_checks": [
+          {
+            "offer": {
+              "market": "DE",
+              "price_value": 26650.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12",
+              "source_id": "R-INT-EUROPE-II",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337913/",
+              "source_kind": null,
+              "source_market": null,
+              "value_status": null
+            },
+            "errors": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+              "SOURCE_MARKET_MISMATCH:None",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_NOT_ISO_DAY:2026-12"
+            ],
+            "error_codes": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED",
+              "SOURCE_MARKET_MISMATCH",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_PRECISION_OR_VALUE"
+            ]
+          }
+        ],
+        "reasons": [
+          "PRICE_DATE_NOT_ISO_DAY:2026-12",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+          "SOURCE_MARKET_MISMATCH:None",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ],
+        "error_codes": [
+          "PRICE_DATE_PRECISION_OR_VALUE",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED",
+          "SOURCE_MARKET_MISMATCH",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ],
+        "distinct_offer_prices": [
+          26650.0
+        ]
+      },
+      "de_technical_missing_fields": [],
+      "de_present_battery_fields": [
+        "battery_gross_kwh"
+      ],
+      "de_assertion_issues": [],
+      "de_assertion_evidence_failures": [
+        {
+          "field": "electric_peak_power_kw",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED",
+            "CONTINUOUS_POWER_BASIS_NOT_30_MIN"
+          ]
+        },
+        {
+          "field": "curb_weight_kg",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "battery_gross_kwh",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        }
+      ],
+      "de_current_evidence_flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "AT_OWN_WEIGHT_MISSING",
+        "RESEARCH_ONLY_HOLD"
+      ],
+      "de_active_holds": [],
+      "de_human_review": {
+        "status": "NOT_REVIEWED",
+        "decision": null,
+        "reviewer": null,
+        "markets": [],
+        "sha256_matches": false,
+        "approval_recorded": false
+      },
+      "remaining_de_admission_fields": [
+        {
+          "field": "identity_status",
+          "current": "UNRESOLVED_OBSERVATION",
+          "required": "RESOLVED_CONFIGURATION",
+          "type": "OWNER_IDENTITY_APPROVAL_AND_ENGINEERING_UPDATE"
+        },
+        {
+          "field": "assertion.electric_peak_power_kw",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.electric_continuous_power_kw",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED",
+            "CONTINUOUS_POWER_BASIS_NOT_30_MIN"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.curb_weight_kg",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.gross_vehicle_weight_kg",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.wltp_consumption_kwh_100km",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.battery_gross_kwh",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.price_date",
+          "current": "2026-12",
+          "required": "ISO day YYYY-MM-DD supported by the current German offer document",
+          "type": "DATE_PRECISION"
+        },
+        {
+          "field": "market_observations.DE.source_kind",
+          "current": null,
+          "required": "ADAC or OEM allowed for DE uvp_gross",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.source_market",
+          "current": null,
+          "required": "DE",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.value_status",
+          "current": null,
+          "required": "VERIFIED after document review",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "applicable_markets",
+          "current": null,
+          "required": "[\"DE\"] after owner accepts AT non-availability",
+          "type": "OWNER_MARKET_APPLICABILITY_DECISION"
+        },
+        {
+          "field": "reviews.json",
+          "current": "absent",
+          "required": "digest-bound APPROVED review with reviewer and markets=['DE']; sha256=ledger_admission.digest(row)",
+          "type": "INDEPENDENT_HUMAN_REVIEW"
+        },
+        {
+          "field": "ledger_admission.engine_check",
+          "current": "not run for this row",
+          "required": "DE smoke calculation passes after all fields/review are present",
+          "type": "RUNTIME_SMOKE_TEST"
+        }
+      ],
+      "remaining_de_admission_fields_count": 14,
+      "remaining_owner_approvals": [
+        {
+          "decision_id": "MKT-NOT-OFFERED-HYUNDAI-42-TREND",
+          "approval": "market applicability: AT excluded, DE scope only; does NOT approve DE admission"
+        },
+        {
+          "decision_id": "ID-RESOLVE-HYUNDAI-INSTER-42-KWH-TREND-FWD-BEV",
+          "approval": "identity resolution/confirmation"
+        }
+      ],
+      "potentially_recoverable": true,
+      "admission_ready": false,
+      "production_admission_eligible": false,
+      "exact_remaining_blockers": [
+        "identity_status=UNRESOLVED_OBSERVATION",
+        "applicable_markets absent / AT non-availability owner decision pending",
+        "DE offer price_date month-only 2026-12; source_kind/source_market/value_status missing",
+        "spec assertion evidence lacks source_url/value_status and 30_MIN basis (source_kind ADAC and source_market DE already present; URL is in source_id)",
+        "digest-bound APPROVED review absent",
+        "DE engine smoke not run"
+      ]
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "49 kWh Trend",
+      "variant": "49 kWh Trend",
+      "current_inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "current_generation": null,
+      "same_row_digest": "1ea32c880e407bd6fef8a7850d33b0864e87075d879d9af74771f14488e8aa91",
+      "at_availability": "AT_NOT_OFFERED_EVIDENCE_PENDING_OWNER_APPROVAL",
+      "at_non_availability_decision": {
+        "decision_id": "MKT-NOT-OFFERED-HYUNDAI-49-TREND",
+        "decision_status": "READY_FOR_OWNER_DECISION",
+        "human_approval_status": "PENDING",
+        "source_document": "TERMINUS-B005-S017 — Hyundai Austria Inster Preisliste Juli 2026",
+        "source_url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+        "source_locator": "Preisliste Juli 2026 and hyundai.at/inster/preise — lineup Smart Line / Comfort Line / Cross Line only",
+        "source_original_value": "only Smart Line / Comfort Line / Cross Line; Trend is not offered in AT",
+        "source_sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_relative_path": "b005_supplemental/017.bin",
+        "archive_exists": true,
+        "archive_sha256_actual": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_sha256_matches": true,
+        "effective_date": null,
+        "effective_date_precision": "NOT_APPLICABLE",
+        "independent_importer_statement_present": false
+      },
+      "at_own_weight_required_for_de_only": false,
+      "at_own_weight_request_should_not_be_sent_if_owner_accepts_non_availability": true,
+      "de_price_observation": {
+        "country": "DE",
+        "market": "DE",
+        "currency": "EUR",
+        "price_value": 28150.0,
+        "price_basis": "uvp_gross",
+        "price_date": "2026-12",
+        "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337915/",
+        "source_id": "R-INT-EUROPE-II",
+        "note": "ADAC DE Grundpreis Inster (49 kWh) Trend (ab 01/25) = 28.150 EUR, WLTP 14.9 kWh/100 km (Priority 2).",
+        "source_ids": [
+          "R-INT-EUROPE-II"
+        ]
+      },
+      "de_price_eligibility": {
+        "eligible": false,
+        "evaluated_offer_count": 1,
+        "primary_offer": {
+          "market": "DE",
+          "price_value": 28150.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "R-INT-EUROPE-II",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337915/",
+          "source_kind": null,
+          "source_market": null,
+          "value_status": null
+        },
+        "offer_checks": [
+          {
+            "offer": {
+              "market": "DE",
+              "price_value": 28150.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12",
+              "source_id": "R-INT-EUROPE-II",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337915/",
+              "source_kind": null,
+              "source_market": null,
+              "value_status": null
+            },
+            "errors": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+              "SOURCE_MARKET_MISMATCH:None",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_NOT_ISO_DAY:2026-12"
+            ],
+            "error_codes": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED",
+              "SOURCE_MARKET_MISMATCH",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_PRECISION_OR_VALUE"
+            ]
+          }
+        ],
+        "reasons": [
+          "PRICE_DATE_NOT_ISO_DAY:2026-12",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+          "SOURCE_MARKET_MISMATCH:None",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ],
+        "error_codes": [
+          "PRICE_DATE_PRECISION_OR_VALUE",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED",
+          "SOURCE_MARKET_MISMATCH",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ],
+        "distinct_offer_prices": [
+          28150.0
+        ]
+      },
+      "de_technical_missing_fields": [],
+      "de_present_battery_fields": [
+        "battery_gross_kwh"
+      ],
+      "de_assertion_issues": [],
+      "de_assertion_evidence_failures": [
+        {
+          "field": "electric_peak_power_kw",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED",
+            "CONTINUOUS_POWER_BASIS_NOT_30_MIN"
+          ]
+        },
+        {
+          "field": "curb_weight_kg",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "battery_gross_kwh",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        }
+      ],
+      "de_current_evidence_flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "AT_OWN_WEIGHT_MISSING",
+        "RESEARCH_ONLY_HOLD"
+      ],
+      "de_active_holds": [],
+      "de_human_review": {
+        "status": "NOT_REVIEWED",
+        "decision": null,
+        "reviewer": null,
+        "markets": [],
+        "sha256_matches": false,
+        "approval_recorded": false
+      },
+      "remaining_de_admission_fields": [
+        {
+          "field": "identity_status",
+          "current": "UNRESOLVED_OBSERVATION",
+          "required": "RESOLVED_CONFIGURATION",
+          "type": "OWNER_IDENTITY_APPROVAL_AND_ENGINEERING_UPDATE"
+        },
+        {
+          "field": "assertion.electric_peak_power_kw",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.electric_continuous_power_kw",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED",
+            "CONTINUOUS_POWER_BASIS_NOT_30_MIN"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.curb_weight_kg",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.gross_vehicle_weight_kg",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.wltp_consumption_kwh_100km",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.battery_gross_kwh",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.price_date",
+          "current": "2026-12",
+          "required": "ISO day YYYY-MM-DD supported by the current German offer document",
+          "type": "DATE_PRECISION"
+        },
+        {
+          "field": "market_observations.DE.source_kind",
+          "current": null,
+          "required": "ADAC or OEM allowed for DE uvp_gross",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.source_market",
+          "current": null,
+          "required": "DE",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.value_status",
+          "current": null,
+          "required": "VERIFIED after document review",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "applicable_markets",
+          "current": null,
+          "required": "[\"DE\"] after owner accepts AT non-availability",
+          "type": "OWNER_MARKET_APPLICABILITY_DECISION"
+        },
+        {
+          "field": "reviews.json",
+          "current": "absent",
+          "required": "digest-bound APPROVED review with reviewer and markets=['DE']; sha256=ledger_admission.digest(row)",
+          "type": "INDEPENDENT_HUMAN_REVIEW"
+        },
+        {
+          "field": "ledger_admission.engine_check",
+          "current": "not run for this row",
+          "required": "DE smoke calculation passes after all fields/review are present",
+          "type": "RUNTIME_SMOKE_TEST"
+        }
+      ],
+      "remaining_de_admission_fields_count": 14,
+      "remaining_owner_approvals": [
+        {
+          "decision_id": "MKT-NOT-OFFERED-HYUNDAI-49-TREND",
+          "approval": "market applicability: AT excluded, DE scope only; does NOT approve DE admission"
+        },
+        {
+          "decision_id": "ID-RESOLVE-HYUNDAI-INSTER-49-KWH-TREND-FWD-BEV",
+          "approval": "identity resolution/confirmation"
+        }
+      ],
+      "potentially_recoverable": true,
+      "admission_ready": false,
+      "production_admission_eligible": false,
+      "exact_remaining_blockers": [
+        "identity_status=UNRESOLVED_OBSERVATION",
+        "applicable_markets absent / AT non-availability owner decision pending",
+        "DE offer price_date month-only 2026-12; source_kind/source_market/value_status missing",
+        "spec assertion evidence lacks source_url/value_status and 30_MIN basis (source_kind ADAC and source_market DE already present; URL is in source_id)",
+        "digest-bound APPROVED review absent",
+        "DE engine smoke not run"
+      ]
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "49 kWh Lounge",
+      "variant": "49 kWh Lounge",
+      "current_inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "current_generation": null,
+      "same_row_digest": "0a84cfe847ac78e27b5e8d793c6d07df9bb038c4db7e47054d3f990ba4f329a1",
+      "at_availability": "AT_NOT_OFFERED_EVIDENCE_PENDING_OWNER_APPROVAL",
+      "at_non_availability_decision": {
+        "decision_id": "MKT-NOT-OFFERED-HYUNDAI-49-LOUNGE",
+        "decision_status": "READY_FOR_OWNER_DECISION",
+        "human_approval_status": "PENDING",
+        "source_document": "TERMINUS-B005-S017 — Hyundai Austria Inster Preisliste Juli 2026",
+        "source_url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+        "source_locator": "Preisliste Juli 2026 and hyundai.at/inster/preise — lineup Smart Line / Comfort Line / Cross Line only",
+        "source_original_value": "only Smart Line / Comfort Line / Cross Line; Lounge is not offered in AT",
+        "source_sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_relative_path": "b005_supplemental/017.bin",
+        "archive_exists": true,
+        "archive_sha256_actual": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_sha256_matches": true,
+        "effective_date": null,
+        "effective_date_precision": "NOT_APPLICABLE",
+        "independent_importer_statement_present": false
+      },
+      "at_own_weight_required_for_de_only": false,
+      "at_own_weight_request_should_not_be_sent_if_owner_accepts_non_availability": true,
+      "de_price_observation": {
+        "country": "DE",
+        "market": "DE",
+        "currency": "EUR",
+        "price_value": 29850.0,
+        "price_basis": "uvp_gross",
+        "price_date": "2026-12",
+        "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/351773/",
+        "source_id": "R-INT-EUROPE-II",
+        "note": "ADAC DE Grundpreis Inster (49 kWh) Lounge (ab 07/26) = 29.850 EUR, WLTP 15.1 kWh/100 km (Priority 2).",
+        "source_ids": [
+          "R-INT-EUROPE-II"
+        ]
+      },
+      "de_price_eligibility": {
+        "eligible": false,
+        "evaluated_offer_count": 1,
+        "primary_offer": {
+          "market": "DE",
+          "price_value": 29850.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "R-INT-EUROPE-II",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/351773/",
+          "source_kind": null,
+          "source_market": null,
+          "value_status": null
+        },
+        "offer_checks": [
+          {
+            "offer": {
+              "market": "DE",
+              "price_value": 29850.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12",
+              "source_id": "R-INT-EUROPE-II",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/351773/",
+              "source_kind": null,
+              "source_market": null,
+              "value_status": null
+            },
+            "errors": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+              "SOURCE_MARKET_MISMATCH:None",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_NOT_ISO_DAY:2026-12"
+            ],
+            "error_codes": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED",
+              "SOURCE_MARKET_MISMATCH",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_PRECISION_OR_VALUE"
+            ]
+          }
+        ],
+        "reasons": [
+          "PRICE_DATE_NOT_ISO_DAY:2026-12",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+          "SOURCE_MARKET_MISMATCH:None",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ],
+        "error_codes": [
+          "PRICE_DATE_PRECISION_OR_VALUE",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED",
+          "SOURCE_MARKET_MISMATCH",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ],
+        "distinct_offer_prices": [
+          29850.0
+        ]
+      },
+      "de_technical_missing_fields": [],
+      "de_present_battery_fields": [
+        "battery_gross_kwh"
+      ],
+      "de_assertion_issues": [],
+      "de_assertion_evidence_failures": [
+        {
+          "field": "electric_peak_power_kw",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED",
+            "CONTINUOUS_POWER_BASIS_NOT_30_MIN"
+          ]
+        },
+        {
+          "field": "curb_weight_kg",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "battery_gross_kwh",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        }
+      ],
+      "de_current_evidence_flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "AT_OWN_WEIGHT_MISSING",
+        "RESEARCH_ONLY_HOLD"
+      ],
+      "de_active_holds": [],
+      "de_human_review": {
+        "status": "NOT_REVIEWED",
+        "decision": null,
+        "reviewer": null,
+        "markets": [],
+        "sha256_matches": false,
+        "approval_recorded": false
+      },
+      "remaining_de_admission_fields": [
+        {
+          "field": "identity_status",
+          "current": "UNRESOLVED_OBSERVATION",
+          "required": "RESOLVED_CONFIGURATION",
+          "type": "OWNER_IDENTITY_APPROVAL_AND_ENGINEERING_UPDATE"
+        },
+        {
+          "field": "assertion.electric_peak_power_kw",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.electric_continuous_power_kw",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED",
+            "CONTINUOUS_POWER_BASIS_NOT_30_MIN"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.curb_weight_kg",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.gross_vehicle_weight_kg",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.wltp_consumption_kwh_100km",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.battery_gross_kwh",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.price_date",
+          "current": "2026-12",
+          "required": "ISO day YYYY-MM-DD supported by the current German offer document",
+          "type": "DATE_PRECISION"
+        },
+        {
+          "field": "market_observations.DE.source_kind",
+          "current": null,
+          "required": "ADAC or OEM allowed for DE uvp_gross",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.source_market",
+          "current": null,
+          "required": "DE",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.value_status",
+          "current": null,
+          "required": "VERIFIED after document review",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "applicable_markets",
+          "current": null,
+          "required": "[\"DE\"] after owner accepts AT non-availability",
+          "type": "OWNER_MARKET_APPLICABILITY_DECISION"
+        },
+        {
+          "field": "reviews.json",
+          "current": "absent",
+          "required": "digest-bound APPROVED review with reviewer and markets=['DE']; sha256=ledger_admission.digest(row)",
+          "type": "INDEPENDENT_HUMAN_REVIEW"
+        },
+        {
+          "field": "ledger_admission.engine_check",
+          "current": "not run for this row",
+          "required": "DE smoke calculation passes after all fields/review are present",
+          "type": "RUNTIME_SMOKE_TEST"
+        }
+      ],
+      "remaining_de_admission_fields_count": 14,
+      "remaining_owner_approvals": [
+        {
+          "decision_id": "MKT-NOT-OFFERED-HYUNDAI-49-LOUNGE",
+          "approval": "market applicability: AT excluded, DE scope only; does NOT approve DE admission"
+        },
+        {
+          "decision_id": "ID-RESOLVE-HYUNDAI-INSTER-49-KWH-LOUNGE-FWD-BEV",
+          "approval": "identity resolution/confirmation"
+        }
+      ],
+      "potentially_recoverable": true,
+      "admission_ready": false,
+      "production_admission_eligible": false,
+      "exact_remaining_blockers": [
+        "identity_status=UNRESOLVED_OBSERVATION",
+        "applicable_markets absent / AT non-availability owner decision pending",
+        "DE offer price_date month-only 2026-12; source_kind/source_market/value_status missing",
+        "spec assertion evidence lacks source_url/value_status and 30_MIN basis (source_kind ADAC and source_market DE already present; URL is in source_id)",
+        "digest-bound APPROVED review absent",
+        "DE engine smoke not run"
+      ]
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "49 kWh Prime",
+      "variant": "49 kWh Prime",
+      "current_inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "current_generation": null,
+      "same_row_digest": "f1673c34d9b8df4d073f44a1beb3323a0721ae757019a27620a562ee24dfbd44",
+      "at_availability": "AT_NOT_OFFERED_EVIDENCE_PENDING_OWNER_APPROVAL",
+      "at_non_availability_decision": {
+        "decision_id": "MKT-NOT-OFFERED-HYUNDAI-49-PRIME",
+        "decision_status": "READY_FOR_OWNER_DECISION",
+        "human_approval_status": "PENDING",
+        "source_document": "TERMINUS-B005-S017 — Hyundai Austria Inster Preisliste Juli 2026",
+        "source_url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+        "source_locator": "Preisliste Juli 2026 and hyundai.at/inster/preise — lineup Smart Line / Comfort Line / Cross Line only",
+        "source_original_value": "only Smart Line / Comfort Line / Cross Line; Prime is not offered in AT",
+        "source_sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_relative_path": "b005_supplemental/017.bin",
+        "archive_exists": true,
+        "archive_sha256_actual": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_sha256_matches": true,
+        "effective_date": null,
+        "effective_date_precision": "NOT_APPLICABLE",
+        "independent_importer_statement_present": false
+      },
+      "at_own_weight_required_for_de_only": false,
+      "at_own_weight_request_should_not_be_sent_if_owner_accepts_non_availability": true,
+      "de_price_observation": {
+        "country": "DE",
+        "market": "DE",
+        "currency": "EUR",
+        "price_value": 30850.0,
+        "price_basis": "uvp_gross",
+        "price_date": "2026-12",
+        "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337917/",
+        "source_id": "R-INT-EUROPE-II",
+        "note": "ADAC DE Grundpreis Inster (49 kWh) Prime (ab 01/25) = 30.850 EUR, WLTP 15.1 kWh/100 km (Priority 2).",
+        "source_ids": [
+          "R-INT-EUROPE-II"
+        ]
+      },
+      "de_price_eligibility": {
+        "eligible": false,
+        "evaluated_offer_count": 1,
+        "primary_offer": {
+          "market": "DE",
+          "price_value": 30850.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "R-INT-EUROPE-II",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337917/",
+          "source_kind": null,
+          "source_market": null,
+          "value_status": null
+        },
+        "offer_checks": [
+          {
+            "offer": {
+              "market": "DE",
+              "price_value": 30850.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12",
+              "source_id": "R-INT-EUROPE-II",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337917/",
+              "source_kind": null,
+              "source_market": null,
+              "value_status": null
+            },
+            "errors": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+              "SOURCE_MARKET_MISMATCH:None",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_NOT_ISO_DAY:2026-12"
+            ],
+            "error_codes": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED",
+              "SOURCE_MARKET_MISMATCH",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_PRECISION_OR_VALUE"
+            ]
+          }
+        ],
+        "reasons": [
+          "PRICE_DATE_NOT_ISO_DAY:2026-12",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+          "SOURCE_MARKET_MISMATCH:None",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ],
+        "error_codes": [
+          "PRICE_DATE_PRECISION_OR_VALUE",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED",
+          "SOURCE_MARKET_MISMATCH",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ],
+        "distinct_offer_prices": [
+          30850.0
+        ]
+      },
+      "de_technical_missing_fields": [],
+      "de_present_battery_fields": [
+        "battery_gross_kwh"
+      ],
+      "de_assertion_issues": [],
+      "de_assertion_evidence_failures": [
+        {
+          "field": "electric_peak_power_kw",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED",
+            "CONTINUOUS_POWER_BASIS_NOT_30_MIN"
+          ]
+        },
+        {
+          "field": "curb_weight_kg",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        },
+        {
+          "field": "battery_gross_kwh",
+          "failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ]
+        }
+      ],
+      "de_current_evidence_flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "AT_OWN_WEIGHT_MISSING",
+        "RESEARCH_ONLY_HOLD"
+      ],
+      "de_active_holds": [],
+      "de_human_review": {
+        "status": "NOT_REVIEWED",
+        "decision": null,
+        "reviewer": null,
+        "markets": [],
+        "sha256_matches": false,
+        "approval_recorded": false
+      },
+      "remaining_de_admission_fields": [
+        {
+          "field": "identity_status",
+          "current": "UNRESOLVED_OBSERVATION",
+          "required": "RESOLVED_CONFIGURATION",
+          "type": "OWNER_IDENTITY_APPROVAL_AND_ENGINEERING_UPDATE"
+        },
+        {
+          "field": "assertion.electric_peak_power_kw",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.electric_continuous_power_kw",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED",
+            "CONTINUOUS_POWER_BASIS_NOT_30_MIN"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.curb_weight_kg",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.gross_vehicle_weight_kg",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.wltp_consumption_kwh_100km",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "assertion.battery_gross_kwh",
+          "current_failures": [
+            "ASSERTION_SOURCE_URL_MISSING",
+            "ASSERTION_VALUE_STATUS_NOT_VERIFIED"
+          ],
+          "required": "source_url direct HTTPS, allowed source_kind (DE TECH: ADAC/OEM/COC), source_market DE/AT/EU, value_status VERIFIED, basis 30_MIN for continuous power",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.price_date",
+          "current": "2026-12",
+          "required": "ISO day YYYY-MM-DD supported by the current German offer document",
+          "type": "DATE_PRECISION"
+        },
+        {
+          "field": "market_observations.DE.source_kind",
+          "current": null,
+          "required": "ADAC or OEM allowed for DE uvp_gross",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.source_market",
+          "current": null,
+          "required": "DE",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "market_observations.DE.value_status",
+          "current": null,
+          "required": "VERIFIED after document review",
+          "type": "EVIDENCE_METADATA_REPAIR_REQUIRES_VERIFICATION"
+        },
+        {
+          "field": "applicable_markets",
+          "current": null,
+          "required": "[\"DE\"] after owner accepts AT non-availability",
+          "type": "OWNER_MARKET_APPLICABILITY_DECISION"
+        },
+        {
+          "field": "reviews.json",
+          "current": "absent",
+          "required": "digest-bound APPROVED review with reviewer and markets=['DE']; sha256=ledger_admission.digest(row)",
+          "type": "INDEPENDENT_HUMAN_REVIEW"
+        },
+        {
+          "field": "ledger_admission.engine_check",
+          "current": "not run for this row",
+          "required": "DE smoke calculation passes after all fields/review are present",
+          "type": "RUNTIME_SMOKE_TEST"
+        }
+      ],
+      "remaining_de_admission_fields_count": 14,
+      "remaining_owner_approvals": [
+        {
+          "decision_id": "MKT-NOT-OFFERED-HYUNDAI-49-PRIME",
+          "approval": "market applicability: AT excluded, DE scope only; does NOT approve DE admission"
+        },
+        {
+          "decision_id": "ID-RESOLVE-HYUNDAI-INSTER-49-KWH-PRIME-FWD-BEV",
+          "approval": "identity resolution/confirmation"
+        }
+      ],
+      "potentially_recoverable": true,
+      "admission_ready": false,
+      "production_admission_eligible": false,
+      "exact_remaining_blockers": [
+        "identity_status=UNRESOLVED_OBSERVATION",
+        "applicable_markets absent / AT non-availability owner decision pending",
+        "DE offer price_date month-only 2026-12; source_kind/source_market/value_status missing",
+        "spec assertion evidence lacks source_url/value_status and 30_MIN basis (source_kind ADAC and source_market DE already present; URL is in source_id)",
+        "digest-bound APPROVED review absent",
+        "DE engine smoke not run"
+      ]
+    }
+  ]
+}

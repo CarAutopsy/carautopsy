@@ -1,0 +1,57 @@
+{
+  "affected_ids": [
+    "tesla.model-3.highland.standard-rwd.bev",
+    "tesla.model-3.highland.long-range-rwd.bev",
+    "tesla.model-3.highland.performance.bev",
+    "xpeng.g9l.standard.rwd.my2026.bev"
+  ],
+  "before_after": {
+    "tesla.model-3.highland.standard-rwd.bev": {
+      "before": {
+        "at_ready": true,
+        "de_ready": true,
+        "scenario_verified": true
+      },
+      "after": {
+        "at_ready": false,
+        "de_ready": false,
+        "scenario_verified": false,
+        "tier": "BLOCKED_EVIDENCE"
+      }
+    },
+    "tesla.model-3.highland.long-range-rwd.bev": {
+      "before": {
+        "at_ready": true,
+        "de_ready": true
+      },
+      "after": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE"
+      }
+    },
+    "tesla.model-3.highland.performance.bev": {
+      "before": {
+        "at_ready": true,
+        "de_ready": true
+      },
+      "after": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE"
+      }
+    },
+    "xpeng.g9l.standard.rwd.my2026.bev": {
+      "before": {
+        "at_ready": true,
+        "de_ready": true
+      },
+      "after": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE"
+      }
+    }
+  },
+  "calculation_leaks_after_regeneration": 0
+}

@@ -3331,6 +3331,11 @@ def write_sqlite_db(
         link_rows_to_insert = []
         for cfg in inventory["configurations"]:
             for ident in cfg.get("identifiers", []):
+                # Only link-schema identifiers (observation_id/raw_code/…)
+                # are DB links. Config-level manual identifiers
+                # ({system, value, source_url}) stay JSON-only observations.
+                if not (isinstance(ident, dict) and "observation_id" in ident):
+                    continue
                 link_rows_to_insert.append((
                     cfg["config_id"], ident["observation_id"], ident["system"],
                     ident["raw_code"], ident["match_status"], ident.get("rights_status"),
@@ -3712,6 +3717,19 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     rosetta_summary["r_int_015_integration"] = r_int_015_stats
     rosetta_summary["r_int_016_integration"] = r_int_016_stats
     rosetta_summary["r_int_017_integration"] = r_int_017_stats
+
+    # TERMINUS B015: deterministic versioned corrections for manual wave
+    # patches that were previously applied only to the generated JSON.
+    # Applied after identifier linking (which resets cfg["identifiers"]),
+    # before scoring/summary/preflight. See scripts/terminus_corrections.py.
+    from terminus_corrections import apply_terminus_corrections
+
+    configs_list, terminus_correction_stats = apply_terminus_corrections(configs_list)
+    for cfg in configs_list:
+        cfg.pop("_spec_ranks", None)
+        cfg["completeness_score"] = compute_completeness_score(cfg)
+    configs_list.sort(key=lambda c: (c["make"], c["model"], -c["completeness_score"], c["variant"], c["config_id"]))
+
     by_make = Counter(c["make"] for c in configs_list)
     configs_with_price = sum(1 for c in configs_list if c["market_observations"])
     configs_with_battery = sum(1 for c in configs_list if any(c["specs"][k] is not None for k in ("battery_usable_kwh", "battery_gross_kwh", "battery_unspecified_kwh")))
@@ -3752,6 +3770,7 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
             "first100_families_with_configs": covered_families,
             "first100_families_without_configs": len(family_gaps),
             "rosetta_identifiers": rosetta_summary,
+            "terminus_builder_corrections": terminus_correction_stats,
             "by_make": dict(sorted(by_make.items(), key=lambda x: (-x[1], x[0]))),
         },
         "configurations": configs_list,

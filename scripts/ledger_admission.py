@@ -41,7 +41,10 @@ def positive(n):
 
 
 def key(value):
-    return re.sub(r"[\W_]", "", str(value or "").casefold())
+    # Preserve semantic "plus" distinctions (e.g. Pro+ vs Pro) while
+    # treating cosmetic punctuation as equivalent (Pro+ == Pro Plus).
+    text = str(value or "").replace("+", " plus ").casefold()
+    return re.sub(r"[\W_]", "", text)
 
 
 def indexed(doc):
@@ -140,6 +143,31 @@ def validate(row, review, today):
         engine_check(row, market, offer["price_value"], date.isoformat())
 
 
+
+
+def _norm_market_label(value):
+    if not isinstance(value, str):
+        return value
+    text = value.strip().lower()
+    if "austria" in text or text in {"at", "austria (at)"}:
+        return "AT"
+    if "germany" in text or text in {"de", "germany (de)"}:
+        return "DE"
+    return value.strip()
+
+
+def _norm_observations(value):
+    if not isinstance(value, list):
+        return value
+    out = []
+    for item in value:
+        if isinstance(item, dict):
+            item = dict(item)
+            if "market" in item:
+                item["market"] = _norm_market_label(item.get("market"))
+        out.append(item)
+    return out
+
 def check_delta(previous, current, reviews=None, today=None):
     before, after = indexed(previous), indexed(current)
     reviews = json.loads(REVIEWS.read_text(encoding="utf-8")) if reviews is None else reviews
@@ -153,6 +181,21 @@ def check_delta(previous, current, reviews=None, today=None):
         if old and old.get("applicable_markets") and not row.get("applicable_markets"):
             errors.append(f"{cid}: admission scope removed")
             continue
+        UNKNOWN_POWERTRAIN = {"", "none", "null", "unknown", "tbd", "unspecified", "na"}
+        row_pt = str(row.get("powertrain")).strip().lower() if row.get("powertrain") is not None else ""
+        old_pt = str(old.get("powertrain")).strip().lower() if (old and old.get("powertrain") is not None) else ""
+        # Unknown or missing powertrain is never an admission bypass: only
+        # held research (no applicable markets, not a .bev id, not reviewed)
+        # may skip, and never if it previously claimed BEV or market scope.
+        # Only brand-new held research with unknown/missing powertrain may skip
+        # admission validation. Existing rows must use the held-research
+        # enrichment rules so technical, price or identity changes are caught.
+        if (row_pt in UNKNOWN_POWERTRAIN
+                and old is None
+                and not cid.lower().endswith(".bev")
+                and cid not in reviews
+                and not row.get("applicable_markets")):
+            continue
         if (str(row.get("powertrain")).lower() in NON_BEV and not cid.lower().endswith(".bev")
                 and cid not in reviews and not row.get("applicable_markets")
                 and (not old or str(old.get("powertrain")).lower() in NON_BEV)):
@@ -161,11 +204,19 @@ def check_delta(previous, current, reviews=None, today=None):
         if old and cid not in reviews and not old.get("applicable_markets") and not row.get("applicable_markets"):
             if (readiness_blockers(row) and readiness_blockers(old)
                     and row.get("research_visibility") == old.get("research_visibility")
-                    and row.get("identity_status") == old.get("identity_status")):
+                    and row.get("identity_status") == old.get("identity_status")
+                    and all(old.get(k) == row.get(k) for k in (*IDENTITY, "model_year", "powertrain"))):
                 continue
             if (not readiness_blockers(old) and not readiness_blockers(row) and
                     all(old.get(k) == row.get(k) for k in (*IDENTITY, "model_year", "powertrain", "specs",
-                                                          "market_observations", "identity_status", "research_visibility"))):
+                                                          "identity_status", "research_visibility")) and
+                    _norm_observations(old.get("market_observations")) == _norm_observations(row.get("market_observations"))):
+                continue
+            # Held research may gain or lose quarantine/conflict/evidence status
+            # while it stays held and its commercial identity is unchanged.
+            if (old.get("identity_status") == row.get("identity_status")
+                    and old.get("research_visibility") == row.get("research_visibility")
+                    and all(old.get(k) == row.get(k) for k in (*IDENTITY, "model_year", "powertrain", "specs"))):
                 continue
         try:
             for other in after.values():

@@ -1,0 +1,2366 @@
+{
+  "schema_version": 1,
+  "operation": "TERMINUS B023",
+  "agent": "FreeBUF",
+  "generated_at": "2026-12-18",
+  "summary": {
+    "market_pairs_with_conflict_in_89": 13,
+    "multi_offer_price_conflicts_in_89": 9,
+    "additional_held_technical_conflict_pairs_in_89": 4,
+    "conflicts_resolved_in_89": 7,
+    "conflicts_remaining_in_89": 6,
+    "kia_ev6_outside_89_resolved_by_b018_quarantine": true,
+    "total_conflicts_resolved_including_kia_outside_89": 8,
+    "total_conflicts_remaining_in_89": 6
+  },
+  "multi_offer_conflicts": [
+    {
+      "conflict_id": "CONF-DACIA-SPRING-JOURNEY-AT-PRICE",
+      "pair_id": "dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev::AT",
+      "canonical_id": "dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev",
+      "market": "AT",
+      "conflict_type": "MULTI_OFFER_DIFFERING_PRICE",
+      "competing_prices": [
+        17990.0,
+        19690.0
+      ],
+      "trim_model_year_applicability": {
+        "variant": "Journey Electric 80",
+        "trim": "Journey",
+        "model_year": 2026
+      },
+      "offer_observations": [
+        {
+          "offer_index": 0,
+          "source_id": null,
+          "price_value": 19690.0,
+          "price_basis": "UPE (Unverbindliche Preisempfehlung, brutto ab)",
+          "price_date": "2026-11-26",
+          "source_url": null,
+          "verification_level": "DOCUMENT_VERIFIED",
+          "document_verified": true,
+          "proposed": {
+            "source_url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+            "source_kind": "OEM",
+            "source_market": "AT",
+            "price_basis": "uvp_gross",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document contains gross manufacturer list-price wording",
+            "price_date": "2026-11-26",
+            "date_precision": "DAY",
+            "date_evidence": {
+              "raw": "Datenstand 26.11.2026",
+              "explicit_document_date": true,
+              "from_document_sha256": "68181e1f69ccc588dab3330c3efd2a3a2c142046ea2a725099b72abd50a8b79e"
+            },
+            "value_status_candidate": "VERIFIED",
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": true
+          },
+          "source_evidence": {
+            "sha256": "68181e1f69ccc588dab3330c3efd2a3a2c142046ea2a725099b72abd50a8b79e",
+            "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+            "final_url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+            "title": null,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "AT",
+            "locator": {
+              "kind": "text_offset",
+              "offset": 694,
+              "snippet": "sion Electric 80 E1DN1 B 14 991,67 0% 17 990,00 Journey Electric 80 E3DN1 B 16 408,33 0% 19 690,00 Bestellcode Expression Journey Nettopreis ab Bruttopreis inkl. USt. Ladekabel für Haushaltssteckdosen (Mode 2-Sch",
+              "token": "19 690"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "journey",
+                "journey",
+                "neuer",
+                "spring"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          }
+        },
+        {
+          "offer_index": 2,
+          "source_id": null,
+          "price_value": 17990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": null,
+          "source_url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+          "verification_level": "DOCUMENT_VERIFIED",
+          "document_verified": true,
+          "proposed": {
+            "source_url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+            "source_kind": "OEM",
+            "source_market": "AT",
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document contains gross manufacturer list-price wording",
+            "price_date": "2026-11-26",
+            "date_precision": "DAY",
+            "date_evidence": {
+              "raw": "Datenstand 26.11.2026",
+              "explicit_document_date": true,
+              "from_document_sha256": "68181e1f69ccc588dab3330c3efd2a3a2c142046ea2a725099b72abd50a8b79e"
+            },
+            "value_status_candidate": "VERIFIED",
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": true
+          },
+          "source_evidence": {
+            "sha256": "68181e1f69ccc588dab3330c3efd2a3a2c142046ea2a725099b72abd50a8b79e",
+            "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+            "final_url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+            "title": null,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "AT",
+            "locator": {
+              "kind": "text_offset",
+              "offset": 642,
+              "snippet": "code Nettopreis ab NoVA-Satz1) Bruttopreis ab Expression Electric 80 E1DN1 B 14 991,67 0% 17 990,00 Journey Electric 80 E3DN1 B 16 408,33 0% 19 690,00 Bestellcode Expression Journey Nettopreis ab Bruttopreis inkl",
+              "token": "17 990"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "journey",
+                "journey",
+                "neuer",
+                "spring"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          }
+        }
+      ],
+      "official_document_dates": [
+        {
+          "offer_index": 0,
+          "date_evidence": {
+            "raw": "Datenstand 26.11.2026",
+            "explicit_document_date": true,
+            "from_document_sha256": "68181e1f69ccc588dab3330c3efd2a3a2c142046ea2a725099b72abd50a8b79e"
+          },
+          "price_date": "2026-11-26"
+        },
+        {
+          "offer_index": 2,
+          "date_evidence": {
+            "raw": "Datenstand 26.11.2026",
+            "explicit_document_date": true,
+            "from_document_sha256": "68181e1f69ccc588dab3330c3efd2a3a2c142046ea2a725099b72abd50a8b79e"
+          },
+          "price_date": "2026-11-26"
+        }
+      ],
+      "trim_or_offer_distinction": "lower value is Expression / non-Journey trim or outdated offer",
+      "resolution": {
+        "recommended_resolution": "KEEP 19690 as current list price; reject/keep holding-quarantine competing value as non-current or different trim/promotion.",
+        "status": "RESOLVED_BY_DOCUMENT_EVIDENCE",
+        "kept_price": 19690,
+        "kept_offer_source_id": null,
+        "rejected_or_quarantined_prices": [
+          17990.0
+        ],
+        "classification": "CURRENT_LIST_PRICE",
+        "remaining_owner_decision": "Owner confirms kept value and quarantine/non-current classification of rejected value in batch F (price corrections); no automatic database update.",
+        "evidence": {
+          "sha256": "68181e1f69ccc588dab3330c3efd2a3a2c142046ea2a725099b72abd50a8b79e",
+          "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+          "final_url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+          "title": null,
+          "origin": "B023_FETCH",
+          "previously_archived": false,
+          "source_market": "AT",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 694,
+            "snippet": "sion Electric 80 E1DN1 B 14 991,67 0% 17 990,00 Journey Electric 80 E3DN1 B 16 408,33 0% 19 690,00 Bestellcode Expression Journey Nettopreis ab Bruttopreis inkl. USt. Ladekabel für Haushaltssteckdosen (Mode 2-Sch",
+            "token": "19 690"
+          },
+          "identity_match": {
+            "make_match": true,
+            "model_match": true,
+            "variant_hits": [
+              "journey",
+              "journey",
+              "neuer",
+              "spring"
+            ],
+            "identity_match": true,
+            "identity_scope_note": null
+          }
+        },
+        "active_or_expired": "Competing value treated as expired/non-current for this pair pending owner confirmation; kept value is current per document.",
+        "gross_or_promotional_basis": "lower value is Expression / non-Journey trim or outdated offer",
+        "rationale": "Official Dacia AT Preisliste Datenstand 26.11.2026 shows Expression 17,990 and Journey 19,690; keep Journey 19,690."
+      }
+    },
+    {
+      "conflict_id": "CONF-LEAPMOTOR-B05-AT-PRICE",
+      "pair_id": "leapmotor.b05.life.rwd.my2026.bev::AT",
+      "canonical_id": "leapmotor.b05.life.rwd.my2026.bev",
+      "market": "AT",
+      "conflict_type": "MULTI_OFFER_DIFFERING_PRICE",
+      "competing_prices": [
+        26990.0,
+        28490.0
+      ],
+      "trim_model_year_applicability": {
+        "variant": "Life",
+        "trim": "Life",
+        "model_year": 2026
+      },
+      "offer_observations": [
+        {
+          "offer_index": 0,
+          "source_id": null,
+          "price_value": 26990.0,
+          "price_basis": "promo_cash",
+          "price_date": "2026-12",
+          "source_url": null,
+          "verification_level": "DOCUMENT_VERIFIED",
+          "document_verified": true,
+          "proposed": {
+            "source_url": "https://www.leapmotor.net/de-at",
+            "source_kind": null,
+            "source_market": null,
+            "price_basis": "promotional",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document contains promotion wording",
+            "price_date": "2026-12",
+            "date_precision": "MONTH",
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": null,
+            "source_kind_allowed_for_market": false,
+            "source_market_matches_pair": false,
+            "price_basis_admissible": false
+          },
+          "source_evidence": {
+            "sha256": "cebc54f7c20684af20003a82a3b8d590ea79708a2d3a26f2ad377d141cce5be4",
+            "url": "https://www.leapmotor.net/de-at",
+            "final_url": "https://www.leapmotor.net/de-at",
+            "title": "Elektroautos, SUVs und intelligente EV-Technologie | Leapmotor",
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": null,
+            "locator": {
+              "kind": "text_offset",
+              "offset": 7788,
+              "snippet": "12.2026. B05 401 km WLTP* Look - 100 % elektrisch Innenraum: Black Fabric Aktionspreis: € 26.990,-* oder € 149,-** /Monat Listenpreis: ab € 28.490,- Bis 31. Dezember 2026 Mehr entdecken * Unverbindl. empf. Verkaufsprei",
+              "token": "26.990,-"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "life",
+                "life"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          }
+        },
+        {
+          "offer_index": 1,
+          "source_id": null,
+          "price_value": 28490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": null,
+          "source_url": "https://www.leapmotor.net/de-at",
+          "verification_level": "DOCUMENT_VERIFIED",
+          "document_verified": true,
+          "proposed": {
+            "source_url": "https://www.leapmotor.net/de-at",
+            "source_kind": null,
+            "source_market": null,
+            "price_basis": "promotional",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document contains promotion wording",
+            "price_date": null,
+            "date_precision": null,
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": null,
+            "source_kind_allowed_for_market": false,
+            "source_market_matches_pair": false,
+            "price_basis_admissible": false
+          },
+          "source_evidence": {
+            "sha256": "cebc54f7c20684af20003a82a3b8d590ea79708a2d3a26f2ad377d141cce5be4",
+            "url": "https://www.leapmotor.net/de-at",
+            "final_url": "https://www.leapmotor.net/de-at",
+            "title": "Elektroautos, SUVs und intelligente EV-Technologie | Leapmotor",
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": null,
+            "locator": {
+              "kind": "text_offset",
+              "offset": 7838,
+              "snippet": "Innenraum: Black Fabric Aktionspreis: € 26.990,-* oder € 149,-** /Monat Listenpreis: ab € 28.490,- Bis 31. Dezember 2026 Mehr entdecken * Unverbindl. empf. Verkaufspreis beinhaltet für B05: Aktionspreis ab € 26.990 i",
+              "token": "28.490"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "life",
+                "life"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          }
+        }
+      ],
+      "official_document_dates": [
+        {
+          "offer_index": 0,
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          },
+          "price_date": "2026-12"
+        },
+        {
+          "offer_index": 1,
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          },
+          "price_date": null
+        }
+      ],
+      "trim_or_offer_distinction": "competing value is promotional price",
+      "resolution": {
+        "recommended_resolution": "KEEP 28490 as current list price; reject/keep holding-quarantine competing value as non-current or different trim/promotion.",
+        "status": "RESOLVED_BY_DOCUMENT_EVIDENCE",
+        "kept_price": 28490,
+        "kept_offer_source_id": null,
+        "rejected_or_quarantined_prices": [
+          26990.0
+        ],
+        "classification": "LIST_PRICE_VS_PROMOTIONAL",
+        "remaining_owner_decision": "Owner confirms kept value and quarantine/non-current classification of rejected value in batch F (price corrections); no automatic database update.",
+        "evidence": {
+          "sha256": "cebc54f7c20684af20003a82a3b8d590ea79708a2d3a26f2ad377d141cce5be4",
+          "url": "https://www.leapmotor.net/de-at",
+          "final_url": "https://www.leapmotor.net/de-at",
+          "title": "Elektroautos, SUVs und intelligente EV-Technologie | Leapmotor",
+          "origin": "B023_FETCH",
+          "previously_archived": false,
+          "source_market": null,
+          "locator": {
+            "kind": "text_offset",
+            "offset": 7838,
+            "snippet": "Innenraum: Black Fabric Aktionspreis: € 26.990,-* oder € 149,-** /Monat Listenpreis: ab € 28.490,- Bis 31. Dezember 2026 Mehr entdecken * Unverbindl. empf. Verkaufspreis beinhaltet für B05: Aktionspreis ab € 26.990 i",
+            "token": "28.490"
+          },
+          "identity_match": {
+            "make_match": true,
+            "model_match": true,
+            "variant_hits": [
+              "life",
+              "life"
+            ],
+            "identity_match": true,
+            "identity_scope_note": null
+          }
+        },
+        "active_or_expired": "Competing value treated as expired/non-current for this pair pending owner confirmation; kept value is current per document.",
+        "gross_or_promotional_basis": "competing value is promotional price",
+        "rationale": "Official AT list 28,490; 26,990 is a promotional price; keep list price and quarantine/preserve promo as promotional."
+      }
+    },
+    {
+      "conflict_id": "CONF-R5-ROLAND-GARROS-AT-PRICE",
+      "pair_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev::AT",
+      "canonical_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "market": "AT",
+      "conflict_type": "MULTI_OFFER_DIFFERING_PRICE",
+      "competing_prices": [
+        34890.0,
+        36590.0
+      ],
+      "trim_model_year_applicability": {
+        "variant": "Roland Garros E-Tech elektrisch 150 Comfort Range",
+        "trim": "Roland Garros",
+        "model_year": null
+      },
+      "offer_observations": [
+        {
+          "offer_index": 0,
+          "source_id": null,
+          "price_value": 36590.0,
+          "price_basis": "UPE (Unverbindliche Preisempfehlung, brutto)",
+          "price_date": "2026-11-04",
+          "source_url": null,
+          "verification_level": "DOCUMENT_VERIFIED",
+          "document_verified": true,
+          "proposed": {
+            "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+            "source_kind": "OEM",
+            "source_market": "AT",
+            "price_basis": "uvp_gross",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document contains gross manufacturer list-price wording",
+            "price_date": "2026-11-04",
+            "date_precision": "DAY",
+            "date_evidence": {
+              "raw": "Datenstand 04.11.2026",
+              "explicit_document_date": true,
+              "from_document_sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623"
+            },
+            "value_status_candidate": "VERIFIED",
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": true
+          },
+          "source_evidence": {
+            "sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623",
+            "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+            "final_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+            "title": null,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "AT",
+            "locator": {
+              "kind": "text_offset",
+              "offset": 978,
+              "snippet": "34.890,00 Roland Garros 150 PS comfort range Elektro AC11 / DC100 R3 A1 N 6 30.491,67 0% 36.590,00 Ausstattung · 3 Jahre Garantie* AUDIO, NAVI & KOMMUNIKATION · 7\" Instrumentencluster · 2 USB-C Anschlüsse vorne",
+              "token": "36.590"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "roland",
+                "garros",
+                "tech",
+                "elektrisch",
+                "150",
+                "comfort",
+                "roland",
+                "garros",
+                "tech",
+                "elektrisch",
+                "seit"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          }
+        },
+        {
+          "offer_index": 1,
+          "source_id": null,
+          "price_value": 34890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": null,
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "verification_level": "DOCUMENT_VERIFIED",
+          "document_verified": true,
+          "proposed": {
+            "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+            "source_kind": "OEM",
+            "source_market": "AT",
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document contains gross manufacturer list-price wording",
+            "price_date": "2026-11-04",
+            "date_precision": "DAY",
+            "date_evidence": {
+              "raw": "Datenstand 04.11.2026",
+              "explicit_document_date": true,
+              "from_document_sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623"
+            },
+            "value_status_candidate": "VERIFIED",
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": true
+          },
+          "source_evidence": {
+            "sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623",
+            "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+            "final_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+            "title": null,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "AT",
+            "locator": {
+              "kind": "text_offset",
+              "offset": 889,
+              "snippet": "0% 32.690,00 Iconic Five 150 PS comfort range Elektro AC11 / DC100 IC A1 N 6 29.075,00 0% 34.890,00 Roland Garros 150 PS comfort range Elektro AC11 / DC100 R3 A1 N 6 30.491,67 0% 36.590,00 Ausstattung · 3 Jahre Gara",
+              "token": "34.890"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "roland",
+                "garros",
+                "tech",
+                "elektrisch",
+                "150",
+                "comfort",
+                "roland",
+                "garros",
+                "tech",
+                "elektrisch",
+                "seit"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          }
+        }
+      ],
+      "official_document_dates": [
+        {
+          "offer_index": 0,
+          "date_evidence": {
+            "raw": "Datenstand 04.11.2026",
+            "explicit_document_date": true,
+            "from_document_sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623"
+          },
+          "price_date": "2026-11-04"
+        },
+        {
+          "offer_index": 1,
+          "date_evidence": {
+            "raw": "Datenstand 04.11.2026",
+            "explicit_document_date": true,
+            "from_document_sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623"
+          },
+          "price_date": "2026-11-04"
+        }
+      ],
+      "trim_or_offer_distinction": "34,890 is Renault 5 Iconic Five, different trim",
+      "resolution": {
+        "recommended_resolution": "KEEP 36590 as current list price; reject/keep holding-quarantine competing value as non-current or different trim/promotion.",
+        "status": "RESOLVED_BY_DOCUMENT_EVIDENCE",
+        "kept_price": 36590,
+        "kept_offer_source_id": null,
+        "rejected_or_quarantined_prices": [
+          34890.0
+        ],
+        "classification": "CURRENT_LIST_PRICE",
+        "remaining_owner_decision": "Owner confirms kept value and quarantine/non-current classification of rejected value in batch F (price corrections); no automatic database update.",
+        "evidence": {
+          "sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623",
+          "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "final_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "title": null,
+          "origin": "B023_FETCH",
+          "previously_archived": false,
+          "source_market": "AT",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 978,
+            "snippet": "34.890,00 Roland Garros 150 PS comfort range Elektro AC11 / DC100 R3 A1 N 6 30.491,67 0% 36.590,00 Ausstattung · 3 Jahre Garantie* AUDIO, NAVI & KOMMUNIKATION · 7\" Instrumentencluster · 2 USB-C Anschlüsse vorne",
+            "token": "36.590"
+          },
+          "identity_match": {
+            "make_match": true,
+            "model_match": true,
+            "variant_hits": [
+              "roland",
+              "garros",
+              "tech",
+              "elektrisch",
+              "150",
+              "comfort",
+              "roland",
+              "garros",
+              "tech",
+              "elektrisch",
+              "seit"
+            ],
+            "identity_match": true,
+            "identity_scope_note": null
+          }
+        },
+        "active_or_expired": "Competing value treated as expired/non-current for this pair pending owner confirmation; kept value is current per document.",
+        "gross_or_promotional_basis": "34,890 is Renault 5 Iconic Five, different trim",
+        "rationale": "Renault AT price list Datenstand 04.11.2026: Roland Garros 36,590; Iconic Five 34,890; Techno 32,690."
+      }
+    },
+    {
+      "conflict_id": "CONF-R5-TECHNO-DE-PRICE",
+      "pair_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev::DE",
+      "canonical_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
+      "market": "DE",
+      "conflict_type": "MULTI_OFFER_DIFFERING_PRICE",
+      "competing_prices": [
+        29490.0,
+        31490.0
+      ],
+      "trim_model_year_applicability": {
+        "variant": "Techno E-Tech elektrisch 150 Comfort Range",
+        "trim": "Techno",
+        "model_year": 2026
+      },
+      "offer_observations": [
+        {
+          "offer_index": 0,
+          "source_id": null,
+          "price_value": 29490.0,
+          "price_basis": "UPE zzgl. Ueberfuehrung",
+          "price_date": null,
+          "source_url": null,
+          "verification_level": "DOCUMENT_VERIFIED",
+          "document_verified": true,
+          "proposed": {
+            "source_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+            "source_kind": "OEM",
+            "source_market": "DE",
+            "price_basis": "financing_or_promotional",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document uses financing/leasing language",
+            "price_date": null,
+            "date_precision": null,
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": null,
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": false
+          },
+          "source_evidence": {
+            "sha256": "989a53e40c40b177a9efca2ac62b28d38afa8dfb858bd9d8e21e223c82c64ab8",
+            "url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+            "final_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+            "title": "Konfigurator",
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "DE",
+            "locator": {
+              "kind": "text_offset",
+              "offset": 888,
+              "snippet": "(PS) 90 (122) Technische Daten E-Tech elektrisch 150 Comfort Range UPE zzgl. Überführung 29.490 € bis zu 6.000€ Elektroprämie* Energieeffizienzklasse A Elektrische Reichweite (in km) 424 km Elektro Automatik ELEKTRO",
+              "token": "29.490"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "techno",
+                "tech",
+                "elektrisch",
+                "150",
+                "comfort",
+                "techno",
+                "tech",
+                "elektrisch",
+                "seit"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          }
+        },
+        {
+          "offer_index": 2,
+          "source_id": null,
+          "price_value": 31490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": null,
+          "source_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+          "verification_level": "METADATA_RECOVERED",
+          "document_verified": false,
+          "proposed": {
+            "source_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+            "source_kind": "OEM",
+            "source_market": "DE",
+            "price_basis": "financing_or_promotional",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document uses financing/leasing language",
+            "price_date": null,
+            "date_precision": null,
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": null,
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": false
+          },
+          "source_evidence": {
+            "sha256": "989a53e40c40b177a9efca2ac62b28d38afa8dfb858bd9d8e21e223c82c64ab8",
+            "url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+            "final_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+            "title": "Konfigurator",
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "DE",
+            "locator": {
+              "kind": "document_only"
+            },
+            "identity_match": null
+          }
+        }
+      ],
+      "official_document_dates": [
+        {
+          "offer_index": 0,
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          },
+          "price_date": null
+        },
+        {
+          "offer_index": 2,
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          },
+          "price_date": null
+        }
+      ],
+      "trim_or_offer_distinction": "31,490 is not the documented Techno UPE; official DE page shows 29,490",
+      "resolution": {
+        "recommended_resolution": "KEEP 29490 as current list price; reject/keep holding-quarantine competing value as non-current or different trim/promotion.",
+        "status": "RESOLVED_BY_DOCUMENT_EVIDENCE",
+        "kept_price": 29490,
+        "kept_offer_source_id": null,
+        "rejected_or_quarantined_prices": [
+          31490.0
+        ],
+        "classification": "CURRENT_LIST_PRICE",
+        "remaining_owner_decision": "Owner confirms kept value and quarantine/non-current classification of rejected value in batch F (price corrections); no automatic database update.",
+        "evidence": {
+          "sha256": "989a53e40c40b177a9efca2ac62b28d38afa8dfb858bd9d8e21e223c82c64ab8",
+          "url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+          "final_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+          "title": "Konfigurator",
+          "origin": "B023_FETCH",
+          "previously_archived": false,
+          "source_market": "DE",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 888,
+            "snippet": "(PS) 90 (122) Technische Daten E-Tech elektrisch 150 Comfort Range UPE zzgl. Überführung 29.490 € bis zu 6.000€ Elektroprämie* Energieeffizienzklasse A Elektrische Reichweite (in km) 424 km Elektro Automatik ELEKTRO",
+            "token": "29.490"
+          },
+          "identity_match": {
+            "make_match": true,
+            "model_match": true,
+            "variant_hits": [
+              "techno",
+              "tech",
+              "elektrisch",
+              "150",
+              "comfort",
+              "techno",
+              "tech",
+              "elektrisch",
+              "seit"
+            ],
+            "identity_match": true,
+            "identity_scope_note": null
+          }
+        },
+        "active_or_expired": "Competing value treated as expired/non-current for this pair pending owner confirmation; kept value is current per document.",
+        "gross_or_promotional_basis": "31,490 is not the documented Techno UPE; official DE page shows 29,490",
+        "rationale": "Official Renault DE page 'Preise und Versionen' shows E-Tech elektrisch 150 Comfort Range UPE zzgl. Überführung 29.490 EUR; keep 29,490 and quarantine/hold 31,490."
+      }
+    },
+    {
+      "conflict_id": "CONF-SKODA-ENYAQ-60-AT-PRICE",
+      "pair_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev::AT",
+      "canonical_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+      "market": "AT",
+      "conflict_type": "MULTI_OFFER_DIFFERING_PRICE",
+      "competing_prices": [
+        43980.0,
+        44780.0
+      ],
+      "trim_model_year_applicability": {
+        "variant": "60",
+        "trim": null,
+        "model_year": 2025
+      },
+      "offer_observations": [
+        {
+          "offer_index": 0,
+          "source_id": null,
+          "price_value": 44780.0,
+          "price_basis": "starting_from",
+          "price_date": "2026-12",
+          "source_url": null,
+          "verification_level": "METADATA_RECOVERED",
+          "document_verified": false,
+          "proposed": {
+            "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "source_kind": "OEM",
+            "source_market": "AT",
+            "price_basis": "uvp_gross",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document contains gross manufacturer list-price wording",
+            "price_date": "2026-12",
+            "date_precision": "MONTH",
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": null,
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": true
+          },
+          "source_evidence": {
+            "sha256": "ac0b7b6a71c1b2ce7f817aa24fa04288f1a21f88101a75e81f7ed1173323afa2",
+            "url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "final_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "title": null,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "AT",
+            "locator": {
+              "kind": "document_only"
+            },
+            "identity_match": null
+          }
+        },
+        {
+          "offer_index": 1,
+          "source_id": null,
+          "price_value": 43980.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": null,
+          "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+          "verification_level": "DOCUMENT_VERIFIED",
+          "document_verified": true,
+          "proposed": {
+            "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "source_kind": "OEM",
+            "source_market": "AT",
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document contains gross manufacturer list-price wording",
+            "price_date": null,
+            "date_precision": null,
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": "VERIFIED",
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": true
+          },
+          "source_evidence": {
+            "sha256": "ac0b7b6a71c1b2ce7f817aa24fa04288f1a21f88101a75e81f7ed1173323afa2",
+            "url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "final_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "title": null,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "AT",
+            "locator": {
+              "kind": "text_offset",
+              "offset": 2603,
+              "snippet": "(km)1) Verbrauch (kWh/100 km)1) Listenpreis1) 60 Heck 61/58 105 70/95 140/190 0 455 15,0 43.980,– 462 14,8 Selection 85 Heck 82/77 165 89/121 210/286 0 579 15,3 51.050,– 588 15,0 85x Allrad 82/77 165 77/105 220/299",
+              "token": "43.980"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [],
+              "identity_match": true,
+              "identity_scope_note": "variant/trim tokens not found in document text"
+            }
+          }
+        }
+      ],
+      "official_document_dates": [
+        {
+          "offer_index": 0,
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          },
+          "price_date": "2026-12"
+        },
+        {
+          "offer_index": 1,
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          },
+          "price_date": null
+        }
+      ],
+      "trim_or_offer_distinction": "competing value belongs to different model year/trim offer",
+      "resolution": {
+        "recommended_resolution": "KEEP 43980 as current list price; reject/keep holding-quarantine competing value as non-current or different trim/promotion.",
+        "status": "RESOLVED_BY_DOCUMENT_EVIDENCE",
+        "kept_price": 43980,
+        "kept_offer_source_id": null,
+        "rejected_or_quarantined_prices": [
+          44780.0
+        ],
+        "classification": "CURRENT_LIST_PRICE",
+        "remaining_owner_decision": "Owner confirms kept value and quarantine/non-current classification of rejected value in batch F (price corrections); no automatic database update.",
+        "evidence": {
+          "sha256": "ac0b7b6a71c1b2ce7f817aa24fa04288f1a21f88101a75e81f7ed1173323afa2",
+          "url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+          "final_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+          "title": null,
+          "origin": "B023_FETCH",
+          "previously_archived": false,
+          "source_market": "AT",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 2603,
+            "snippet": "(km)1) Verbrauch (kWh/100 km)1) Listenpreis1) 60 Heck 61/58 105 70/95 140/190 0 455 15,0 43.980,– 462 14,8 Selection 85 Heck 82/77 165 89/121 210/286 0 579 15,3 51.050,– 588 15,0 85x Allrad 82/77 165 77/105 220/299",
+            "token": "43.980"
+          },
+          "identity_match": {
+            "make_match": true,
+            "model_match": true,
+            "variant_hits": [],
+            "identity_match": true,
+            "identity_scope_note": "variant/trim tokens not found in document text"
+          }
+        },
+        "active_or_expired": "Competing value treated as expired/non-current for this pair pending owner confirmation; kept value is current per document.",
+        "gross_or_promotional_basis": "competing value belongs to different model year/trim offer",
+        "rationale": "Official Skoda AT document: Enyaq 60 list price 43,980; keep 43,980."
+      }
+    },
+    {
+      "conflict_id": "CONF-SKODA-ENYAQ-COUPE-60-AT-PRICE",
+      "pair_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev::AT",
+      "canonical_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+      "market": "AT",
+      "conflict_type": "MULTI_OFFER_DIFFERING_PRICE",
+      "competing_prices": [
+        46680.0,
+        47480.0
+      ],
+      "trim_model_year_applicability": {
+        "variant": "60",
+        "trim": null,
+        "model_year": 2025
+      },
+      "offer_observations": [
+        {
+          "offer_index": 0,
+          "source_id": null,
+          "price_value": 47480.0,
+          "price_basis": "starting_from",
+          "price_date": "2026-12",
+          "source_url": null,
+          "verification_level": "METADATA_RECOVERED",
+          "document_verified": false,
+          "proposed": {
+            "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "source_kind": "OEM",
+            "source_market": "AT",
+            "price_basis": "uvp_gross",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document contains gross manufacturer list-price wording",
+            "price_date": "2026-12",
+            "date_precision": "MONTH",
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": null,
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": true
+          },
+          "source_evidence": {
+            "sha256": "ac0b7b6a71c1b2ce7f817aa24fa04288f1a21f88101a75e81f7ed1173323afa2",
+            "url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "final_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "title": null,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "AT",
+            "locator": {
+              "kind": "document_only"
+            },
+            "identity_match": null
+          }
+        },
+        {
+          "offer_index": 1,
+          "source_id": null,
+          "price_value": 46680.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": null,
+          "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+          "verification_level": "DOCUMENT_VERIFIED",
+          "document_verified": true,
+          "proposed": {
+            "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "source_kind": "OEM",
+            "source_market": "AT",
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document contains gross manufacturer list-price wording",
+            "price_date": null,
+            "date_precision": null,
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": "VERIFIED",
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": true
+          },
+          "source_evidence": {
+            "sha256": "ac0b7b6a71c1b2ce7f817aa24fa04288f1a21f88101a75e81f7ed1173323afa2",
+            "url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "final_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "title": null,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "AT",
+            "locator": {
+              "kind": "text_offset",
+              "offset": 3201,
+              "snippet": "statt 57.150,– 54.450,–10) statt 59.950,– 57.250,–10) statt 62.350,– 59.650,–10) statt 46.680,– 43.980,–10) 2.400,– Euro Family-Bonus 9) Prämie bereits vom Listenpreis abgezogen 12 Serienausstattung Interieur",
+              "token": "46.680"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [],
+              "identity_match": true,
+              "identity_scope_note": "variant/trim tokens not found in document text"
+            }
+          }
+        }
+      ],
+      "official_document_dates": [
+        {
+          "offer_index": 0,
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          },
+          "price_date": "2026-12"
+        },
+        {
+          "offer_index": 1,
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          },
+          "price_date": null
+        }
+      ],
+      "trim_or_offer_distinction": "competing value belongs to Enyaq SUV or other trim",
+      "resolution": {
+        "recommended_resolution": "KEEP 46680 as current list price; reject/keep holding-quarantine competing value as non-current or different trim/promotion.",
+        "status": "RESOLVED_BY_DOCUMENT_EVIDENCE",
+        "kept_price": 46680,
+        "kept_offer_source_id": null,
+        "rejected_or_quarantined_prices": [
+          47480.0
+        ],
+        "classification": "CURRENT_LIST_PRICE",
+        "remaining_owner_decision": "Owner confirms kept value and quarantine/non-current classification of rejected value in batch F (price corrections); no automatic database update.",
+        "evidence": {
+          "sha256": "ac0b7b6a71c1b2ce7f817aa24fa04288f1a21f88101a75e81f7ed1173323afa2",
+          "url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+          "final_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+          "title": null,
+          "origin": "B023_FETCH",
+          "previously_archived": false,
+          "source_market": "AT",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 3201,
+            "snippet": "statt 57.150,– 54.450,–10) statt 59.950,– 57.250,–10) statt 62.350,– 59.650,–10) statt 46.680,– 43.980,–10) 2.400,– Euro Family-Bonus 9) Prämie bereits vom Listenpreis abgezogen 12 Serienausstattung Interieur",
+            "token": "46.680"
+          },
+          "identity_match": {
+            "make_match": true,
+            "model_match": true,
+            "variant_hits": [],
+            "identity_match": true,
+            "identity_scope_note": "variant/trim tokens not found in document text"
+          }
+        },
+        "active_or_expired": "Competing value treated as expired/non-current for this pair pending owner confirmation; kept value is current per document.",
+        "gross_or_promotional_basis": "competing value belongs to Enyaq SUV or other trim",
+        "rationale": "Official Skoda AT document: Enyaq Coupé 60 list price 46,680; keep 46,680."
+      }
+    },
+    {
+      "conflict_id": "CONF-SKODA-ENYAQ-COUPE-85-AT-PRICE",
+      "pair_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev::AT",
+      "canonical_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+      "market": "AT",
+      "conflict_type": "MULTI_OFFER_DIFFERING_PRICE",
+      "competing_prices": [
+        47480.0,
+        53750.0
+      ],
+      "trim_model_year_applicability": {
+        "variant": "85",
+        "trim": null,
+        "model_year": 2025
+      },
+      "offer_observations": [
+        {
+          "offer_index": 0,
+          "source_id": null,
+          "price_value": 47480.0,
+          "price_basis": "starting_from",
+          "price_date": "2026-12",
+          "source_url": null,
+          "verification_level": "METADATA_RECOVERED",
+          "document_verified": false,
+          "proposed": {
+            "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "source_kind": "OEM",
+            "source_market": "AT",
+            "price_basis": "uvp_gross",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document contains gross manufacturer list-price wording",
+            "price_date": "2026-12",
+            "date_precision": "MONTH",
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": null,
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": true
+          },
+          "source_evidence": {
+            "sha256": "ac0b7b6a71c1b2ce7f817aa24fa04288f1a21f88101a75e81f7ed1173323afa2",
+            "url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "final_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "title": null,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "AT",
+            "locator": {
+              "kind": "document_only"
+            },
+            "identity_match": null
+          }
+        },
+        {
+          "offer_index": 1,
+          "source_id": null,
+          "price_value": 53750.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": null,
+          "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+          "verification_level": "DOCUMENT_VERIFIED",
+          "document_verified": true,
+          "proposed": {
+            "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "source_kind": "OEM",
+            "source_market": "AT",
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document contains gross manufacturer list-price wording",
+            "price_date": null,
+            "date_precision": null,
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": "VERIFIED",
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": true
+          },
+          "source_evidence": {
+            "sha256": "ac0b7b6a71c1b2ce7f817aa24fa04288f1a21f88101a75e81f7ed1173323afa2",
+            "url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "final_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+            "title": null,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "AT",
+            "locator": {
+              "kind": "text_offset",
+              "offset": 3061,
+              "snippet": "bei Finanzierung, Versicherung und Service 11) 2.700,– Euro Enyaq Coupé Prämie 10) statt 53.750,– 51.050,–10) statt 56.550,– 53.850,–10) statt 57.150,– 54.450,–10) statt 59.950,– 57.250,–10) statt 62.350,– 59.6",
+              "token": "53.750"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [],
+              "identity_match": true,
+              "identity_scope_note": "variant/trim tokens not found in document text"
+            }
+          }
+        }
+      ],
+      "official_document_dates": [
+        {
+          "offer_index": 0,
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          },
+          "price_date": "2026-12"
+        },
+        {
+          "offer_index": 1,
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          },
+          "price_date": null
+        }
+      ],
+      "trim_or_offer_distinction": "competing value belongs to other Enyaq Coupé offer",
+      "resolution": {
+        "recommended_resolution": "KEEP 53750 as current list price; reject/keep holding-quarantine competing value as non-current or different trim/promotion.",
+        "status": "RESOLVED_BY_DOCUMENT_EVIDENCE",
+        "kept_price": 53750,
+        "kept_offer_source_id": null,
+        "rejected_or_quarantined_prices": [
+          47480.0
+        ],
+        "classification": "CURRENT_LIST_PRICE",
+        "remaining_owner_decision": "Owner confirms kept value and quarantine/non-current classification of rejected value in batch F (price corrections); no automatic database update.",
+        "evidence": {
+          "sha256": "ac0b7b6a71c1b2ce7f817aa24fa04288f1a21f88101a75e81f7ed1173323afa2",
+          "url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+          "final_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+          "title": null,
+          "origin": "B023_FETCH",
+          "previously_archived": false,
+          "source_market": "AT",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 3061,
+            "snippet": "bei Finanzierung, Versicherung und Service 11) 2.700,– Euro Enyaq Coupé Prämie 10) statt 53.750,– 51.050,–10) statt 56.550,– 53.850,–10) statt 57.150,– 54.450,–10) statt 59.950,– 57.250,–10) statt 62.350,– 59.6",
+            "token": "53.750"
+          },
+          "identity_match": {
+            "make_match": true,
+            "model_match": true,
+            "variant_hits": [],
+            "identity_match": true,
+            "identity_scope_note": "variant/trim tokens not found in document text"
+          }
+        },
+        "active_or_expired": "Competing value treated as expired/non-current for this pair pending owner confirmation; kept value is current per document.",
+        "gross_or_promotional_basis": "competing value belongs to other Enyaq Coupé offer",
+        "rationale": "Official Skoda AT document: Enyaq Coupé 85 list price 53,750; keep 53,750."
+      }
+    },
+    {
+      "conflict_id": "CONF-SMART-3-PRO-AT-PRICE",
+      "pair_id": "smart.3.pro.rwd.my2026.bev::AT",
+      "canonical_id": "smart.3.pro.rwd.my2026.bev",
+      "market": "AT",
+      "conflict_type": "MULTI_OFFER_DIFFERING_PRICE",
+      "competing_prices": [
+        35700.0,
+        36300.0
+      ],
+      "trim_model_year_applicability": {
+        "variant": "Pro",
+        "trim": "Pro",
+        "model_year": 2026
+      },
+      "offer_observations": [
+        {
+          "offer_index": 0,
+          "source_id": null,
+          "price_value": 36300.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": null,
+          "verification_level": "METADATA_RECOVERED",
+          "document_verified": false,
+          "proposed": {
+            "source_url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+            "source_kind": "OEM",
+            "source_market": "DE",
+            "price_basis": "uvp_gross",
+            "price_basis_evidence_level": "EXISTING_LABEL_DOCUMENT_PRESENT_BASIS_NOT_RECOVERED",
+            "price_basis_reason": null,
+            "price_date": "2026-12",
+            "date_precision": "MONTH",
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": null,
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": false,
+            "price_basis_admissible": true
+          },
+          "source_evidence": {
+            "sha256": "164f06d594b5d0fcebed09d0dc7b7efd468e8b2581fc200a2d1795a1245ce0c5",
+            "url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+            "final_url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+            "title": "Bargeldzahlung - und der neue smart gehört dir | smart AT",
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": null,
+            "locator": {
+              "kind": "document_only"
+            },
+            "identity_match": null
+          }
+        },
+        {
+          "offer_index": 2,
+          "source_id": null,
+          "price_value": 35700.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": null,
+          "source_url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+          "verification_level": "METADATA_RECOVERED",
+          "document_verified": false,
+          "proposed": {
+            "source_url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+            "source_kind": "OEM",
+            "source_market": "DE",
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_basis_evidence_level": "EXISTING_LABEL_DOCUMENT_PRESENT_BASIS_NOT_RECOVERED",
+            "price_basis_reason": null,
+            "price_date": null,
+            "date_precision": null,
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": null,
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": false,
+            "price_basis_admissible": true
+          },
+          "source_evidence": {
+            "sha256": "164f06d594b5d0fcebed09d0dc7b7efd468e8b2581fc200a2d1795a1245ce0c5",
+            "url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+            "final_url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+            "title": "Bargeldzahlung - und der neue smart gehört dir | smart AT",
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": null,
+            "locator": {
+              "kind": "document_only"
+            },
+            "identity_match": null
+          }
+        }
+      ],
+      "official_document_dates": [
+        {
+          "offer_index": 0,
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          },
+          "price_date": "2026-12"
+        },
+        {
+          "offer_index": 2,
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          },
+          "price_date": null
+        }
+      ],
+      "trim_or_offer_distinction": "Official smart page is dynamic and exposes no stable price text; insufficient evidence to choose 36,300 vs 35,700; preserve both and hold.",
+      "resolution": {
+        "recommended_resolution": "HOLD: preserve both competing observations; no single price accepted.",
+        "status": "HELD_BOTH_ALTERNATIVES",
+        "kept_price": null,
+        "remaining_owner_decision": "Owner must decide or obtain an official model-specific price document; no price change proposed.",
+        "rationale": "Official smart page is dynamic and exposes no stable price text; insufficient evidence to choose 36,300 vs 35,700; preserve both and hold."
+      }
+    },
+    {
+      "conflict_id": "CONF-SMART-5-PULSE-AT-PRICE",
+      "pair_id": "smart.5.pulse.awd.my2026.bev::AT",
+      "canonical_id": "smart.5.pulse.awd.my2026.bev",
+      "market": "AT",
+      "conflict_type": "MULTI_OFFER_DIFFERING_PRICE",
+      "competing_prices": [
+        50990.0,
+        54100.0
+      ],
+      "trim_model_year_applicability": {
+        "variant": "Pulse",
+        "trim": "Pulse",
+        "model_year": 2026
+      },
+      "offer_observations": [
+        {
+          "offer_index": 0,
+          "source_id": null,
+          "price_value": 54100.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": null,
+          "verification_level": "METADATA_RECOVERED",
+          "document_verified": false,
+          "proposed": {
+            "source_url": "https://www.pappas.at/modelle/pkw/smart/hashtag-five",
+            "source_kind": null,
+            "source_market": "AT",
+            "price_basis": "uvp_gross",
+            "price_basis_evidence_level": "EXISTING_LABEL_DOCUMENT_PRESENT_BASIS_NOT_RECOVERED",
+            "price_basis_reason": null,
+            "price_date": "2026-12",
+            "date_precision": "MONTH",
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": null,
+            "source_kind_allowed_for_market": false,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": true
+          },
+          "source_evidence": {
+            "sha256": "e1ec982bef2e5f31340e959097c50573c24b7d93d705833027723a03591d5c00",
+            "url": "https://www.pappas.at/modelle/pkw/smart/hashtag-five",
+            "final_url": "https://www.pappas.at/modelle/pkw/smart/hashtag-five",
+            "title": null,
+            "origin": "PRE_EXISTING_ARCHIVE",
+            "previously_archived": true,
+            "source_market": "AT",
+            "locator": {
+              "kind": "document_only"
+            },
+            "identity_match": null
+          }
+        },
+        {
+          "offer_index": 2,
+          "source_id": null,
+          "price_value": 50990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": null,
+          "source_url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+          "verification_level": "METADATA_RECOVERED",
+          "document_verified": false,
+          "proposed": {
+            "source_url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+            "source_kind": "OEM",
+            "source_market": "DE",
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_basis_evidence_level": "EXISTING_LABEL_DOCUMENT_PRESENT_BASIS_NOT_RECOVERED",
+            "price_basis_reason": null,
+            "price_date": null,
+            "date_precision": null,
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": null,
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": false,
+            "price_basis_admissible": true
+          },
+          "source_evidence": {
+            "sha256": "164f06d594b5d0fcebed09d0dc7b7efd468e8b2581fc200a2d1795a1245ce0c5",
+            "url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+            "final_url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+            "title": "Bargeldzahlung - und der neue smart gehört dir | smart AT",
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": null,
+            "locator": {
+              "kind": "document_only"
+            },
+            "identity_match": null
+          }
+        }
+      ],
+      "official_document_dates": [
+        {
+          "offer_index": 0,
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          },
+          "price_date": "2026-12"
+        },
+        {
+          "offer_index": 2,
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          },
+          "price_date": null
+        }
+      ],
+      "trim_or_offer_distinction": "No recovered official price document resolves 54,100 vs 50,990; preserve both and hold.",
+      "resolution": {
+        "recommended_resolution": "HOLD: preserve both competing observations; no single price accepted.",
+        "status": "HELD_BOTH_ALTERNATIVES",
+        "kept_price": null,
+        "remaining_owner_decision": "Owner must decide or obtain an official model-specific price document; no price change proposed.",
+        "rationale": "No recovered official price document resolves 54,100 vs 50,990; preserve both and hold."
+      }
+    }
+  ],
+  "held_technical_conflict_pairs": [
+    {
+      "conflict_id": "CONF-HELD-DACIA-WLTP_RANGE_KM::AT",
+      "pair_id": "dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev::AT",
+      "canonical_id": "dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev",
+      "market": "AT",
+      "conflict_type": "TECHNICAL_CONFLICT_HELD",
+      "assertion_field": "wltp_range_km",
+      "competing_values": [
+        245,
+        246
+      ],
+      "observations": [
+        {
+          "assertion_id": "spec_assertions[4]",
+          "assertion_field": "wltp_range_km",
+          "value": 245.0,
+          "source_id": "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-expression-electric-80",
+          "source_kind": "OEM",
+          "source_market": "AT",
+          "document_verified": true,
+          "verification_level": "DOCUMENT_VERIFIED",
+          "source_evidence": {
+            "sha256": "68181e1f69ccc588dab3330c3efd2a3a2c142046ea2a725099b72abd50a8b79e",
+            "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+            "final_url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+            "title": null,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "locator": {
+              "kind": "text_offset",
+              "offset": 6836,
+              "token": "245",
+              "snippet": "h WLTP* kombiniert (kWh/100 km) 12,9 12,7 Reichweite Reichweite kombiniert nach WLTP (km) 245 250 Batterie-Ladesystem Batterie-Nennwert (kWh) 27,5 Batterietyp LFP-Batterie (Lithium-Eisenphosphat) Anzahl der Module",
+              "record_path": "wltp.range_km",
+              "record_section": "Verbrauchs-/Reichweitetabelle Electric 80"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "expression",
+                "expression",
+                "neuer",
+                "spring"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "gaps": []
+        },
+        {
+          "assertion_id": "spec_assertions[11]",
+          "assertion_field": "wltp_range_km",
+          "value": 246.0,
+          "source_id": "atlas:motor_atlas_mistral_b002_20261203.json:spring-de-expression-electric-80",
+          "source_kind": "OEM",
+          "source_market": "DE",
+          "document_verified": true,
+          "verification_level": "DOCUMENT_VERIFIED",
+          "source_evidence": {
+            "sha256": "5b59a01d0030b52dd6ca039b1ba338ebda1bd45c6bab316eef2ac3d5d7d64b98",
+            "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/pdf-neuer-spring-09-26/Dacia_Spring_II_Preisliste.pdf.asset.pdf/9b7bb69422.pdf",
+            "final_url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/pdf-neuer-spring-09-26/Dacia_Spring_II_Preisliste.pdf.asset.pdf/9b7bb69422.pdf",
+            "title": null,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "locator": {
+              "kind": "text_offset",
+              "offset": 23918,
+              "token": "246",
+              "snippet": "0 Nennspannung AC V 300 Gewicht der Batterie kg 212 REICHWEITE1 Reichweite kombiniert km 246 250 Reichweite Innenstadt km 373 377 VERBRAUCH Stromverbrauch (kWh/100 km) Kurzstrecke (niedrig) 8,1 8,1 Stadtrand (mit",
+              "record_path": "wltp.range_km",
+              "record_section": "Verbrauchs-/Reichweitetabelle Electric 80; KfZ-Steuer-Hinweis mit Fussnote"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "expression",
+                "expression",
+                "neuer",
+                "spring"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "gaps": []
+        }
+      ],
+      "additional_compared_documents": [
+        {
+          "document": {
+            "sha256": "68181e1f69ccc588dab3330c3efd2a3a2c142046ea2a725099b72abd50a8b79e",
+            "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+            "final_url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+            "title": null,
+            "source_id": null,
+            "source_market": "AT",
+            "content_type": "application/pdf",
+            "size_bytes": 2990649,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "retrieved_at": "2026-12-18T10:22:46.160208Z",
+            "http_status": 200,
+            "text_chars": 9594,
+            "restricted_local_bytes": true,
+            "used_for": [
+              "offer-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev::AT",
+              "offer:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev::AT",
+              "offer-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev::AT",
+              "offer:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev::AT",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:electric_peak_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:system_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:battery_unspecified_kwh",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:wltp_consumption_kwh_100km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:wltp_range_km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:curb_weight_kg",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:gross_vehicle_weight_kg",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:electric_peak_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:system_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:battery_unspecified_kwh",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:wltp_consumption_kwh_100km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:wltp_range_km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:curb_weight_kg",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:gross_vehicle_weight_kg",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:electric_peak_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:system_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:battery_unspecified_kwh",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:wltp_consumption_kwh_100km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:wltp_range_km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:curb_weight_kg",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:gross_vehicle_weight_kg",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:electric_peak_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:system_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:battery_unspecified_kwh",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:wltp_consumption_kwh_100km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:wltp_range_km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:curb_weight_kg",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:gross_vehicle_weight_kg"
+            ]
+          },
+          "compared_value": 245,
+          "dated_lines": [
+            {
+              "raw": "Datenstand 26.11.2026",
+              "effective_date": "2026-11-26",
+              "date_precision": "DAY",
+              "explicit_document_date": true
+            }
+          ],
+          "value_token": {
+            "token": "245",
+            "snippet": "h WLTP* kombiniert (kWh/100 km) 12,9 12,7 Reichweite Reichweite kombiniert nach WLTP (km) 245 250 Batterie-Ladesystem Batterie-Nennwert (kWh) 27,5 Batterietyp LFP-Batterie (Lithium-Eisenphosphat) Anzahl der Module",
+            "offset": 6836
+          },
+          "paired_with": "dacia_at_pdf"
+        }
+      ],
+      "trim_model_year_applicability": {
+        "variant": "Expression Electric 80",
+        "trim": "Expression",
+        "model_year": 2026
+      },
+      "official_document_dates": [],
+      "active_or_expired_status": "Both alternatives remain active in evidence; neither expired by recovered evidence.",
+      "gross_or_promotional_basis": "not applicable (technical WLTP values)",
+      "resolution": {
+        "recommended_resolution": "HOLD: preserve both alternatives in conflicts/quarantine; do not write one accepted value.",
+        "status": "HELD_BOTH_ALTERNATIVES",
+        "kept_value": null,
+        "remaining_owner_decision": "Owner must decide which market/test basis applies or obtain manufacturer WLTP/CoC clarification; no migration candidate accepts either value.",
+        "rationale": "AT document/ATLAS value 245 km vs DE value 246 km; preserve both, hold. Do not select a single WLTP range across markets without market-specific approval."
+      }
+    },
+    {
+      "conflict_id": "CONF-HELD-DACIA-WLTP_RANGE_KM::DE",
+      "pair_id": "dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev::DE",
+      "canonical_id": "dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev",
+      "market": "DE",
+      "conflict_type": "TECHNICAL_CONFLICT_HELD",
+      "assertion_field": "wltp_range_km",
+      "competing_values": [
+        245,
+        246
+      ],
+      "observations": [
+        {
+          "assertion_id": "spec_assertions[4]",
+          "assertion_field": "wltp_range_km",
+          "value": 245.0,
+          "source_id": "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-expression-electric-80",
+          "source_kind": "OEM",
+          "source_market": "AT",
+          "document_verified": true,
+          "verification_level": "DOCUMENT_VERIFIED",
+          "source_evidence": {
+            "sha256": "68181e1f69ccc588dab3330c3efd2a3a2c142046ea2a725099b72abd50a8b79e",
+            "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+            "final_url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+            "title": null,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "locator": {
+              "kind": "text_offset",
+              "offset": 6836,
+              "token": "245",
+              "snippet": "h WLTP* kombiniert (kWh/100 km) 12,9 12,7 Reichweite Reichweite kombiniert nach WLTP (km) 245 250 Batterie-Ladesystem Batterie-Nennwert (kWh) 27,5 Batterietyp LFP-Batterie (Lithium-Eisenphosphat) Anzahl der Module",
+              "record_path": "wltp.range_km",
+              "record_section": "Verbrauchs-/Reichweitetabelle Electric 80"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "expression",
+                "expression",
+                "neuer",
+                "spring"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "gaps": []
+        },
+        {
+          "assertion_id": "spec_assertions[11]",
+          "assertion_field": "wltp_range_km",
+          "value": 246.0,
+          "source_id": "atlas:motor_atlas_mistral_b002_20261203.json:spring-de-expression-electric-80",
+          "source_kind": "OEM",
+          "source_market": "DE",
+          "document_verified": true,
+          "verification_level": "DOCUMENT_VERIFIED",
+          "source_evidence": {
+            "sha256": "5b59a01d0030b52dd6ca039b1ba338ebda1bd45c6bab316eef2ac3d5d7d64b98",
+            "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/pdf-neuer-spring-09-26/Dacia_Spring_II_Preisliste.pdf.asset.pdf/9b7bb69422.pdf",
+            "final_url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/pdf-neuer-spring-09-26/Dacia_Spring_II_Preisliste.pdf.asset.pdf/9b7bb69422.pdf",
+            "title": null,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "locator": {
+              "kind": "text_offset",
+              "offset": 23918,
+              "token": "246",
+              "snippet": "0 Nennspannung AC V 300 Gewicht der Batterie kg 212 REICHWEITE1 Reichweite kombiniert km 246 250 Reichweite Innenstadt km 373 377 VERBRAUCH Stromverbrauch (kWh/100 km) Kurzstrecke (niedrig) 8,1 8,1 Stadtrand (mit",
+              "record_path": "wltp.range_km",
+              "record_section": "Verbrauchs-/Reichweitetabelle Electric 80; KfZ-Steuer-Hinweis mit Fussnote"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "expression",
+                "expression",
+                "neuer",
+                "spring"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "gaps": []
+        }
+      ],
+      "additional_compared_documents": [
+        {
+          "document": {
+            "sha256": "68181e1f69ccc588dab3330c3efd2a3a2c142046ea2a725099b72abd50a8b79e",
+            "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+            "final_url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+            "title": null,
+            "source_id": null,
+            "source_market": "AT",
+            "content_type": "application/pdf",
+            "size_bytes": 2990649,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "retrieved_at": "2026-12-18T10:22:46.160208Z",
+            "http_status": 200,
+            "text_chars": 9594,
+            "restricted_local_bytes": true,
+            "used_for": [
+              "offer-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev::AT",
+              "offer:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev::AT",
+              "offer-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev::AT",
+              "offer:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev::AT",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:electric_peak_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:system_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:battery_unspecified_kwh",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:wltp_consumption_kwh_100km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:wltp_range_km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:curb_weight_kg",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:gross_vehicle_weight_kg",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:electric_peak_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:system_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:battery_unspecified_kwh",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:wltp_consumption_kwh_100km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:wltp_range_km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:curb_weight_kg",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev:gross_vehicle_weight_kg",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:electric_peak_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:system_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:battery_unspecified_kwh",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:wltp_consumption_kwh_100km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:wltp_range_km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:curb_weight_kg",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:gross_vehicle_weight_kg",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:electric_peak_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:system_power_kw",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:battery_unspecified_kwh",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:wltp_consumption_kwh_100km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:wltp_range_km",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:curb_weight_kg",
+              "assertion-atlas:dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev:gross_vehicle_weight_kg"
+            ]
+          },
+          "compared_value": 245,
+          "dated_lines": [
+            {
+              "raw": "Datenstand 26.11.2026",
+              "effective_date": "2026-11-26",
+              "date_precision": "DAY",
+              "explicit_document_date": true
+            }
+          ],
+          "value_token": {
+            "token": "245",
+            "snippet": "h WLTP* kombiniert (kWh/100 km) 12,9 12,7 Reichweite Reichweite kombiniert nach WLTP (km) 245 250 Batterie-Ladesystem Batterie-Nennwert (kWh) 27,5 Batterietyp LFP-Batterie (Lithium-Eisenphosphat) Anzahl der Module",
+            "offset": 6836
+          },
+          "paired_with": "dacia_at_pdf"
+        }
+      ],
+      "trim_model_year_applicability": {
+        "variant": "Expression Electric 80",
+        "trim": "Expression",
+        "model_year": 2026
+      },
+      "official_document_dates": [],
+      "active_or_expired_status": "Both alternatives remain active in evidence; neither expired by recovered evidence.",
+      "gross_or_promotional_basis": "not applicable (technical WLTP values)",
+      "resolution": {
+        "recommended_resolution": "HOLD: preserve both alternatives in conflicts/quarantine; do not write one accepted value.",
+        "status": "HELD_BOTH_ALTERNATIVES",
+        "kept_value": null,
+        "remaining_owner_decision": "Owner must decide which market/test basis applies or obtain manufacturer WLTP/CoC clarification; no migration candidate accepts either value.",
+        "rationale": "AT document/ATLAS value 245 km vs DE value 246 km; preserve both, hold. Do not select a single WLTP range across markets without market-specific approval."
+      }
+    },
+    {
+      "conflict_id": "CONF-HELD-TESLA-WLTP_CONSUMPTION_KWH_100KM::AT",
+      "pair_id": "tesla.model-y.juniper.standard-rwd.my2025.bev::AT",
+      "canonical_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+      "market": "AT",
+      "conflict_type": "TECHNICAL_CONFLICT_HELD",
+      "assertion_field": "wltp_consumption_kwh_100km",
+      "competing_values": [
+        13.1,
+        13.4
+      ],
+      "observations": [
+        {
+          "assertion_id": "spec_assertions[3]",
+          "assertion_field": "wltp_consumption_kwh_100km",
+          "value": 13.1,
+          "source_id": "catalog:tesla.model-y.hinterradantrieb.rwd.json",
+          "source_kind": "OEAMTC",
+          "source_market": "AT",
+          "document_verified": true,
+          "verification_level": "DOCUMENT_TOKEN_MATCH_REVIEW_REQUIRED",
+          "source_evidence": {
+            "sha256": "345e37f186873f1a350966cb4e00508679d2126e15aac447add6495e9092cf6d",
+            "url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+            "final_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+            "title": "Tesla Model Y Hinterradantrieb: Einstiegsmodell im Test | ÖAMTC",
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "locator": {
+              "kind": "text_offset",
+              "offset": 8368,
+              "token": "13,1",
+              "snippet": "ht: 1.906/510 kg (leer/Zuladung) Anhängelast: 1.640/750 kg (gebr./ungebr.) Normverbrauch: 13,1 kWh/100 km (WLTP) Normreichweite: 534 km (WLTP) Test-Verbrauch: 20,7 kWh/100 km (5 Grad) Test-Reichweite: 302 km (6 Gra",
+              "record_path": "energy.consumption_wh_km.wltp_combined",
+              "record_section": null
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "hinterradantrieb"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "gaps": [
+            "source_kind_admissible",
+            "statutory_evidence_not_fully_recovered"
+          ]
+        },
+        {
+          "assertion_id": "spec_assertions[9]",
+          "assertion_field": "wltp_consumption_kwh_100km",
+          "value": 13.4,
+          "source_id": "281:tesla.model-y.juniper.standard-rwd",
+          "source_kind": "ADAC",
+          "source_market": "DE",
+          "document_verified": true,
+          "verification_level": "DOCUMENT_VERIFIED",
+          "source_evidence": {
+            "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "title": "Tesla Model Y im Test: Welche Version ist die beste?",
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "locator": {
+              "kind": "text_offset",
+              "offset": 18846,
+              "token": "13,4",
+              "snippet": ") 525 km 580 km CO2-Wert kombiniert (WLTP) 0 g/km 0 g/km Stromverbrauch kombiniert (WLTP) 13,4 kWh/100 km 16,2 kWh/100 km Batteriekapazität (Brutto) in kWh 64,5 83,0 Batteriekapazität (Netto) in kWh 60,0 79,0 Ladel",
+              "record_path": "specs.wltp_consumption_kwh_100km",
+              "record_section": null
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "standard"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "gaps": []
+        }
+      ],
+      "additional_compared_documents": [
+        {
+          "document": {
+            "sha256": "3c117d34668362fac634e0645f754c3969510ab96011cc808afb85d811704d50",
+            "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6613-tesla-model-y/tesla-model-y.pdf",
+            "final_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6613-tesla-model-y/tesla-model-y.pdf",
+            "title": null,
+            "source_id": null,
+            "source_market": "DE",
+            "content_type": "application/pdf",
+            "size_bytes": 1779884,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "retrieved_at": "2026-12-18T10:22:46.428018Z",
+            "http_status": 200,
+            "text_chars": 66049,
+            "restricted_local_bytes": true,
+            "used_for": [
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_continuous_power_kw",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_peak_power_kw",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_usable_kwh",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:at_own_weight_kg",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:gross_vehicle_weight_kg",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_continuous_power_kw",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_peak_power_kw",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_usable_kwh",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:at_own_weight_kg",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:gross_vehicle_weight_kg"
+            ]
+          },
+          "compared_value": 13.1,
+          "dated_lines": [
+            {
+              "raw": "Stand: 31.07.2026",
+              "effective_date": "2026-07-31",
+              "date_precision": "DAY",
+              "explicit_document_date": true
+            }
+          ],
+          "value_token": {
+            "token": "13,1",
+            "snippet": "chstgeschwindigkeit [km/h] 201 201 201 201 250 Verbrauch pro 100 km lt. Hersteller (WLTP) 13,1 kWh 14,2 kWh 15,9 kWh 15,9 kWh 16,2 kWh Antriebsbatterie [kWh] ((n)etto/(b)rutto) 60,0 (n) 74,0 (n) 79,0 (n) 79,0 (n) 7",
+            "offset": 58683
+          },
+          "paired_with": "tesla_13_1"
+        },
+        {
+          "document": {
+            "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "title": "Tesla Model Y im Test: Welche Version ist die beste?",
+            "source_id": null,
+            "source_market": "DE",
+            "content_type": "text/html; charset=utf-8",
+            "size_bytes": 774699,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "retrieved_at": "2026-12-18T10:22:51.626710Z",
+            "http_status": 200,
+            "text_chars": 21125,
+            "restricted_local_bytes": true,
+            "used_for": [
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:gross_vehicle_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:gross_vehicle_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:gross_vehicle_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:gross_vehicle_weight_kg"
+            ]
+          },
+          "compared_value": 13.4,
+          "dated_lines": [],
+          "value_token": {
+            "token": "13,4",
+            "snippet": ") 525 km 580 km CO2-Wert kombiniert (WLTP) 0 g/km 0 g/km Stromverbrauch kombiniert (WLTP) 13,4 kWh/100 km 16,2 kWh/100 km Batteriekapazität (Brutto) in kWh 64,5 83,0 Batteriekapazität (Netto) in kWh 60,0 79,0 Ladel",
+            "offset": 18846
+          },
+          "paired_with": "tesla_13_4"
+        }
+      ],
+      "trim_model_year_applicability": {
+        "variant": "Standard Range RWD",
+        "trim": "Hinterradantrieb",
+        "model_year": 2025
+      },
+      "official_document_dates": [],
+      "active_or_expired_status": "Both alternatives remain active in evidence; neither expired by recovered evidence.",
+      "gross_or_promotional_basis": "not applicable (technical WLTP values)",
+      "resolution": {
+        "recommended_resolution": "HOLD: preserve both alternatives in conflicts/quarantine; do not write one accepted value.",
+        "status": "HELD_BOTH_ALTERNATIVES",
+        "kept_value": null,
+        "remaining_owner_decision": "Owner must decide which market/test basis applies or obtain manufacturer WLTP/CoC clarification; no migration candidate accepts either value.",
+        "rationale": "ADAC test PDF shows 13.1 kWh/100 km; ADAC online test page/catalog/Nexus shows 13.4; preserve both, hold."
+      }
+    },
+    {
+      "conflict_id": "CONF-HELD-TESLA-WLTP_CONSUMPTION_KWH_100KM::DE",
+      "pair_id": "tesla.model-y.juniper.standard-rwd.my2025.bev::DE",
+      "canonical_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+      "market": "DE",
+      "conflict_type": "TECHNICAL_CONFLICT_HELD",
+      "assertion_field": "wltp_consumption_kwh_100km",
+      "competing_values": [
+        13.1,
+        13.4
+      ],
+      "observations": [
+        {
+          "assertion_id": "spec_assertions[3]",
+          "assertion_field": "wltp_consumption_kwh_100km",
+          "value": 13.1,
+          "source_id": "catalog:tesla.model-y.hinterradantrieb.rwd.json",
+          "source_kind": "OEAMTC",
+          "source_market": "AT",
+          "document_verified": true,
+          "verification_level": "DOCUMENT_TOKEN_MATCH_REVIEW_REQUIRED",
+          "source_evidence": {
+            "sha256": "345e37f186873f1a350966cb4e00508679d2126e15aac447add6495e9092cf6d",
+            "url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+            "final_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+            "title": "Tesla Model Y Hinterradantrieb: Einstiegsmodell im Test | ÖAMTC",
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "locator": {
+              "kind": "text_offset",
+              "offset": 8368,
+              "token": "13,1",
+              "snippet": "ht: 1.906/510 kg (leer/Zuladung) Anhängelast: 1.640/750 kg (gebr./ungebr.) Normverbrauch: 13,1 kWh/100 km (WLTP) Normreichweite: 534 km (WLTP) Test-Verbrauch: 20,7 kWh/100 km (5 Grad) Test-Reichweite: 302 km (6 Gra",
+              "record_path": "energy.consumption_wh_km.wltp_combined",
+              "record_section": null
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "hinterradantrieb"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "gaps": [
+            "source_kind_admissible",
+            "statutory_evidence_not_fully_recovered"
+          ]
+        },
+        {
+          "assertion_id": "spec_assertions[9]",
+          "assertion_field": "wltp_consumption_kwh_100km",
+          "value": 13.4,
+          "source_id": "281:tesla.model-y.juniper.standard-rwd",
+          "source_kind": "ADAC",
+          "source_market": "DE",
+          "document_verified": true,
+          "verification_level": "DOCUMENT_VERIFIED",
+          "source_evidence": {
+            "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "title": "Tesla Model Y im Test: Welche Version ist die beste?",
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "locator": {
+              "kind": "text_offset",
+              "offset": 18846,
+              "token": "13,4",
+              "snippet": ") 525 km 580 km CO2-Wert kombiniert (WLTP) 0 g/km 0 g/km Stromverbrauch kombiniert (WLTP) 13,4 kWh/100 km 16,2 kWh/100 km Batteriekapazität (Brutto) in kWh 64,5 83,0 Batteriekapazität (Netto) in kWh 60,0 79,0 Ladel",
+              "record_path": "specs.wltp_consumption_kwh_100km",
+              "record_section": null
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "standard"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "gaps": []
+        }
+      ],
+      "additional_compared_documents": [
+        {
+          "document": {
+            "sha256": "3c117d34668362fac634e0645f754c3969510ab96011cc808afb85d811704d50",
+            "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6613-tesla-model-y/tesla-model-y.pdf",
+            "final_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6613-tesla-model-y/tesla-model-y.pdf",
+            "title": null,
+            "source_id": null,
+            "source_market": "DE",
+            "content_type": "application/pdf",
+            "size_bytes": 1779884,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "retrieved_at": "2026-12-18T10:22:46.428018Z",
+            "http_status": 200,
+            "text_chars": 66049,
+            "restricted_local_bytes": true,
+            "used_for": [
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_continuous_power_kw",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_peak_power_kw",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_usable_kwh",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:at_own_weight_kg",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:gross_vehicle_weight_kg",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_continuous_power_kw",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_peak_power_kw",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_usable_kwh",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:at_own_weight_kg",
+              "assertion-catalog-evidence:tesla.model-y.juniper.standard-rwd.my2025.bev:gross_vehicle_weight_kg"
+            ]
+          },
+          "compared_value": 13.1,
+          "dated_lines": [
+            {
+              "raw": "Stand: 31.07.2026",
+              "effective_date": "2026-07-31",
+              "date_precision": "DAY",
+              "explicit_document_date": true
+            }
+          ],
+          "value_token": {
+            "token": "13,1",
+            "snippet": "chstgeschwindigkeit [km/h] 201 201 201 201 250 Verbrauch pro 100 km lt. Hersteller (WLTP) 13,1 kWh 14,2 kWh 15,9 kWh 15,9 kWh 16,2 kWh Antriebsbatterie [kWh] ((n)etto/(b)rutto) 60,0 (n) 74,0 (n) 79,0 (n) 79,0 (n) 7",
+            "offset": 58683
+          },
+          "paired_with": "tesla_13_1"
+        },
+        {
+          "document": {
+            "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "title": "Tesla Model Y im Test: Welche Version ist die beste?",
+            "source_id": null,
+            "source_market": "DE",
+            "content_type": "text/html; charset=utf-8",
+            "size_bytes": 774699,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "retrieved_at": "2026-12-18T10:22:51.626710Z",
+            "http_status": 200,
+            "text_chars": 21125,
+            "restricted_local_bytes": true,
+            "used_for": [
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:gross_vehicle_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:gross_vehicle_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:gross_vehicle_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:gross_vehicle_weight_kg"
+            ]
+          },
+          "compared_value": 13.4,
+          "dated_lines": [],
+          "value_token": {
+            "token": "13,4",
+            "snippet": ") 525 km 580 km CO2-Wert kombiniert (WLTP) 0 g/km 0 g/km Stromverbrauch kombiniert (WLTP) 13,4 kWh/100 km 16,2 kWh/100 km Batteriekapazität (Brutto) in kWh 64,5 83,0 Batteriekapazität (Netto) in kWh 60,0 79,0 Ladel",
+            "offset": 18846
+          },
+          "paired_with": "tesla_13_4"
+        }
+      ],
+      "trim_model_year_applicability": {
+        "variant": "Standard Range RWD",
+        "trim": "Hinterradantrieb",
+        "model_year": 2025
+      },
+      "official_document_dates": [],
+      "active_or_expired_status": "Both alternatives remain active in evidence; neither expired by recovered evidence.",
+      "gross_or_promotional_basis": "not applicable (technical WLTP values)",
+      "resolution": {
+        "recommended_resolution": "HOLD: preserve both alternatives in conflicts/quarantine; do not write one accepted value.",
+        "status": "HELD_BOTH_ALTERNATIVES",
+        "kept_value": null,
+        "remaining_owner_decision": "Owner must decide which market/test basis applies or obtain manufacturer WLTP/CoC clarification; no migration candidate accepts either value.",
+        "rationale": "ADAC test PDF shows 13.1 kWh/100 km; ADAC online test page/catalog/Nexus shows 13.4; preserve both, hold."
+      }
+    }
+  ],
+  "kia_ev6_gt_line_additional_conflict": {
+    "conflict_id": "CONF-KIA-EV6-GT-LINE-AWD-WLTP-RANGE-OUTSIDE-89",
+    "pair_id": null,
+    "canonical_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+    "market": "AT/DE (changed engineering row; outside the 89 pairs)",
+    "conflict_type": "WLTP_RANGE_CONFLICT_522_VS_546_QUARANTINED_BY_B018",
+    "competing_values": [
+      522,
+      546
+    ],
+    "row_assertion_wltp_observations": [],
+    "in_89_pair_scope": false,
+    "resolution": {
+      "recommended_resolution": "No accepted value. B018 removed accepted wltp_range_km and preserved both 522 and 546 in quarantine; keep quarantine/conflict record; do not propose a migration candidate for an accepted range.",
+      "status": "RESOLVED_BY_B018_QUARANTINE_REMOVAL_NO_ACCEPTED_VALUE",
+      "kept_value": null,
+      "remaining_owner_decision": "Owner confirms continued quarantine/no accepted value; no admission claim.",
+      "rationale": "B018 engineering integration removed the accepted wltp_range_km for Kia EV6 GT-Line AWD because 522/546 conflict remained; both alternatives preserved in quarantine. Not one of the 89 market pairs.",
+      "evidence_basis": "B018 engineering audit and c79 inventory row quarantine/conflict fields; see data/research/terminus_b020 and docs/audits/terminus-b018 references."
+    }
+  }
+}

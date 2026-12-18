@@ -1,0 +1,975 @@
+{
+  "operation": "TERMINUS B011",
+  "total": 37,
+  "counts_by_classification": {
+    "AT_APPLICABLE": 13,
+    "AT_NOT_OFFERED_EVIDENCE_PENDING_APPROVAL": 6,
+    "IDENTITY_UNRESOLVED": 15,
+    "DUPLICATE_MAPPING_PENDING": 3
+  },
+  "all_identity_unresolved_in_inventory": true,
+  "rows": [
+    {
+      "config_id": "zeekr.7x.long-range.rwd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "trim": "Long Range",
+      "b010_classification": "AT_APPLICABLE",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "zeekr.7x.core.rwd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "trim": "Core",
+      "b010_classification": "AT_APPLICABLE",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "zeekr.7x.privilege.awd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "trim": "Privilege AWD",
+      "b010_classification": "AT_APPLICABLE",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "lucid.gravity.grand-touring.awd.bev",
+      "make": "Lucid",
+      "model": "Gravity",
+      "trim": "Grand Touring AWD",
+      "b010_classification": "AT_NOT_OFFERED_EVIDENCE_PENDING_APPROVAL",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "Owner directive point 6 permits DE-only scope where market applicability is evidence-supported (B010 AT-not-offered evidence); point 10 bars production admission without subsequent explicit approval, so no applicable_markets value was written to inventory."
+    },
+    {
+      "config_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "trim": "Single Motor Extended Range Plus",
+      "b010_classification": "IDENTITY_UNRESOLVED",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "trim": "Single Motor Extended Range Ultra",
+      "b010_classification": "IDENTITY_UNRESOLVED",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "volvo.es90.twin-motor-performance.plus.awd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "trim": "Twin Motor Performance Plus AWD",
+      "b010_classification": "IDENTITY_UNRESOLVED",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "volvo.es90.twin-motor.ultra.awd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "trim": "Twin Motor Ultra AWD",
+      "b010_classification": "IDENTITY_UNRESOLVED",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "volkswagen.id-polo.37-kwh.life.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "trim": "37 kWh Life",
+      "b010_classification": "AT_APPLICABLE",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "volkswagen.id-polo.52-kwh.life.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "trim": "52 kWh Life",
+      "b010_classification": "AT_APPLICABLE",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "volkswagen.id-polo.52-kwh.style.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "trim": "52 kWh Style",
+      "b010_classification": "AT_APPLICABLE",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+      "make": "Fiat",
+      "model": "Grande Panda Electric",
+      "trim": "52.8 kWh Pop",
+      "b010_classification": "IDENTITY_UNRESOLVED",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "renault.r4-e-tech.52-kwh.advance.bev",
+      "make": "Renault",
+      "model": "R4 E-Tech",
+      "trim": "52 kWh Advance",
+      "b010_classification": "AT_NOT_OFFERED_EVIDENCE_PENDING_APPROVAL",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "Owner directive point 6 permits DE-only scope where market applicability is evidence-supported (B010 AT-not-offered evidence); point 10 bars production admission without subsequent explicit approval, so no applicable_markets value was written to inventory."
+    },
+    {
+      "config_id": "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev",
+      "make": "Renault",
+      "model": "R4 E-Tech",
+      "trim": "52 kWh Iconic plein sud",
+      "b010_classification": "AT_APPLICABLE",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "nissan.micra.40-kwh.engage.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "trim": "40 kWh Engage",
+      "b010_classification": "AT_APPLICABLE",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "nissan.micra.40-kwh.advance.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "trim": "40 kWh Advance",
+      "b010_classification": "AT_APPLICABLE",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "nissan.micra.52-kwh.evolve.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "trim": "52 kWh Evolve",
+      "b010_classification": "AT_APPLICABLE",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "trim": "49 kWh Club",
+      "b010_classification": "IDENTITY_UNRESOLVED",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "trim": "61 kWh Comfort+",
+      "b010_classification": "IDENTITY_UNRESOLVED",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "trim": "61 kWh Comfort ALLGRIP-e",
+      "b010_classification": "IDENTITY_UNRESOLVED",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "smart.5.pro.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "trim": "Pro",
+      "b010_classification": "DUPLICATE_MAPPING_PENDING",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "smart.5.pro-plus.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "trim": "Pro+",
+      "b010_classification": "AT_APPLICABLE",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "smart.5.pro-plus-black-collection.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "trim": "Pro+ Black Collection",
+      "b010_classification": "IDENTITY_UNRESOLVED",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "smart.5.premium.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "trim": "Premium",
+      "b010_classification": "DUPLICATE_MAPPING_PENDING",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "smart.5.premium-awd.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "trim": "Premium AWD",
+      "b010_classification": "IDENTITY_UNRESOLVED",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "smart.5.brabus.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "trim": "Brabus AWD",
+      "b010_classification": "DUPLICATE_MAPPING_PENDING",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "mazda.6e.258-takumi.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "trim": "258 Takumi",
+      "b010_classification": "IDENTITY_UNRESOLVED",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "trim": "245 Long Range Takumi Plus",
+      "b010_classification": "IDENTITY_UNRESOLVED",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "mazda.6e.258-homura-plus.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "trim": "258 Homura Plus",
+      "b010_classification": "IDENTITY_UNRESOLVED",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
+      "make": "Toyota",
+      "model": "Urban Cruiser",
+      "trim": "61 kWh Teamplayer",
+      "b010_classification": "AT_APPLICABLE",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "42 kWh Trend",
+      "b010_classification": "AT_NOT_OFFERED_EVIDENCE_PENDING_APPROVAL",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "Owner directive point 6 permits DE-only scope where market applicability is evidence-supported (B010 AT-not-offered evidence); point 10 bars production admission without subsequent explicit approval, so no applicable_markets value was written to inventory."
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "49 kWh Trend",
+      "b010_classification": "AT_NOT_OFFERED_EVIDENCE_PENDING_APPROVAL",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "Owner directive point 6 permits DE-only scope where market applicability is evidence-supported (B010 AT-not-offered evidence); point 10 bars production admission without subsequent explicit approval, so no applicable_markets value was written to inventory."
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.cross.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "49 kWh Cross",
+      "b010_classification": "AT_APPLICABLE",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "49 kWh Lounge",
+      "b010_classification": "AT_NOT_OFFERED_EVIDENCE_PENDING_APPROVAL",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "Owner directive point 6 permits DE-only scope where market applicability is evidence-supported (B010 AT-not-offered evidence); point 10 bars production admission without subsequent explicit approval, so no applicable_markets value was written to inventory."
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "49 kWh Prime",
+      "b010_classification": "AT_NOT_OFFERED_EVIDENCE_PENDING_APPROVAL",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "Owner directive point 6 permits DE-only scope where market applicability is evidence-supported (B010 AT-not-offered evidence); point 10 bars production admission without subsequent explicit approval, so no applicable_markets value was written to inventory."
+    },
+    {
+      "config_id": "opel.frontera-electric.gs.fwd.bev",
+      "make": "Opel",
+      "model": "Frontera Electric",
+      "trim": "GS",
+      "b010_classification": "IDENTITY_UNRESOLVED",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    },
+    {
+      "config_id": "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+      "make": "BMW",
+      "model": "iX3",
+      "trim": "50 M Sportpaket xDrive",
+      "b010_classification": "IDENTITY_UNRESOLVED",
+      "inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "inventory_markets": [
+        "DE"
+      ],
+      "readiness": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "blockers": [
+          "UNRESOLVED_IDENTITY"
+        ],
+        "missing_at": [
+          "at_eur_price",
+          "at_own_weight_kg"
+        ],
+        "missing_de": []
+      },
+      "applicable_markets_in_inventory": null,
+      "policy_note": "No market scope invented; AT applicability remains per B010 classification, subject to digest-bound human approval (points 8/10)."
+    }
+  ]
+}

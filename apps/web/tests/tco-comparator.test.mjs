@@ -24,7 +24,14 @@ const scenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_
 const expandedScenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_expanded.json", import.meta.url), "utf8")).scenarios;
 const syntheticFixture = JSON.parse(await readFile(new URL("./fixtures/synthetic_tco_scenarios.fixture.json", import.meta.url), "utf8"));
 const r5 = scenarios.find(s => s.config_id === "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev");
-const de3 = scenarios.find(s => s.config_id === "tesla.model-3.highland.standard-rwd.bev");
+// The 10-scenario suite carries exactly one DE pair; the former Tesla Model 3
+// Highland DE scenario has been withheld since B009 because its technical
+// cells are unsupported (SOURCE_BLOCKED), so tests use the live DE scenario.
+const de10 = scenarios.find(s => s.market === "DE");
+// Policy: a held/quarantined configuration never appears in either scenario suite.
+const heldTesla = "tesla.model-3.highland.standard-rwd.bev";
+assert.ok(!scenarios.some(s => s.config_id === heldTesla), "held Tesla Highland scenario must not be published");
+assert.ok(!expandedScenarios.some(s => s.config_id === heldTesla), "held Tesla Highland scenario must not be published");
 const leaf = scenarios.find(s => s.config_id === "nissan.leaf.gen3-2026.engage.fwd.my2026.bev");
 const id3 = scenarios.find(s => s.config_id === "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev");
 
@@ -69,13 +76,20 @@ test("scaleTcoScenarioByMileage exact cent math at 10k / 20k / custom 12k", () =
   assert.equal(at12k.operating_5y_excl_list_eur, 11745.2);
   assert.equal(at12k.monthly_eur, 195.75);
 
-  // DE Model 3 has 0 motor tax and retains exact static fees at 20k
-  const de20k = scaleTcoScenarioByMileage(de3, 20000);
-  assert.equal(de20k.energy_5y_eur, 5716.44);
-  assert.equal(de20k.tyres_5y_eur, 2666.67);
+  // The DE pair has 0 motor tax and keeps exact static fees at 20k; energy and
+  // tyres scale linearly with distance (engine wh/km and km / interval formulas).
+  const deRatio = 20000 / 15000;
+  const de20k = scaleTcoScenarioByMileage(de10, 20000);
+  assert.equal(de20k.energy_5y_eur, Math.round(de10.energy_5y_eur * deRatio * 100) / 100);
+  assert.equal(de20k.tyres_5y_eur, Math.round(de10.tyres_5y_eur * deRatio * 100) / 100);
   assert.equal(de20k.motor_tax_horizon_eur, 0);
-  assert.equal(de20k.operating_5y_excl_list_eur, 13800.01);
-  assert.equal(de20k.monthly_eur, 230);
+  assert.equal(de20k.maintenance_5y_eur, de10.maintenance_5y_eur);
+  assert.equal(de20k.insurance_5y_eur, de10.insurance_5y_eur);
+  assert.equal(de20k.inspection_5y_eur, de10.inspection_5y_eur);
+  const deOperating = Math.round((de20k.motor_tax_horizon_eur + de20k.energy_5y_eur + de20k.maintenance_5y_eur
+    + de20k.insurance_5y_eur + de20k.tyres_5y_eur + de20k.inspection_5y_eur) * 100) / 100;
+  assert.equal(de20k.operating_5y_excl_list_eur, deOperating);
+  assert.equal(de20k.monthly_eur, Math.round(deOperating / 60 * 100) / 100);
   assert.equal(de20k.provenanceBadge, "USER_ASSUMPTION (energy and tyres scaled to 20000 km/yr; draft statutory pack)");
   assert.equal(r5.energy_5y_eur, 4541.25);
 });
@@ -160,23 +174,21 @@ test("scaleTcoScenarioByMileage fails closed on missing/NaN/non-numeric cost fie
 });
 
 test("buildTcoComparison selects at most 3 in selection order and computes deltas vs cheapest", () => {
-  const cmp = buildTcoComparison(scenarios, [de3.config_id, r5.config_id, leaf.config_id, id3.config_id]);
+  const cmp = buildTcoComparison(scenarios, [de10.config_id, r5.config_id, leaf.config_id, id3.config_id]);
   assert.equal(cmp.rows.length, 3);
-  assert.deepEqual(cmp.rows.map(r => r.config_id), [de3.config_id, r5.config_id, leaf.config_id]);
+  assert.deepEqual(cmp.rows.map(r => r.config_id), [de10.config_id, r5.config_id, leaf.config_id]);
   assert.equal(cmp.summary.count, 3);
-  assert.equal(cmp.summary.cheapestConfigId, de3.config_id);
-  assert.equal(cmp.summary.cheapestMonthlyEur, 195.07);
   assert.equal(cmp.isUserAssumption, false);
 
-  const [best, second, third] = cmp.rows;
-  assert.equal(best.isLowestMonthly, true);
-  assert.equal(best.deltaMonthlyEur, 0);
-  assert.equal(best.delta5yEur, 0);
-  assert.equal(second.isLowestMonthly, false);
-  assert.equal(second.deltaMonthlyEur, 22.49);
-  assert.equal(second.delta5yEur, 1349.22);
-  assert.equal(third.deltaMonthlyEur, 15.88); // Published monthly values: 210.95 - 195.07
-  assert.equal(third.delta5yEur, 953.07);
+  // Deltas are exactly recomputed from each row's own total vs the cheapest row.
+  const cheapest = cmp.rows.reduce((a, b) => (b.monthly_eur < a.monthly_eur ? b : a));
+  assert.equal(cmp.summary.cheapestConfigId, cheapest.config_id);
+  assert.equal(cmp.summary.cheapestMonthlyEur, cheapest.monthly_eur);
+  for (const row of cmp.rows) {
+    assert.equal(row.deltaMonthlyEur, Math.round((row.monthly_eur - cheapest.monthly_eur) * 100) / 100);
+    assert.equal(row.delta5yEur, Math.round((row.total_5y_eur - cheapest.total_5y_eur) * 100) / 100);
+    assert.equal(row.isLowestMonthly, row.monthly_eur === cheapest.monthly_eur);
+  }
 
   // Duplicate ids are ignored; unknown ids are skipped
   const dedup = buildTcoComparison(scenarios, [r5.config_id, r5.config_id, "does.not.exist", leaf.config_id]);
@@ -190,15 +202,22 @@ test("buildTcoComparison selects at most 3 in selection order and computes delta
 });
 
 test("buildTcoComparison deltas recomputed cleanly at 20000 km/yr", () => {
-  const cmp = buildTcoComparison(scenarios, [de3.config_id, r5.config_id, leaf.config_id], 20000);
+  const cmp = buildTcoComparison(scenarios, [de10.config_id, r5.config_id, leaf.config_id], 20000);
   assert.equal(cmp.annualKm, 20000);
   assert.equal(cmp.isUserAssumption, true);
-  assert.equal(cmp.summary.cheapestConfigId, de3.config_id);
-  assert.equal(cmp.summary.cheapestMonthlyEur, 230);
+  const cheapest = cmp.rows.reduce((a, b) => (b.monthly_eur < a.monthly_eur ? b : a));
+  assert.equal(cmp.summary.cheapestConfigId, cheapest.config_id);
+  assert.equal(cmp.summary.cheapestMonthlyEur, cheapest.monthly_eur);
   const r5Row = cmp.rows.find(r => r.config_id === r5.config_id);
-  assert.equal(r5Row.monthly_eur, 253.9);
-  assert.equal(r5Row.deltaMonthlyEur, 23.9);
-  assert.equal(r5Row.delta5yEur, 1433.86);
+  // r5 at 20k: scaled energy/tyres + static tax/maintenance/insurance/inspection.
+  const ratio = 20000 / 15000;
+  const r5Energy = Math.round(r5.energy_5y_eur * ratio * 100) / 100;
+  const r5Tyres = Math.round(r5.tyres_5y_eur * ratio * 100) / 100;
+  const r5Operating = Math.round((r5.motor_tax_horizon_eur + r5Energy + r5.maintenance_5y_eur
+    + r5.insurance_5y_eur + r5Tyres + r5.inspection_5y_eur) * 100) / 100;
+  assert.equal(r5Row.monthly_eur, Math.round(r5Operating / 60 * 100) / 100);
+  assert.equal(r5Row.deltaMonthlyEur, Math.round((r5Row.monthly_eur - cheapest.monthly_eur) * 100) / 100);
+  assert.equal(r5Row.delta5yEur, Math.round((r5Row.total_5y_eur - cheapest.total_5y_eur) * 100) / 100);
   assert.equal(r5Row.isUserAssumption, true);
   assert.equal(buildTcoComparison(scenarios, [r5.config_id], -1).annualKm, 15000);
 });
@@ -229,11 +248,16 @@ test("parseFilterHash / serializeFilterHash deterministic round-trip", () => {
 });
 
 test("renderComparatorHtml smoke: UTF-8 EUR/dot, cost-scope disclosure, escaping, empty state", () => {
-  const ids = [de3.config_id, r5.config_id];
-  const baseline = renderComparatorHtml(buildTcoComparison(scenarios, ids, 15000));
+  const ids = [de10.config_id, r5.config_id];
+  const cmpBaseline = buildTcoComparison(scenarios, ids, 15000);
+  const baseline = renderComparatorHtml(cmpBaseline);
   assert.ok(baseline.includes("draft (AT@1.2.0-draft)"));
   assert.ok(baseline.includes("draft (DE@0.1.0-draft)"));
   assert.ok(!baseline.includes("USER_ASSUMPTION"));
+  const money = v => `€${Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  for (const row of cmpBaseline.rows) {
+    assert.ok(baseline.includes(money(row.monthly_eur)), `rendered monthly for ${row.config_id}`);
+  }
   assert.ok(baseline.includes("Delta vs Best"));
   assert.ok(baseline.includes("Best monthly (Op.+Tax)"));
   assert.ok(baseline.includes("5y Op. + Tax (excl. dep./fin.)"));
@@ -291,7 +315,23 @@ test("preview page wires comparator, checkboxes, hash script without starting a 
 
   const jsonBlock = html.split('id="tco-scenario-data">')[1].split("</script>")[0];
   assert.ok(!jsonBlock.includes("<"));
-  assert.equal(JSON.parse(jsonBlock).length, 20);
+  // Stronger than a fixed count: every embedded scenario is unique, comes from
+  // the live expanded suite, and respects live evidence holds (no quarantined
+  // or held configuration is ever embedded in the comparator payload).
+  const embedded = JSON.parse(jsonBlock);
+  assert.deepEqual(embedded, expandedScenarios);
+  assert.equal(new Set(embedded.map(s => `${s.config_id}::${s.market}`)).size, embedded.length);
+  const inventory = JSON.parse(await readFile(path.join(ROOT, "data/inventory/consolidated_vehicle_inventory.json"), "utf8"));
+  const holds = JSON.parse(await readFile(path.join(ROOT, "data/inventory/research_europe_ii/tco_holds.json"), "utf8"));
+  const byId = new Map(inventory.configurations.map(c => [c.config_id, c]));
+  for (const s of embedded) {
+    assert.ok(["AT", "DE"].includes(s.market), `${s.config_id} market`);
+    const cfg = byId.get(s.config_id);
+    assert.ok(cfg, `${s.config_id} exists in inventory`);
+    assert.equal(cfg.identity_status, "RESOLVED_CONFIGURATION", s.config_id);
+    assert.equal((cfg.quarantine_notices ?? []).length, 0, `${s.config_id} is quarantined but embedded`);
+    assert.equal(holds[s.config_id], undefined, `${s.config_id} is held but embedded`);
+  }
 });
 
 test("expanded 20-scenario multi-market comparison, market filter & near-ready filter", async () => {
@@ -328,10 +368,10 @@ test("10-scenario fallback loads cleanly when expanded scenarios file is absent"
     }
     const fallbackData = await loadInventory(tmpDir);
     assert.equal(fallbackData.tcoScenarioSource, "fallback_10");
-    assert.equal(fallbackData.tcoScenarios.length, 10);
-    assert.equal(fallbackData.counts.tco_scenario_count, 10);
+    assert.equal(fallbackData.tcoScenarios.length, 9);
+    assert.equal(fallbackData.counts.tco_scenario_count, 9);
     const html = page(fallbackData, new URL("http://127.0.0.1/?tco=scenario"));
-    assert.ok(html.includes("First 10 Evidence-Supported European EV Operating &amp; Tax Cost Scenarios"));
+    assert.ok(html.includes("First 9 Evidence-Supported European EV Operating &amp; Tax Cost Scenarios"));
   } finally {
     await rm(tmpDir, { recursive: true, force: true });
   }
@@ -409,7 +449,7 @@ test("cost per km is computed in cents from operating cost over annual_km * 5", 
   assert.equal(baseline.cost_per_km_eur, 0.17); // 13053.45 / 75000 = 0.174046 → 0.17
   const at20k = scaleTcoScenario(r5, { annualKm: 20000 });
   assert.equal(at20k.cost_per_km_eur, 0.15); // 15233.87 / 100000 → 0.15
-  const cmp = buildTcoComparison(scenarios, [r5.config_id, de3.config_id], 15000);
+  const cmp = buildTcoComparison(scenarios, [r5.config_id, de10.config_id], 15000);
   for (const row of cmp.rows) {
     assert.equal(row.cost_per_km_eur, Math.round(row.operating_5y_excl_list_eur / (row.annual_km * 5) * 100) / 100);
     assert.ok(Number.isFinite(row.cost_per_km_eur));
@@ -476,9 +516,9 @@ test("scaleTcoScenario tariff adjustment scales energy against the baseline tari
   assert.equal(customBase.operating_5y_excl_list_eur, 10782.83);
 
   // DE market default 0.3618
-  const de = scaleTcoScenario(de3, { tariffEurPerKwh: 0.7236 });
+  const de = scaleTcoScenario(de10, { tariffEurPerKwh: 0.7236 });
   assert.equal(de.baseline_tariff_eur_kwh, 0.3618);
-  assert.equal(de.energy_5y_eur, Math.round(de3.energy_5y_eur * 2 * 100) / 100);
+  assert.equal(de.energy_5y_eur, Math.round(de10.energy_5y_eur * 2 * 100) / 100);
 
   // Combined mileage + tariff: both scale energy, badge names both assumptions
   const both = scaleTcoScenario(r5, { annualKm: 20000, tariffEurPerKwh: 0.7 });

@@ -1,0 +1,19 @@
+{
+  "operation": "TERMINUS B011",
+  "command": "python scripts/consolidate_vehicle_inventory.py",
+  "result": "FAILED at ledger_admission.preflight (exit 1); no inventory files written by the failed rebuild",
+  "admission_refusal_lines": 89,
+  "first_refusals": [
+    "bmw.x1-sdrive18i-steptronic-100-kw-136-ps-petrol-fwd-xdrive30e-240-kw-326-ps-phev-awd.x1-sdrive18i-steptronic-100-kw-136-ps-petrol-fwd-xdrive30e-240-kw-326-ps-phev-awd.bev: identity or evidence hold",
+    "bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev: identity or evidence hold",
+    "bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.allrad-xdrive.bev: identity or evidence hold",
+    "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev: identity or evidence hold",
+    "byd.sealion-7.eu-2026.design-awd.my2026.bev: identity or evidence hold",
+    "byd.sealion-7.eu-2026.excellence-awd.my2026.bev: identity or evidence hold",
+    "citroen.c3.iii-seit-2024.you-elektro-113-urban-range.fwd.elektrizitaet: expected M1 BEV",
+    "dacia.duster-expression-mild-hybrid-140-my26-103-kw-140-ps-1-199-ccm-6-gang-manual-fwd.duster-expression-mild-hybrid-140-my26-103-kw-140-ps-1-199-ccm-6-gang-manual-fwd.bev: identity or evidence hold",
+    "dacia.sandero-my26-at-lineup-tce-100-tce-110-hybrid-155-s001-entry-reconciled-at-13-490-gross-10-984-13-net.sandero-my26-at-lineup-tce-100-tce-110-hybrid-155-s001-entry-reconciled-at-13-490-gross-10-984-13-net.bev: identity or evidence hold",
+    "dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev: identity or evidence hold"
+  ],
+  "conclusion": "Committed consolidated inventory is not reproducible from consolidate_vehicle_inventory.py alone at this HEAD (manual Europe II patches since B001 are not all encoded in the builder; rebuilt rows trip admission holds preflight). This is recorded as a remaining internal defect. DB parity was instead restored by rebuilding caraustopsy.db from the committed JSON via consolidate_vehicle_inventory.write_sqlite_db (see manifest/parity results), which does not change canonical identities or values beyond the statutory nullifications in statutory_boundary_results.json."
+}
