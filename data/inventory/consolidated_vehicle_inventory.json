@@ -300,7 +300,7 @@
     "terminus_builder_corrections": {
       "add_config": 55,
       "remove_config": 7,
-      "patch_config": 339,
+      "patch_config": 362,
       "patch_assertion": 202,
       "add_config_already_applied": 0,
       "remove_config_already_absent": 0,
@@ -23817,7 +23817,7 @@
           ],
           "source_kind": "OEM",
           "source_market": "AT",
-          "price_date": "2026-11-26",
+          "price_date": null,
           "source_document_sha256": "68181e1f69ccc588dab3330c3efd2a3a2c142046ea2a725099b72abd50a8b79e",
           "source_locator": [
             {
@@ -23833,7 +23833,9 @@
               "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf"
             }
           ],
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-11-26",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "DE",
@@ -24500,15 +24502,15 @@
           "price_value": 17990.0,
           "price_basis": "oem_list_price_brutto_eur",
           "vat_status": "brutto_incl_vat",
-          "source_url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+          "source_url": null,
           "source_id": "R-INT-049:DACIA_AT_DE_SPRING_2025_2026",
           "note": "Dacia AT Spring II Expression Electric 80 €17,990.",
           "source_ids": [
             "R-INT-049:DACIA_AT_DE_SPRING_2025_2026"
           ],
-          "source_kind": "OEM",
-          "source_market": "AT",
-          "price_date": "2026-11-26",
+          "source_kind": null,
+          "source_market": null,
+          "price_date": null,
           "source_document_sha256": "68181e1f69ccc588dab3330c3efd2a3a2c142046ea2a725099b72abd50a8b79e",
           "source_locator": [
             {
@@ -24524,7 +24526,9 @@
               "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf"
             }
           ],
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-11-26",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "DE",
@@ -24634,7 +24638,22 @@
           "68181e1f69ccc588dab3330c3efd2a3a2c142046ea2a725099b72abd50a8b79e"
         ],
         "value_status": "UNREVIEWED (not set by migration)"
-      }
+      },
+      "offer_attribution_review": [
+        {
+          "offer_index": 2,
+          "removed_metadata_fields": [
+            "source_url",
+            "source_kind",
+            "source_market"
+          ],
+          "reason": "attributed document prices Expression (EUR 17.990); Journey is EUR 19.690 in the same table (Datenstand 26.11.2026).",
+          "documented_value": "Journey Electric 80 = 19.690,00 brutto",
+          "status": "STAGED_FOR_REVIEW",
+          "price_observation_preserved": true,
+          "numerical_change": "none (no replacement price applied)"
+        }
+      ]
     },
     {
       "config_id": "dacia.spring.expression-electric-45.bev",
@@ -50946,13 +50965,15 @@
           "source_ids": [
             "R-INT-037:LEAPMOTOR_AT_DE_2026"
           ],
-          "price_date": "2026-10-12",
+          "price_date": null,
           "source_document_sha256": "10941304b48572d3a784fc27b8d8a6fd4ab161349df167384673b765658ac2c4",
           "source_locator": {
             "token": "34.900",
             "url": "https://www.leapmotor.net/docs/default-source/b10---2024/preisliste-leapmotor-b10-my26(25)-d-20261001-v20261012.pdf"
           },
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-10-12",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "AT",
@@ -51181,13 +51202,15 @@
           "source_ids": [
             "R-INT-037:LEAPMOTOR_AT_DE_2026"
           ],
-          "price_date": "2026-10-12",
+          "price_date": null,
           "source_document_sha256": "10941304b48572d3a784fc27b8d8a6fd4ab161349df167384673b765658ac2c4",
           "source_locator": {
             "token": "32.900",
             "url": "https://www.leapmotor.net/docs/default-source/b10---2024/preisliste-leapmotor-b10-my26(25)-d-20261001-v20261012.pdf"
           },
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-10-12",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "AT",
@@ -63507,7 +63530,7 @@
             "R-INT-052:NISSAN_AT_DE_2026"
           ],
           "source_kind": "OEM",
-          "price_date": "2026-11-03",
+          "price_date": null,
           "source_document_sha256": "96a8b957915f49f249be9461e1500ff33a514cb2b286af351c3e3e0fb0a442e4",
           "source_locator": [
             {
@@ -63519,7 +63542,9 @@
               "url": "https://www.nissan.de/content/dam/Nissan/de/Pricelists_and_Brochures/Leaf/leaf-preisliste.pdf"
             }
           ],
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-11-03",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         }
       ],
       "provenance": [
@@ -77794,7 +77819,7 @@
           ],
           "source_kind": "OEM",
           "source_market": "AT",
-          "price_date": "2026-11-02",
+          "price_date": null,
           "source_document_sha256": "70a95d03e4d8f5e2f625c475e57526fd5975b40ad97e4675a67cc7efb05a9fd7",
           "source_locator": [
             {
@@ -77810,7 +77835,9 @@
               "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf"
             }
           ],
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-11-02",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "DE",
@@ -79462,7 +79489,7 @@
           ],
           "source_kind": "OEM",
           "source_market": "AT",
-          "price_date": "2026-10-16",
+          "price_date": null,
           "source_document_sha256": "8afb0ed6b9c58f84f57886488c8c7e05763b5cc41a36765a78eec4f9697f2d1a",
           "source_locator": [
             {
@@ -79478,7 +79505,9 @@
               "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf"
             }
           ],
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-10-16",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "DE",
@@ -80472,15 +80501,15 @@
           "price_value": 34890.0,
           "price_basis": "oem_list_price_brutto_eur",
           "vat_status": "brutto_incl_vat",
-          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "source_url": null,
           "source_id": "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
           "note": "Renault AT R5 Preisliste: Iconic Five 150 PS €34,890.",
           "source_ids": [
             "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
           ],
-          "source_kind": "OEM",
-          "source_market": "AT",
-          "price_date": "2026-11-04",
+          "source_kind": null,
+          "source_market": null,
+          "price_date": null,
           "source_document_sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623",
           "source_locator": [
             {
@@ -80496,7 +80525,9 @@
               "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf"
             }
           ],
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-11-04",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "DE",
@@ -80597,7 +80628,22 @@
           "22c1ae9149e9c107c95612ea943b897df567c6261ec738fa032b0d37d2eff4e0"
         ],
         "value_status": "UNREVIEWED (not set by migration)"
-      }
+      },
+      "offer_attribution_review": [
+        {
+          "offer_index": 1,
+          "removed_metadata_fields": [
+            "source_url",
+            "source_kind",
+            "source_market"
+          ],
+          "reason": "EUR 34.890 is the adjacent Iconic Five 150 PS row; Roland Garros 150 PS is EUR 36.590 in the same AT price list (Datenstand 04.11.2026).",
+          "documented_value": "Iconic Five 150 PS = 34.890; Roland Garros 150 PS = 36.590",
+          "status": "STAGED_FOR_REVIEW",
+          "price_observation_preserved": true,
+          "numerical_change": "none (no replacement price applied)"
+        }
+      ]
     },
     {
       "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
@@ -80816,7 +80862,7 @@
           ],
           "source_kind": "OEM",
           "source_market": "AT",
-          "price_date": "2026-11-04",
+          "price_date": null,
           "source_document_sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623",
           "source_locator": [
             {
@@ -80832,7 +80878,9 @@
               "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf"
             }
           ],
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-11-04",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "DE",
@@ -81256,7 +81304,7 @@
           ],
           "source_kind": "OEM",
           "source_market": "AT",
-          "price_date": "2026-11-04",
+          "price_date": null,
           "source_document_sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623",
           "source_locator": [
             {
@@ -81272,7 +81320,9 @@
               "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf"
             }
           ],
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-11-04",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "DE",
@@ -81675,7 +81725,7 @@
           ],
           "source_kind": "OEM",
           "source_market": "AT",
-          "price_date": "2026-11-04",
+          "price_date": null,
           "source_document_sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623",
           "source_locator": [
             {
@@ -81691,7 +81741,9 @@
               "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf"
             }
           ],
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-11-04",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "DE",
@@ -82008,7 +82060,7 @@
           ],
           "source_kind": "OEM",
           "source_market": "AT",
-          "price_date": "2026-11-04",
+          "price_date": null,
           "source_document_sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623",
           "source_locator": [
             {
@@ -82024,7 +82076,9 @@
               "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf"
             }
           ],
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-11-04",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "DE",
@@ -82872,7 +82926,7 @@
           ],
           "source_kind": "OEM",
           "source_market": "AT",
-          "price_date": "2026-11-02",
+          "price_date": null,
           "source_document_sha256": "312a3f96a289e4c72b388b197a4207457ab4603923e6fdc0c99c222763c0ccf1",
           "source_locator": [
             {
@@ -82888,7 +82942,9 @@
               "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf"
             }
           ],
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-11-02",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "DE",
@@ -83259,9 +83315,9 @@
           "source_ids": [
             "atlas:scenic-at-iconic-electric-220-long-range"
           ],
-          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
-          "source_kind": "OEM",
-          "source_market": "AT",
+          "source_url": null,
+          "source_kind": null,
+          "source_market": null,
           "source_document_sha256": "312a3f96a289e4c72b388b197a4207457ab4603923e6fdc0c99c222763c0ccf1",
           "source_locator": [
             {
@@ -83286,15 +83342,15 @@
           "price_value": 50490.0,
           "price_basis": "oem_list_price_brutto_eur",
           "vat_status": "brutto_incl_vat",
-          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
+          "source_url": null,
           "source_id": "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
           "note": "Renault AT Scenic Preisliste: Iconic Long Range €50,490.",
           "source_ids": [
             "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
           ],
-          "source_kind": "OEM",
-          "source_market": "AT",
-          "price_date": "2026-11-02",
+          "source_kind": null,
+          "source_market": null,
+          "price_date": null,
           "source_document_sha256": "312a3f96a289e4c72b388b197a4207457ab4603923e6fdc0c99c222763c0ccf1",
           "source_locator": [
             {
@@ -83310,7 +83366,9 @@
               "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf"
             }
           ],
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-11-02",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "DE",
@@ -83404,7 +83462,35 @@
           "e5f9a2b7fabf67c25d8c5e5befbfb23b95c6d901f895bd6bd69ff0fe74c24856"
         ],
         "value_status": "UNREVIEWED (not set by migration)"
-      }
+      },
+      "offer_attribution_review": [
+        {
+          "offer_index": 0,
+          "removed_metadata_fields": [
+            "source_url",
+            "source_kind",
+            "source_market"
+          ],
+          "reason": "price EUR 50.490 does not appear in the Scenic E-Tech AT price list (Datenstand 02.11.2026).",
+          "documented_value": "Scenic AT list: Techno 220 CR 43.490; Techno 220 LR 46.490",
+          "status": "STAGED_FOR_REVIEW",
+          "price_observation_preserved": true,
+          "numerical_change": "none (no replacement price applied)"
+        },
+        {
+          "offer_index": 1,
+          "removed_metadata_fields": [
+            "source_url",
+            "source_kind",
+            "source_market"
+          ],
+          "reason": "price EUR 50.490 does not appear in the Scenic E-Tech AT price list (Datenstand 02.11.2026).",
+          "documented_value": "Scenic AT list: Techno 220 CR 43.490; Techno 220 LR 46.490",
+          "status": "STAGED_FOR_REVIEW",
+          "price_observation_preserved": true,
+          "numerical_change": "none (no replacement price applied)"
+        }
+      ]
     },
     {
       "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
@@ -83744,7 +83830,7 @@
           ],
           "source_kind": "OEM",
           "source_market": "AT",
-          "price_date": "2026-11-02",
+          "price_date": null,
           "source_document_sha256": "312a3f96a289e4c72b388b197a4207457ab4603923e6fdc0c99c222763c0ccf1",
           "source_locator": [
             {
@@ -83760,7 +83846,9 @@
               "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf"
             }
           ],
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-11-02",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "DE",
@@ -83769,14 +83857,14 @@
           "price_value": 37850.0,
           "price_basis": "oem_list_price_brutto_eur",
           "vat_status": "brutto_incl_vat",
-          "source_url": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch/preise-versionen.html",
+          "source_url": null,
           "source_id": "R-INT-032:RENAULT_DE_BASE_UPE_2026",
           "note": "Renault DE Scenic base UPE from €37,850.",
           "source_ids": [
             "R-INT-032:RENAULT_DE_BASE_UPE_2026"
           ],
-          "source_kind": "OEM",
-          "source_market": "DE",
+          "source_kind": null,
+          "source_market": null,
           "source_document_sha256": "cc8abf3ecdf045af37fa048ca8689892bcf48a917637cac415b600cfaf9e1209",
           "source_locator": [
             {
@@ -83857,7 +83945,22 @@
           "cc8abf3ecdf045af37fa048ca8689892bcf48a917637cac415b600cfaf9e1209"
         ],
         "value_status": "UNREVIEWED (not set by migration)"
-      }
+      },
+      "offer_attribution_review": [
+        {
+          "offer_index": 2,
+          "removed_metadata_fields": [
+            "source_url",
+            "source_kind",
+            "source_market"
+          ],
+          "reason": "attributed URL is a Renault Twingo page (content mentions Scenic starting price EUR 37.850); provenance ambiguous per owner finding.",
+          "documented_value": "Scenic Techno 220 Comfort Range MY26 starting price 37.850 (page content, Twingo URL)",
+          "status": "STAGED_FOR_REVIEW",
+          "price_observation_preserved": true,
+          "numerical_change": "none (no replacement price applied)"
+        }
+      ]
     },
     {
       "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev",
@@ -84166,7 +84269,7 @@
           ],
           "source_kind": "OEM",
           "source_market": "AT",
-          "price_date": "2026-11-02",
+          "price_date": null,
           "source_document_sha256": "312a3f96a289e4c72b388b197a4207457ab4603923e6fdc0c99c222763c0ccf1",
           "source_locator": [
             {
@@ -84182,7 +84285,9 @@
               "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf"
             }
           ],
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-11-02",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "DE",
@@ -84446,9 +84551,9 @@
           "source_ids": [
             "catalog:renault.scenic.etech.220-long-range-iconic.json"
           ],
-          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
-          "source_kind": "OEM",
-          "source_market": "AT",
+          "source_url": null,
+          "source_kind": null,
+          "source_market": null,
           "source_document_sha256": "312a3f96a289e4c72b388b197a4207457ab4603923e6fdc0c99c222763c0ccf1",
           "source_locator": [
             {
@@ -84473,15 +84578,15 @@
           "price_value": 50490.0,
           "price_basis": "oem_list_price_brutto_eur",
           "vat_status": "brutto_incl_vat",
-          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
+          "source_url": null,
           "source_id": "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
           "note": "Renault AT Scenic Preisliste: Iconic Long Range €50,490.",
           "source_ids": [
             "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
           ],
-          "source_kind": "OEM",
-          "source_market": "AT",
-          "price_date": "2026-11-02",
+          "source_kind": null,
+          "source_market": null,
+          "price_date": null,
           "source_document_sha256": "312a3f96a289e4c72b388b197a4207457ab4603923e6fdc0c99c222763c0ccf1",
           "source_locator": [
             {
@@ -84497,7 +84602,9 @@
               "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf"
             }
           ],
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-11-02",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         },
         {
           "country": "DE",
@@ -84590,7 +84697,35 @@
           "e5f9a2b7fabf67c25d8c5e5befbfb23b95c6d901f895bd6bd69ff0fe74c24856"
         ],
         "value_status": "UNREVIEWED (not set by migration)"
-      }
+      },
+      "offer_attribution_review": [
+        {
+          "offer_index": 0,
+          "removed_metadata_fields": [
+            "source_url",
+            "source_kind",
+            "source_market"
+          ],
+          "reason": "price EUR 50.490 does not appear in the Scenic E-Tech AT price list (Datenstand 02.11.2026).",
+          "documented_value": "Scenic AT list: Techno 220 CR 43.490; Techno 220 LR 46.490",
+          "status": "STAGED_FOR_REVIEW",
+          "price_observation_preserved": true,
+          "numerical_change": "none (no replacement price applied)"
+        },
+        {
+          "offer_index": 1,
+          "removed_metadata_fields": [
+            "source_url",
+            "source_kind",
+            "source_market"
+          ],
+          "reason": "price EUR 50.490 does not appear in the Scenic E-Tech AT price list (Datenstand 02.11.2026).",
+          "documented_value": "Scenic AT list: Techno 220 CR 43.490; Techno 220 LR 46.490",
+          "status": "STAGED_FOR_REVIEW",
+          "price_observation_preserved": true,
+          "numerical_change": "none (no replacement price applied)"
+        }
+      ]
     },
     {
       "config_id": "renault.symbioz.i.evolution-full-hybrid-160.fwd.my2026.ice-petrol",
@@ -88013,14 +88148,14 @@
           "price_value": 37820.0,
           "price_basis": "oem_list_price_brutto_eur",
           "vat_status": "brutto_incl_vat",
-          "source_url": "https://www.skoda.at/dam/files/051583fdc1d1879854a8df72fe711c3ec6324a69/2d308d0989ed8e1b1ad5500eb170ea99/5fa623e3-c798-471c-bf37-dabd7d546c52/Elroq_Preisliste.pdf",
+          "source_url": null,
           "source_id": "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
           "note": "Skoda AT Elroq Preisliste: Essence 60 €37,820, Nenndauerleistung 70 kW.",
           "source_ids": [
             "R-INT-030:SKODA_AT_ELROQ_PRICELIST"
           ],
-          "source_kind": "OEM",
-          "source_market": "AT",
+          "source_kind": null,
+          "source_market": null,
           "source_document_sha256": "dccbdf74a3d03924c5fe6c0bdacd2cfd7c59eff251aef4dcf9776e5626f821bf",
           "source_locator": [
             {
@@ -88041,19 +88176,23 @@
           "price_value": 37890.0,
           "price_basis": "oem_list_price_brutto_eur",
           "vat_status": "brutto_incl_vat",
-          "source_url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+          "source_url": null,
           "source_id": "R-INT-055:SKODA_DE_202610",
           "note": "Skoda DE Elroq 60 Essence €37,890.",
           "source_ids": [
             "R-INT-055:SKODA_DE_202610"
           ],
-          "price_date": "2026-12-17",
+          "price_date": null,
           "source_document_sha256": "b9e7306e9e7eecbcb644d511ffa10975bdf5c1a387b1970a1fbcbe1048d87bb3",
           "source_locator": {
             "token": "37.890",
             "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
           },
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-12-17",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date",
+          "source_kind": null,
+          "source_market": null
         }
       ],
       "provenance": [
@@ -88098,7 +88237,35 @@
           "dccbdf74a3d03924c5fe6c0bdacd2cfd7c59eff251aef4dcf9776e5626f821bf"
         ],
         "value_status": "UNREVIEWED (not set by migration)"
-      }
+      },
+      "offer_attribution_review": [
+        {
+          "offer_index": 1,
+          "removed_metadata_fields": [
+            "source_url",
+            "source_kind",
+            "source_market"
+          ],
+          "reason": "document row states \"Elroq 60 140 kW (190 PS)\" at EUR 37.890 while the configuration identity is 150 kW (204 PS); variant mismatch.",
+          "documented_value": "Elroq 60 140 kW = 37.890 EUR",
+          "status": "STAGED_FOR_REVIEW",
+          "price_observation_preserved": true,
+          "numerical_change": "none (no replacement price applied)"
+        },
+        {
+          "offer_index": 0,
+          "removed_metadata_fields": [
+            "source_url",
+            "source_kind",
+            "source_market"
+          ],
+          "reason": "AT price list row states 140/190 kW at EUR 37.820 while the configuration identity is 150 kW (204 PS); variant mismatch.",
+          "documented_value": "Elroq 60 140 kW = 37.820 EUR",
+          "status": "STAGED_FOR_REVIEW",
+          "price_observation_preserved": true,
+          "numerical_change": "none (no replacement price applied)"
+        }
+      ]
     },
     {
       "config_id": "skoda.elroq.85.bev",
@@ -88676,13 +88843,15 @@
           "source_ids": [
             "R-INT-055:SKODA_DE_202610"
           ],
-          "price_date": "2026-12-17",
+          "price_date": null,
           "source_document_sha256": "b9e7306e9e7eecbcb644d511ffa10975bdf5c1a387b1970a1fbcbe1048d87bb3",
           "source_locator": {
             "token": "46.890",
             "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
           },
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-12-17",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         }
       ],
       "provenance": [
@@ -90549,14 +90718,14 @@
           "price_value": 43980.0,
           "price_basis": "oem_list_price_brutto_eur",
           "vat_status": "brutto_incl_vat",
-          "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+          "source_url": null,
           "source_id": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
           "note": "Skoda AT Enyaq Preisliste: 60, Nenndauerleistung 70 kW.",
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ],
-          "source_kind": "OEM",
-          "source_market": "AT",
+          "source_kind": null,
+          "source_market": null,
           "source_document_sha256": "ac0b7b6a71c1b2ce7f817aa24fa04288f1a21f88101a75e81f7ed1173323afa2",
           "source_locator": [
             {
@@ -90577,19 +90746,23 @@
           "price_value": 43490.0,
           "price_basis": "oem_list_price_brutto_eur",
           "vat_status": "brutto_incl_vat",
-          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_url": null,
           "source_id": "R-INT-055:SKODA_DE_202610",
           "note": "Skoda DE Enyaq 60.",
           "source_ids": [
             "R-INT-055:SKODA_DE_202610"
           ],
-          "price_date": "2026-12-17",
+          "price_date": null,
           "source_document_sha256": "d5a01505cae41b17a65887f160cb02acfb725534b14c22a08a6d1da3694c192b",
           "source_locator": {
             "token": "43.490",
             "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
           },
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-12-17",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date",
+          "source_kind": null,
+          "source_market": null
         }
       ],
       "provenance": [
@@ -90641,7 +90814,35 @@
           "d5a01505cae41b17a65887f160cb02acfb725534b14c22a08a6d1da3694c192b"
         ],
         "value_status": "UNREVIEWED (not set by migration)"
-      }
+      },
+      "offer_attribution_review": [
+        {
+          "offer_index": 1,
+          "removed_metadata_fields": [
+            "source_url",
+            "source_kind",
+            "source_market"
+          ],
+          "reason": "AT price list row states Enyaq 60 140/190 kW at EUR 43.980 while the configuration carries 150 kW peak; variant mismatch.",
+          "documented_value": "Enyaq 60 140 kW = 43.980 EUR",
+          "status": "STAGED_FOR_REVIEW",
+          "price_observation_preserved": true,
+          "numerical_change": "none (no replacement price applied)"
+        },
+        {
+          "offer_index": 2,
+          "removed_metadata_fields": [
+            "source_url",
+            "source_kind",
+            "source_market"
+          ],
+          "reason": "DE price list row states Enyaq 60 140 kW (190 PS) at EUR 43.490 while the configuration carries 150 kW peak; variant mismatch.",
+          "documented_value": "Enyaq 60 140 kW = 43.490 EUR",
+          "status": "STAGED_FOR_REVIEW",
+          "price_observation_preserved": true,
+          "numerical_change": "none (no replacement price applied)"
+        }
+      ]
     },
     {
       "config_id": "skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
@@ -94042,13 +94243,15 @@
           "source_ids": [
             "R-INT-055:SKODA_DE_202610"
           ],
-          "price_date": "2026-12-17",
+          "price_date": null,
           "source_document_sha256": "d5a01505cae41b17a65887f160cb02acfb725534b14c22a08a6d1da3694c192b",
           "source_locator": {
             "token": "48.990",
             "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
           },
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-12-17",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         }
       ],
       "provenance": [
@@ -94485,13 +94688,15 @@
           "source_ids": [
             "R-INT-055:SKODA_DE_202610"
           ],
-          "price_date": "2026-12-17",
+          "price_date": null,
           "source_document_sha256": "d5a01505cae41b17a65887f160cb02acfb725534b14c22a08a6d1da3694c192b",
           "source_locator": {
             "token": "53.690",
             "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
           },
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_document_date": "2026-12-17",
+          "date_classification": "SOURCE_DOCUMENT_DATE (Stand/Datenstand) - not a price effective date"
         }
       ],
       "provenance": [
@@ -131900,19 +132105,20 @@
           "price_value": 60900.0,
           "price_basis": "oem_list_price_brutto_eur",
           "vat_status": "brutto_incl_vat",
-          "source_url": "https://media.smart.com/en-INT/260949-made-to-stand-out-world-premiere-of-the-smart-5-brabus/",
+          "source_url": null,
           "source_id": "R-INT-038:SMART_EUROPE_SPECS_2026",
           "note": "smart Newsroom DE: smart #5 BRABUS €60,900.",
           "source_ids": [
             "R-INT-038:SMART_EUROPE_SPECS_2026"
           ],
-          "source_kind": "OEM",
+          "source_kind": null,
           "source_document_sha256": "0806fcf9025b53225f027191953239e4f1945bc10febc593a32606bdbad1a80d",
           "source_locator": {
             "token": "60,900",
             "url": "https://media.smart.com/en-INT/260949-made-to-stand-out-world-premiere-of-the-smart-5-brabus/"
           },
-          "source_document_sha256_verified_in": "TERMINUS-B023"
+          "source_document_sha256_verified_in": "TERMINUS-B023",
+          "source_market": null
         }
       ],
       "provenance": [
@@ -131951,7 +132157,22 @@
           "0806fcf9025b53225f027191953239e4f1945bc10febc593a32606bdbad1a80d"
         ],
         "value_status": "UNREVIEWED (not set by migration)"
-      }
+      },
+      "offer_attribution_review": [
+        {
+          "offer_index": 1,
+          "removed_metadata_fields": [
+            "source_url",
+            "source_kind",
+            "source_market"
+          ],
+          "reason": "attributed document is a smart world-premiere press article without a price; no price evidence for EUR 60.900.",
+          "documented_value": "press article, no price statement",
+          "status": "STAGED_FOR_REVIEW",
+          "price_observation_preserved": true,
+          "numerical_change": "none (no replacement price applied)"
+        }
+      ]
     },
     {
       "config_id": "smart.5.premium.rwd.my2026.bev",
