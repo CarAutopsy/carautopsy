@@ -1,0 +1,38 @@
+{
+  "operation": "TERMINUS B015",
+  "manifests": {
+    "data/research/terminus_b002": {
+      "entries": 19,
+      "verified": 19,
+      "mismatches": []
+    },
+    "data/research/terminus_b010": {
+      "entries": 10,
+      "verified": 10,
+      "mismatches": []
+    },
+    "data/research/terminus_b012": {
+      "entries": 12,
+      "verified": 12,
+      "mismatches": []
+    },
+    "docs/audits/terminus-b009": {
+      "entries": 11,
+      "verified": 11,
+      "mismatches": []
+    },
+    "docs/audits/terminus-b006": {
+      "entries": 12,
+      "verified": 12,
+      "mismatches": []
+    }
+  },
+  "b002_repair": {
+    "file": "data/research/terminus_b002/SHA256SUMS",
+    "entry": "TERMINUS-B002-REPORT.md",
+    "old": "041d40d8769a260fd0cb5f2bf0a8d66529a166a00c74ae3488d3d24c2281ef83",
+    "new": "ec945c5e0c56df374996beea6f8caa82547f674b7a0d11029acb32b1fd7f2f29",
+    "history_preserved": "Report bytes unchanged; only the stale digest line was corrected to the actual content hash. No historical evidence file was modified or deleted."
+  },
+  "note": "Manifest entries are verified against exact blob bytes (LF); working-tree CRLF checkout conversion is not evidence drift."
+}

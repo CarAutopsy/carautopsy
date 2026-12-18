@@ -1,0 +1,28 @@
+{
+  "operation": "TERMINUS B015",
+  "python_unittest_ci_command": {
+    "command": "python -m unittest discover -s tests (validate-catalog.yml)",
+    "result": "Ran 1800 tests in 212.862s | OK (skipped=21)",
+    "exit_code": 0
+  },
+  "python_pytest": {
+    "command": "python -m pytest tests/ -q",
+    "result": "1 failed, 1815 passed, 43 skipped, 1490 subtests passed in 223.24s (0:03:43)",
+    "exit_code": 1,
+    "remaining_failures": [
+      "tests/test_roadworthy_readiness.py::test_adapter_accepts_renault_5_record (B016 / OpenCode 1 scope)"
+    ]
+  },
+  "web_node_test": {
+    "command": "node --test tests/ (apps/web)",
+    "tests": "94",
+    "passed": "86",
+    "failed": "8",
+    "skipped": "0",
+    "scope": "B016 / OpenCode 1"
+  },
+  "notes": [
+    "pytest collects module-level pytest-style functions (e.g. test_roadworthy_readiness.py) that unittest discover does not; hence unittest OK while pytest reports the roadworthy adapter failure.",
+    "Ford and Kia R-INT-017 failures are fixed and no longer appear in either runner."
+  ]
+}

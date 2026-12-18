@@ -1,0 +1,79 @@
+{
+  "operation": "TERMINUS B015",
+  "definition": "13 admission-bypass probes (NOT the 13 unresolved B002 commercial identities).",
+  "probes": [
+    {
+      "probe": "test_probe01",
+      "result": "PASS",
+      "source": "tests/test_ledger_admission.py::AdmissionProbesB015"
+    },
+    {
+      "probe": "test_probe02",
+      "result": "PASS",
+      "source": "tests/test_ledger_admission.py::AdmissionProbesB015"
+    },
+    {
+      "probe": "test_probe03",
+      "result": "PASS",
+      "source": "tests/test_ledger_admission.py::AdmissionProbesB015"
+    },
+    {
+      "probe": "test_probe04",
+      "result": "PASS",
+      "source": "tests/test_ledger_admission.py::AdmissionProbesB015"
+    },
+    {
+      "probe": "test_probe05",
+      "result": "PASS",
+      "source": "tests/test_ledger_admission.py::AdmissionProbesB015"
+    },
+    {
+      "probe": "test_probe06",
+      "result": "PASS",
+      "source": "tests/test_ledger_admission.py::AdmissionProbesB015"
+    },
+    {
+      "probe": "test_probe07",
+      "result": "PASS",
+      "source": "tests/test_ledger_admission.py::AdmissionProbesB015"
+    },
+    {
+      "probe": "test_probe08",
+      "result": "PASS",
+      "source": "tests/test_ledger_admission.py::AdmissionProbesB015"
+    },
+    {
+      "probe": "test_probe09",
+      "result": "PASS",
+      "source": "tests/test_ledger_admission.py::AdmissionProbesB015"
+    },
+    {
+      "probe": "test_probe10",
+      "result": "PASS",
+      "source": "tests/test_ledger_admission.py::AdmissionProbesB015"
+    },
+    {
+      "probe": "test_probe11",
+      "result": "PASS",
+      "source": "tests/test_ledger_admission.py::AdmissionProbesB015"
+    },
+    {
+      "probe": "test_probe12",
+      "result": "PASS",
+      "source": "tests/test_ledger_admission.py::AdmissionProbesB015"
+    },
+    {
+      "probe": "test_probe13",
+      "result": "PASS",
+      "source": "tests/test_ledger_admission.py::AdmissionProbesB015"
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "safeguard_defect_found_and_fixed": {
+    "bypass": "check_delta held-research enrichment branch skipped validation when identity fields (trim/model_year/powertrain) changed on a still-held row.",
+    "fix": "scripts/ledger_admission.py: require IDENTITY + model_year + powertrain unchanged before the held-enrichment continue.",
+    "regression": "AdmissionProbesB015::test_probe04_changed_identity_on_held_refused (failed before fix, passes after)."
+  },
+  "full_suite": "21 passed, 38 subtests passed (tests/test_ledger_admission.py)."
+}

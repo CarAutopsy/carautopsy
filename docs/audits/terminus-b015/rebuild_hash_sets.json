@@ -1,0 +1,73 @@
+{
+  "operation": "TERMINUS B015",
+  "environment": "Two detached worktrees at f3191626 each ran python scripts/consolidate_vehicle_inventory.py independently (exit 0). Isolated worktrees were removed after the run.",
+  "rebuild_1": {
+    "json_sha256": "acfe048802f64b56bb36a2a2e312122a2cf1f34ce8e956e60896318aa101bf3f",
+    "db_file_sha256": "48d7a73ad7c39eff451eded52a7ace73a682d0d5c300f9d404b6e25a7ad8c360",
+    "db_semantic_sha256": "de7fa24cf85afc19e2c39d355eeb090f1632bcc2b6da2f12e2c53f3b5eef102a",
+    "db_counts": {
+      "configuration_identifier_links": 0,
+      "configurations": 1353,
+      "conflicts": 73,
+      "family_gaps": 1,
+      "identifier_observations": 0,
+      "manufacturers": 54,
+      "market_observations": 1303,
+      "models": 301,
+      "quarantine_notices": 743,
+      "spec_assertions": 4845,
+      "sqlite_sequence": 4
+    },
+    "configs": 1353,
+    "ids_hash": "d9651b67252a249062acd7ab2a4fa65639332066110fafffc6df6a4cd0a950af"
+  },
+  "rebuild_2": {
+    "json_sha256": "acfe048802f64b56bb36a2a2e312122a2cf1f34ce8e956e60896318aa101bf3f",
+    "db_file_sha256": "9350c28d0dac2239fe17679e26e08acfaf98f83bf48de69ef298786e286c28ac",
+    "db_semantic_sha256": "de7fa24cf85afc19e2c39d355eeb090f1632bcc2b6da2f12e2c53f3b5eef102a",
+    "db_counts": {
+      "configuration_identifier_links": 0,
+      "configurations": 1353,
+      "conflicts": 73,
+      "family_gaps": 1,
+      "identifier_observations": 0,
+      "manufacturers": 54,
+      "market_observations": 1303,
+      "models": 301,
+      "quarantine_notices": 743,
+      "spec_assertions": 4845,
+      "sqlite_sequence": 4
+    },
+    "configs": 1353,
+    "ids_hash": "d9651b67252a249062acd7ab2a4fa65639332066110fafffc6df6a4cd0a950af"
+  },
+  "committed_candidate": {
+    "json_sha256": "acfe048802f64b56bb36a2a2e312122a2cf1f34ce8e956e60896318aa101bf3f",
+    "db_file_sha256": "8619ade740a54ec5163c6f459a13e1770e06271edb214a83d65f4b27b2018d1a",
+    "db_semantic_sha256": "de7fa24cf85afc19e2c39d355eeb090f1632bcc2b6da2f12e2c53f3b5eef102a",
+    "db_counts": {
+      "configuration_identifier_links": 0,
+      "configurations": 1353,
+      "conflicts": 73,
+      "family_gaps": 1,
+      "identifier_observations": 0,
+      "manufacturers": 54,
+      "market_observations": 1303,
+      "models": 301,
+      "quarantine_notices": 743,
+      "spec_assertions": 4845,
+      "sqlite_sequence": 4
+    },
+    "configs": 1353,
+    "ids_hash": "d9651b67252a249062acd7ab2a4fa65639332066110fafffc6df6a4cd0a950af"
+  },
+  "comparisons": {
+    "rebuild_1_vs_2_json": "EQUAL",
+    "rebuild_1_vs_committed_json": "EQUAL",
+    "rebuild_1_vs_2_sqlite_semantic": "EQUAL",
+    "rebuild_1_vs_committed_sqlite_semantic": "EQUAL",
+    "sqlite_file_bytes": "DIFFER (ingestion_runs run_id timestamp only); semantic hash excludes ingestion_runs"
+  },
+  "readiness_regeneration": "After rebuild 1, python scripts/build_r_int_009_artifacts.py and build_r_int_010_tco_suite.py exited 0; git status showed only the rebuilt carautopsy.db (timestamp), i.e. readiness matrix, near-ready queue and scenarios regenerate identical.",
+  "id_set_equality": "all 1353 original configuration IDs present in both rebuilds and the committed candidate"
+}
