@@ -1,0 +1,101 @@
+{
+  "schema_version": "carautopsy.terminus_b005.xpeng_market_isolation_research.v1",
+  "generated_at": "2026-12-17T20:44:27.257083Z",
+  "operation": "TERMINUS B005",
+  "reference_head": "65226261937d0bdfcb9a34bfc4af84efa0dec49a",
+  "finding": "Four AT offers referenced German NEXUS-301 sources. Official Austrian XPENG configurator pages confirm identical AT gross prices for all four exact trims. German evidence remains German evidence; re-attribute AT offers to official Austrian source. No production SQLite changed.",
+  "targets": 4,
+  "verified": 4,
+  "recommended_for_quarantine": 0,
+  "entries": [
+    {
+      "canonical_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+      "sqlite_at_offer_id": 1302,
+      "de_source_assertion_id": "NEXUS-301:g6-de-2026-10",
+      "existing_at_offer_eur": 51600,
+      "existing_de_offer_eur": 51600,
+      "trim": "AWD Performance",
+      "german_source_support_for_at": "NO: NEXUS-301 German source supports DE only; existing AT offer wrongly attributes AT to German source.",
+      "official_at_source": {
+        "source_id": "TERMINUS-B005-S003",
+        "url": "https://store.xpeng.com/at/configurator/NEW_G6",
+        "sha256": "2e8170309b544a188783992be31bd45e250d41a2fc98ab7e1449263822603283",
+        "retrieved_at": "2026-12-17T20:24:58Z",
+        "status": 200,
+        "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\003.bin"
+      },
+      "official_at_observed_price_eur": 51600,
+      "official_at_observed_text": "AWD Performance EUR 51.600",
+      "official_at_source_supports_value": true,
+      "status": "VERIFIED_OFFICIAL_AT_PRICE_SOURCE_REATTRIBUTION_REQUIRED",
+      "recommendation": "CORRECT: keep German NEXUS-301 offer as DE evidence; re-attribute AT offer to official XPENG Österreich configurator (store.xpeng.com/at/configurator/...); value is identical; do NOT transfer German list price by assumption; do NOT quarantine the value because official AT page proves it."
+    },
+    {
+      "canonical_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "sqlite_at_offer_id": 1303,
+      "de_source_assertion_id": "NEXUS-301:g6-de-2026-10",
+      "existing_at_offer_eur": 47600,
+      "existing_de_offer_eur": 47600,
+      "trim": "RWD Long Range",
+      "german_source_support_for_at": "NO: NEXUS-301 German source supports DE only; existing AT offer wrongly attributes AT to German source.",
+      "official_at_source": {
+        "source_id": "TERMINUS-B005-S003",
+        "url": "https://store.xpeng.com/at/configurator/NEW_G6",
+        "sha256": "2e8170309b544a188783992be31bd45e250d41a2fc98ab7e1449263822603283",
+        "retrieved_at": "2026-12-17T20:24:58Z",
+        "status": 200,
+        "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\003.bin"
+      },
+      "official_at_observed_price_eur": 47600,
+      "official_at_observed_text": "RWD Long Range EUR 47.600",
+      "official_at_source_supports_value": true,
+      "status": "VERIFIED_OFFICIAL_AT_PRICE_SOURCE_REATTRIBUTION_REQUIRED",
+      "recommendation": "CORRECT: keep German NEXUS-301 offer as DE evidence; re-attribute AT offer to official XPENG Österreich configurator (store.xpeng.com/at/configurator/...); value is identical; do NOT transfer German list price by assumption; do NOT quarantine the value because official AT page proves it."
+    },
+    {
+      "canonical_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+      "sqlite_at_offer_id": 1304,
+      "de_source_assertion_id": "NEXUS-301:g9-de-2026-10",
+      "existing_at_offer_eur": 72600,
+      "existing_de_offer_eur": 72600,
+      "trim": "AWD Performance",
+      "german_source_support_for_at": "NO: NEXUS-301 German source supports DE only; existing AT offer wrongly attributes AT to German source.",
+      "official_at_source": {
+        "source_id": "TERMINUS-B005-S004",
+        "url": "https://store.xpeng.com/at/configurator/NEW_G9",
+        "sha256": "970c31f16c1c03bc1e459bb5ca3e95306a6a0f05007ba623a4bfeb01c0644a4d",
+        "retrieved_at": "2026-12-17T20:24:59Z",
+        "status": 200,
+        "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\004.bin"
+      },
+      "official_at_observed_price_eur": 72600,
+      "official_at_observed_text": "AWD Performance EUR 72.600",
+      "official_at_source_supports_value": true,
+      "status": "VERIFIED_OFFICIAL_AT_PRICE_SOURCE_REATTRIBUTION_REQUIRED",
+      "recommendation": "CORRECT: keep German NEXUS-301 offer as DE evidence; re-attribute AT offer to official XPENG Österreich configurator (store.xpeng.com/at/configurator/...); value is identical; do NOT transfer German list price by assumption; do NOT quarantine the value because official AT page proves it."
+    },
+    {
+      "canonical_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "sqlite_at_offer_id": 1305,
+      "de_source_assertion_id": "NEXUS-301:g9-de-2026-10",
+      "existing_at_offer_eur": 63600,
+      "existing_de_offer_eur": 63600,
+      "trim": "RWD Long Range",
+      "german_source_support_for_at": "NO: NEXUS-301 German source supports DE only; existing AT offer wrongly attributes AT to German source.",
+      "official_at_source": {
+        "source_id": "TERMINUS-B005-S004",
+        "url": "https://store.xpeng.com/at/configurator/NEW_G9",
+        "sha256": "970c31f16c1c03bc1e459bb5ca3e95306a6a0f05007ba623a4bfeb01c0644a4d",
+        "retrieved_at": "2026-12-17T20:24:59Z",
+        "status": 200,
+        "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\004.bin"
+      },
+      "official_at_observed_price_eur": 63600,
+      "official_at_observed_text": "RWD Long Range EUR 63.600",
+      "official_at_source_supports_value": true,
+      "status": "VERIFIED_OFFICIAL_AT_PRICE_SOURCE_REATTRIBUTION_REQUIRED",
+      "recommendation": "CORRECT: keep German NEXUS-301 offer as DE evidence; re-attribute AT offer to official XPENG Österreich configurator (store.xpeng.com/at/configurator/...); value is identical; do NOT transfer German list price by assumption; do NOT quarantine the value because official AT page proves it."
+    }
+  ],
+  "unrelated_g9l_warning": "XPENG G9L is a separate model with no Standard trim; do not use G9L PDF to validate ordinary G9 rows."
+}

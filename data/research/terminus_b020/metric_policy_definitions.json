@@ -1,0 +1,432 @@
+{
+  "schema_version": "carautopsy.terminus_b020.metric_policy_definitions.v1",
+  "operation": "TERMINUS B020 — EVIDENCE ELIGIBILITY FORENSICS",
+  "agent": "FreeBUF",
+  "generated_at": "2026-12-18T00:00:00Z",
+  "repository": "https://github.com/CarAutopsy/carautopsy",
+  "pr_url": "https://github.com/CarAutopsy/carautopsy/pull/543",
+  "branch": "research/rosetta-europe-ii-terminus-b002",
+  "start_head": "9ac1624a30fefd095ba5f35e0c5fc98759ff2464",
+  "expected_tree": "3f5b06fc4942220d8ba8da12c730d4ecf65ea536",
+  "observed_start_head": "9ac1624a30fefd095ba5f35e0c5fc98759ff2464",
+  "observed_start_tree": "3f5b06fc4942220d8ba8da12c730d4ecf65ea536",
+  "database_reference_head": "a990f730c31264bf6a7973e3edb35d5d9eca3e8a",
+  "database_reference_tree": "a123a03c4de153318bfa0097392985972ecbec99",
+  "observed_database_reference_head": "a990f730c31264bf6a7973e3edb35d5d9eca3e8a",
+  "observed_database_reference_tree": "a123a03c4de153318bfa0097392985972ecbec99",
+  "b015_checkpoint": "f3191626ed37d245d6d1619a6ad64e4a8ce21972",
+  "b012_r1_reference": "e1cd1f82721b0269c81b75c333f95f3076d7e88f",
+  "snapshot_hashes": {
+    "a990_inventory_sha256": "2cb62af7542a27c4e78e275d647c8e910721c7cbe533ed3eb4ff4033efd6e01e",
+    "a990_tco_readiness_matrix_sha256": "b8a1b145809f5fd1d41d432c7dda3a177500a98a094b0082b057d2488c93dcdd",
+    "a990_sqlite_sha256": "8619ade740a54ec5163c6f459a13e1770e06271edb214a83d65f4b27b2018d1a",
+    "a990_reviews_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "a990_tco_holds_sha256": "6fc844b02d51481db6a72dfbf1bdc8a8b2f44bf935fce6472654e4e911a0f9b3",
+    "a990_ledger_admission_sha256": "383e3d40b4427413e59a531ca3b61d4dd2d7b05af6a81c3408c3a8bf968c0302",
+    "a990_rosetta_readiness_sha256": "2f815f99e24eea0f33aee2c3f330b58ec4b6ee017bf0b8e77c4dfe2a00917e1c",
+    "a990_build_r_int_009_artifacts_sha256": "6b668d67daee1bd487b96d8a99c2c92a8d50b573b13932878992cfad946b7463",
+    "a990_validate_tco_readiness_sha256": "38e3a200e8b647c2a9ee1880d68c6f25c519672259b740a15d4f705b00c97569",
+    "b005_archive_manifest_sha256": "797c6dd75a56eff26880c4c8fddd674686ea20ae97919df680b4eb1e69f708e6"
+  },
+  "classification_counts": {
+    "REPOSITORY_ENFORCED": 4,
+    "REPOSITORY_DOCUMENTED": 1,
+    "RESEARCHER_PROPOSED": 3,
+    "UNDEFINED": 0,
+    "CONTRADICTORY": 1
+  },
+  "named_metric_status_summary": {
+    "repository_enforced": [
+      "matrix_readiness",
+      "evidence_approval",
+      "calculation_eligibility",
+      "human_admission"
+    ],
+    "repository_documented": [
+      "commercial_availability"
+    ],
+    "researcher_proposed_with_repository_subrules": [
+      "technical_completeness",
+      "price_evidence_eligibility",
+      "statutory_evidence_eligibility"
+    ],
+    "undefined_named_aggregates": [
+      "technical_completeness (standalone)",
+      "price_evidence_eligibility (standalone)",
+      "statutory_evidence_eligibility (standalone)",
+      "evidence_approved (aggregate)",
+      "strict_calculation_ready"
+    ],
+    "contradictory": [
+      "strict_calculation_ready (B009 audit definition vs B017 composite; no repository code)"
+    ]
+  },
+  "strict_readiness_policy_status": "UNDEFINED / CONTRADICTORY (historical B009 vs B017 operationalizations; no repository-enforced policy)",
+  "notes": [
+    "Do not treat an undefined rule as a measured failure.",
+    "B017's technically_complete, price_evidence_eligible, statutory_evidence_eligible and strict_calculation_ready are researcher-proposed operationalizations, flagged where no standalone policy exists.",
+    "Repository-enforced admission sub-rules live inside ledger_admission.validate() and are binding for new M1 BEV admission, not for the matrix calculation eligibility flag."
+  ],
+  "metric_definitions": [
+    {
+      "metric": "matrix_readiness",
+      "classification": "REPOSITORY_ENFORCED",
+      "scope": "calculation eligibility matrix, not production admission",
+      "exact_function_or_specification": "build_r_int_009_artifacts.evaluate_tco_readiness() sets at_ready/de_ready; rosetta_readiness.readiness_blockers() supplies identity/quarantine/hold blockers.",
+      "locations": [
+        {
+          "file": "scripts/build_r_int_009_artifacts.py",
+          "line": 346
+        },
+        {
+          "file": "scripts/rosetta_readiness.py",
+          "line": 12
+        }
+      ],
+      "required_fields": [
+        "segment == 'European commercial' (classify_inventory_segment)",
+        "no readiness_blockers: identity_status RESOLVED_CONFIGURATION; no quarantine_notices; no tco_holds entry",
+        "positive non-promotional EUR market observation per market (_observed_eu_offer)",
+        "BEV: consumption (measured or WLTP), continuous kW, AT own weight, GVW (AT any positive; DE 0 < GVW <= 3500)",
+        "ICE/HEV/PHEV: fuel consumption, combustion power, CO2 assertion, DE displacement; AT NoVA base check"
+      ],
+      "required_provenance": [
+        "none beyond an observed non-promotional positive EUR offer and accepted value fields",
+        "price_basis, price_date, source URL, source_kind, source_market and value_status are NOT required by this metric"
+      ],
+      "market_specific_differences": [
+        "AT flag requires at_own_weight_kg and a positive GVW; DE flag requires GVW <= 3500 kg and does not require AT own weight",
+        "AT and DE each require their own observed non-promotional EUR offer"
+      ],
+      "human_approval_requirements": "None for calculation eligibility; no applicable_markets declaration and no reviews.json entry required.",
+      "missing_data_behavior": "Appends a missing field or readiness blocker; pair is not ready; no value is fabricated. NaN/missing numeric inputs fail closed.",
+      "notes": "This is the 89/89 matrix result. It does not establish production admission, price evidence admissibility, or strict calculation readiness."
+    },
+    {
+      "metric": "technical_completeness",
+      "classification": "RESEARCHER_PROPOSED",
+      "named_metric_status": "UNDEFINED",
+      "underlying_admission_contract_classification": "REPOSITORY_ENFORCED",
+      "scope": "B017 operationalized this pair metric from M1 BEV production-admission technical fields; no standalone repository pair metric exists.",
+      "exact_function_or_specification": "ledger_admission.validate() enforces M1 BEV identity, year/drive, TECH/BATTERIES physical fields, bounds, AT own weight and assertion count/provenance; technical-only subset used for B017/B020 technical_completeness.",
+      "locations": [
+        {
+          "file": "scripts/ledger_admission.py",
+          "line": 78
+        },
+        {
+          "file": "scripts/ledger_admission.py",
+          "line": 85
+        },
+        {
+          "file": "scripts/ledger_admission.py",
+          "line": 97
+        },
+        {
+          "file": "data/inventory/admission/README.md",
+          "line": 9
+        }
+      ],
+      "required_fields": [
+        "powertrain BEV and vehicle_class M1",
+        "complete commercial identity; model_year 2025..today.year+1; drive FWD/RWD/AWD/4WD",
+        "electric_peak_power_kw, electric_continuous_power_kw, curb_weight_kg, gross_vehicle_weight_kg, wltp_consumption_kwh_100km all positive",
+        "at least one positive battery_gross_kwh or battery_usable_kwh; physical ordering bounds",
+        "at_own_weight_kg positive when AT is in scope or when the field is present",
+        "exactly one matching spec_assertion and spec_provenance reference for each required technical field"
+      ],
+      "required_provenance": [
+        "one matching assertion with positive value equal to specs[field] and spec_provenance[field] == assertion.source_id",
+        "admission evidence classes also required by validate() (counted under statutory evidence eligibility)"
+      ],
+      "market_specific_differences": [
+        "AT scope requires independently supported at_own_weight_kg; DE alone does not",
+        "Non-M1-BEV technical pair policy is UNDEFINED; B020 does not measure a failure for the 1 ICE MG3 pair"
+      ],
+      "human_approval_requirements": "None for the technical subset alone; full admission validate() requires digest-bound APPROVED review.",
+      "missing_data_behavior": "Missing or non-positive field fails validate(); B020 records missing fields and assertion-count issues separately from evidence metadata.",
+      "notes": "6/89 pairs are technically complete: Tesla Model Y Juniper Long Range AWD, Long Range RWD and Performance, each in AT and DE."
+    },
+    {
+      "metric": "price_evidence_eligibility",
+      "classification": "RESEARCHER_PROPOSED",
+      "named_metric_status": "UNDEFINED",
+      "underlying_admission_contract_classification": "REPOSITORY_ENFORCED",
+      "scope": "B017/B020 operationalization maps this pair metric to the ledger admission offer gate; no standalone repository aggregate metric exists.",
+      "exact_function_or_specification": "ledger_admission.validate() offer loop (lines 126-140) and evidence() (lines 70-76); README steps 4-5. evaluate_tco_readiness only requires an observed offer, not this evidence gate.",
+      "locations": [
+        {
+          "file": "scripts/ledger_admission.py",
+          "line": 70
+        },
+        {
+          "file": "scripts/ledger_admission.py",
+          "line": 127
+        },
+        {
+          "file": "scripts/ledger_admission.py",
+          "line": 129
+        },
+        {
+          "file": "data/inventory/admission/README.md",
+          "line": 10
+        }
+      ],
+      "required_fields": [
+        "exactly one active market observation per declared market (Counter(offers.market) == Counter(sorted(applicable_markets)))",
+        "market == offer.market == source_market; currency EUR; positive price_value",
+        "price_basis == 'uvp_gross' or 'bdp_gross'",
+        "source_kind in allowed set (uvp_gross: AT {OEM}, DE {OEM, ADAC}; bdp_gross: {BDP})",
+        "source_market == market; value_status == 'VERIFIED'; direct HTTPS source_url with non-empty path, no userinfo; source_id present and consistent with source_ids",
+        "ISO day price_date in [2025, today]; valid_until not expired if present",
+        "bdp_gross requires market in review.bdp_approved",
+        "engine smoke check for the market"
+      ],
+      "required_provenance": [
+        "source_id, source_ids, source_url, source_kind, source_market, value_status VERIFIED, price_basis, price_date",
+        "source document is not hash-bound in market_observations; independent review binds the full row digest"
+      ],
+      "market_specific_differences": [
+        "AT uvp_gross accepts source_kind OEM only; DE uvp_gross accepts OEM or ADAC",
+        "BDP requires explicit bdp_approved market flag; BDP is not accepted as uvp_gross",
+        "AT+DE rows need two admissible market offers, one per market; DE-only requires no AT offer"
+      ],
+      "human_approval_requirements": "Digest-bound review with decision APPROVED, reviewer and markets matching the row; BDP additionally requires bdp_approved.",
+      "missing_data_behavior": "Any missing or invalid field fails closed; no offer or metadata is invented. Matrix readiness does not fail on these fields.",
+      "notes": "The zero result is caused by legacy schema/metadata absence (all 114 offers have null source_kind/source_market/value_status), price_basis vocabulary mismatch, and missing/month-only dates; multiple offers also independently block 25 pairs."
+    },
+    {
+      "metric": "statutory_evidence_eligibility",
+      "classification": "RESEARCHER_PROPOSED",
+      "named_metric_status": "UNDEFINED",
+      "underlying_admission_contract_classification": "REPOSITORY_ENFORCED",
+      "scope": "No standalone repository aggregate metric; B017/B020 operationalizes ledger_admission spec-evidence rules. validate_tco_readiness separately checks catalog engine readiness inputs.",
+      "exact_function_or_specification": "ledger_admission.evidence() + validate() spec_assertion loop (lines 97-123); validate_tco_readiness.validate_variant_readiness() (lines 66-203) for catalog engine input requirements.",
+      "locations": [
+        {
+          "file": "scripts/ledger_admission.py",
+          "line": 105
+        },
+        {
+          "file": "scripts/ledger_admission.py",
+          "line": 116
+        },
+        {
+          "file": "scripts/validate_tco_readiness.py",
+          "line": 66
+        },
+        {
+          "file": "data/inventory/admission/README.md",
+          "line": 9
+        }
+      ],
+      "required_fields": [
+        "technical completeness first (all required numeric fields and matching assertion count/provenance)",
+        "assertion source_url direct HTTPS; source_kind allowed (TECH: ADAC/OEM/COC; AT own weight: OEM/COC/REGISTRATION); source_market allowed (TECH: AT/DE/EU; AT own weight: AT)",
+        "value_status VERIFIED; no ESTIMATED assertion",
+        "electric_continuous_power assertion basis 30_MIN; at_own_weight assertion basis AT_EIGENGEWICHT",
+        "catalog engine input contract: powertrain M1, max_permissible_mass <=3500, own_weight, continuous power, consumption, AT offer/NoVA base when applicable (validate_tco_readiness)"
+      ],
+      "required_provenance": [
+        "source_id, source_url, source_kind, source_market, value_status VERIFIED, basis where required",
+        "one assertion per required field; spec_provenance points to assertion source_id"
+      ],
+      "market_specific_differences": [
+        "AT scope requires at_own_weight with source_market AT and basis AT_EIGENGEWICHT; DE alone does not require AT own weight",
+        "ADAC is an allowed TECH source kind; AT own weight requires OEM/COC/REGISTRATION",
+        "Catalog engine readiness validate_tco_readiness is AT-oriented (select_at_offer/nova_price_base for ICE/petrol) and is distinct from the admission spec evidence gate"
+      ],
+      "human_approval_requirements": "Digest-bound APPROVED human review; no automated approval of evidence class or basis.",
+      "missing_data_behavior": "Fails closed; missing metadata or field is not inferred. Six Germany-only rows carry ADAC source_kind/source_market and URL-in-source_id but lack source_url and value_status, so they fail admission until transformed and verified.",
+      "notes": "0/89 pairs satisfy the B017 statutory operationalization. All 317 spec assertions on the 45 pair configurations lack source_url/source_market/value_status; source_kind is a legacy class; bases are null. Six Germany-only rows are not in the 89 pairs and have a better legacy shape."
+    },
+    {
+      "metric": "evidence_approval",
+      "classification": "REPOSITORY_ENFORCED",
+      "named_metric_status": "UNDEFINED",
+      "scope": "Human review record gate is enforced per configuration; no aggregate 'evidence_approved market pairs' metric exists.",
+      "exact_function_or_specification": "ledger_admission.validate(): review.sha256 == digest(row), review.decision == 'APPROVED', reviewer present, set(review.markets) == markets; reviews.json is the record.",
+      "locations": [
+        {
+          "file": "scripts/ledger_admission.py",
+          "line": 123
+        },
+        {
+          "file": "scripts/ledger_admission.py",
+          "line": 21
+        },
+        {
+          "file": "data/inventory/admission/README.md",
+          "line": 11
+        }
+      ],
+      "required_fields": [
+        "reviews.json entry under config_id",
+        "decision APPROVED",
+        "reviewer",
+        "markets matching applicable_markets",
+        "sha256 equal to ledger_admission.digest(row)"
+      ],
+      "required_provenance": [
+        "review binds to entire JSON row; not a cryptographic signature; independent PR review protects the file"
+      ],
+      "market_specific_differences": [
+        "markets set must exactly match declared applicable_markets; BDP approval separately per market"
+      ],
+      "human_approval_requirements": "Explicit digest-bound human APPROVED decision per configuration; B020 records 0 approvals.",
+      "missing_data_behavior": "Empty reviews.json means no pair/configuration is approved; fail closed.",
+      "notes": "reviews.json is {} at a990; all 89 pairs are NOT_REVIEWED and all 112 B012/B017 owner decisions remain PENDING. No approval is recorded by B020."
+    },
+    {
+      "metric": "calculation_eligibility",
+      "classification": "REPOSITORY_ENFORCED",
+      "scope": "Matrix calculation eligibility vs draft operating-cost smoke vs publication and ownership-cost contracts.",
+      "exact_function_or_specification": "Serialized matrix: build_r_int_009_artifacts.evaluate_tco_readiness(). Catalog adapter: tco_adapter.adapt_record()/FIELD_MAP. Catalog engine readiness: validate_tco_readiness.validate_variant_readiness(). Engine: tco_engine.calculate_tco() with country adapters; publication requires CountryAdapter.assert_publishable(); ownership cost: engine/valuation/depreciation.ownership_cost().",
+      "locations": [
+        {
+          "file": "scripts/build_r_int_009_artifacts.py",
+          "line": 346
+        },
+        {
+          "file": "scripts/tco_adapter.py",
+          "line": 294
+        },
+        {
+          "file": "scripts/validate_tco_readiness.py",
+          "line": 66
+        },
+        {
+          "file": "scripts/tco_engine.py",
+          "line": 182
+        },
+        {
+          "file": "engine/valuation/depreciation.py",
+          "line": 126
+        }
+      ],
+      "required_fields": [
+        "matrix mode: evaluate_tco_readiness fields (see matrix_readiness)",
+        "operating-cost mode (adapter/engine): identity powertrain/vehicle_class; registration date (scenario allowed); max_permissible_mass; AT own_weight; electric continuous power; BEV consumption; AT/EUR offer; NoVA-exclusive purchase base only for NoVA-liable powertrains",
+        "ownership-cost mode: a valid AT/EUR calculate_tco result, matching years horizon, explicit acquisition price, one-off-tax inclusion flag and residual inputs",
+        "publication: verified tax pack status and one-off status"
+      ],
+      "required_provenance": [
+        "adapter maps field_provenance annotations; missing annotation becomes owner_decision_required; engine draft smoke permits draft packs but publication refuses them"
+      ],
+      "market_specific_differences": [
+        "AT BEV: own_weight, GVW, continuous power, consumption; NoVA-exempt so gross-only price can be calculation-ready; exactly one AT/EUR offer if present",
+        "DE BEV: M1 and 0 < max_permissible_mass <=3500; electric tax uses mass; DE country-tagged offer preferred; no AT own weight",
+        "ownership_cost() refuses any non-AT/EUR TCO result, so DE ownership-cost mode is unsupported by contract",
+        "AT and DE tax packs are draft; conditional engine smoke can run with allow_draft=True but publication is refused"
+      ],
+      "human_approval_requirements": "No human approval for conditional calculation; production publication requires verified tax packs and admission review for new BEV rows.",
+      "missing_data_behavior": "validate_variant_readiness, tco_adapter, country adapters and engine fail closed on missing/invalid inputs; adapter marks unannotated fields owner_decision_required.",
+      "notes": "The 89 matrix-ready pairs satisfy the numeric matrix contract; 88 BEV pairs have a constructible build_engine_payload smoke path; the 1 ICE pair's inventory payload path is not implemented by build_engine_payload and its non-BEV admission policy is undefined."
+    },
+    {
+      "metric": "human_admission",
+      "classification": "REPOSITORY_ENFORCED",
+      "scope": "New M1 BEV production admission gate (ledger_admission.validate + check_delta + verify_snapshot), documented in admission README.",
+      "exact_function_or_specification": "ledger_admission.validate() (all technical, evidence, offer, review and smoke checks); check_delta() duplicate/scope checks; verify_snapshot() SQLite/JSON parity; README review sequence steps 1-6.",
+      "locations": [
+        {
+          "file": "scripts/ledger_admission.py",
+          "line": 78
+        },
+        {
+          "file": "scripts/ledger_admission.py",
+          "line": 171
+        },
+        {
+          "file": "scripts/ledger_admission.py",
+          "line": 236
+        },
+        {
+          "file": "data/inventory/admission/README.md",
+          "line": 8
+        }
+      ],
+      "required_fields": [
+        "explicit applicable_markets array subset of {AT, DE} (DE alone or AT alone valid when supported)",
+        "no readiness blockers/conflicts/quarantine/evidence_flags/hidden_shell; identity_status RESOLVED_CONFIGURATION; no estimated fields/status",
+        "M1 BEV; complete identity; valid year/drive; technical fields/bounds/assertions/evidence",
+        "one active gross EUR offer per declared market with allowed basis/source/date/source reference",
+        "digest-bound APPROVED review with reviewer/markets; BDP approved flag if applicable",
+        "engine smoke check and SQLite/JSON snapshot parity"
+      ],
+      "required_provenance": [
+        "spec_assertion and offer provenance as in price/statutory gates; review binds full row digest",
+        "source document bytes are not required to be hash-bound in the row, but human reviewer checks actual documents"
+      ],
+      "market_specific_differences": [
+        "AT scope requires at_own_weight with AT_EIGENGEWICHT provenance; DE-only scope does not require AT own weight",
+        "A missing price cannot establish that the other market is unavailable; reviewer confirms market scope",
+        "DE alone is valid when supported; BDP requires explicit market approval"
+      ],
+      "human_approval_requirements": "Independent reviewer confirms documents, fields, scope and completeness; writes APPROVED review with row digest. Missing review or stale digest refuses admission.",
+      "missing_data_behavior": "Fail closed; check_delta refuses delta errors; verify_snapshot requires SQLite/JSON parity. All 89 pairs have applicable_markets null and no review; 0 admitted.",
+      "notes": "No B002 or 89-pair configuration is production-admitted."
+    },
+    {
+      "metric": "commercial_availability",
+      "classification": "REPOSITORY_DOCUMENTED",
+      "named_metric_status": "UNDEFINED",
+      "scope": "Market scope is a human-confirmed admission input; there is no automated commercial-availability metric or function.",
+      "exact_function_or_specification": "README review sequence: reviewer confirms market scope; missing price cannot establish unavailability. B010/B012 market applicability decisions record proposed owner decisions, not production policy.",
+      "locations": [
+        {
+          "file": "data/inventory/admission/README.md",
+          "line": 8
+        },
+        {
+          "file": "data/inventory/admission/README.md",
+          "line": 8
+        }
+      ],
+      "required_fields": [
+        "market-specific availability evidence for each applicable_markets inclusion/exclusion",
+        "market scope must be supported by research/evidence; AT non-offer claims require archived official evidence or importer statement",
+        "human reviewer confirms the scope"
+      ],
+      "required_provenance": [
+        "official/manufacturer/importer source for non-offer or scope; B012 decisions include archived source path/hash where available; no statutory date requirement defined for non-offer statements"
+      ],
+      "market_specific_differences": [
+        "DE-only scope is valid if supported; AT own weight is then not required",
+        "AT non-offer claims must not substitute missing AT price alone; archived official evidence or importer statement is needed"
+      ],
+      "human_approval_requirements": "Owner policy decision and independent admission reviewer confirm market scope; owner approval alone does not admit a vehicle or create missing DE evidence.",
+      "missing_data_behavior": "If market scope is not declared/supported, applicable_markets stays absent and admission fails closed. No inferred non-availability from a missing offer.",
+      "notes": "Six Germany-only candidates have archived AT non-offer evidence pending owner approval (B012). Three conditional non-offer request groups are not necessary if that archived non-availability is accepted by the owner, subject to reviewer confirmation."
+    },
+    {
+      "metric": "strict_calculation_ready",
+      "classification": "CONTRADICTORY",
+      "named_metric_status": "UNDEFINED",
+      "scope": "No repository-enforced definition. B009 audit document and B017 conservative composite define the term differently.",
+      "exact_function_or_specification": "No function/spec in repository code. B009 readiness_set_differences.json says strict = non-promotional price evidence + verified source + human approval + engine smoke test; B017 strict_ready = matrix_ready + technical_completeness + price_evidence_eligible + statutory_supported + no holds (flagged UNDEFINED_POLICY).",
+      "locations": [
+        {
+          "file": "docs/audits/terminus-b009/readiness_set_differences.json",
+          "line": 2
+        },
+        {
+          "file": "data/research/terminus_b017/matrix_89_pair_assessment.json",
+          "line": 39
+        }
+      ],
+      "required_fields": [
+        "UNDEFINED: no repository-enforced field list"
+      ],
+      "required_provenance": [
+        "UNDEFINED"
+      ],
+      "market_specific_differences": [
+        "UNDEFINED"
+      ],
+      "human_approval_requirements": "B009 definition includes human approval; B017 composite does not. Conflict is unresolved.",
+      "missing_data_behavior": "Not measurable as a repository policy. B020 reports B017's composite count and the policy gap separately; it does not treat undefined policy as a measured failure.",
+      "notes": "0/89 under B017 composite; B009 historical claim 8 is not reproducible under current repository policy. Strict readiness policy status: UNDEFINED / CONTRADICTORY historical definitions."
+    }
+  ]
+}

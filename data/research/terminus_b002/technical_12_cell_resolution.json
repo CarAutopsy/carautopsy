@@ -1,0 +1,858 @@
+{
+  "schema_version": "carautopsy.terminus_b005.technical_12_cell_resolution.v1",
+  "generated_at": "2026-12-17T20:44:27.257083Z",
+  "operation": "TERMINUS B005",
+  "reference_artifact": {
+    "url": "https://github.com/CarAutopsy/carautopsy/blob/65226261937d0bdfcb9a34bfc4af84efa0dec49a/docs/audits/terminus-b001/technical_discrepancies.json",
+    "commit": "65226261937d0bdfcb9a34bfc4af84efa0dec49a"
+  },
+  "totals": {
+    "targeted": 12,
+    "resolved_variant_specific": 4,
+    "unresolved": 8,
+    "canonical_rows_quarantined": 1
+  },
+  "tesla_status_summary": "8 Tesla cells unresolved (SOURCE_BLOCKED); official pages HTTP 403; candidates not accepted.",
+  "xpeng_g9l_identity_finding": {
+    "finding": "Existing canonical ID xpeng.g9l.standard.rwd.my2026.bev is not a valid single European commercial identity. Official Austrian G9L price/spec PDF proves Europe offers three variants: Long Range Ultra 7-seat RWD, Performance Ultra 6-seat AWD, Performance Ultra 7-seat AWD. No Standard trim exists. Existing row conflates RWD and AWD specifications.",
+    "evidence": {
+      "source_id": "TERMINUS-B005-S005",
+      "url": "https://d21buns5ku92am.cloudfront.net/70170/documents/65443-1796813412-Technische%20Daten%20%26%20Preisliste_XPENG%20G9L-5408db.pdf?download=1",
+      "sha256": "18624cfe41f1241b12745763e51245bd2ae60242e0874142806b2e8ae38ea2c7",
+      "retrieved_at": "2026-12-17T20:24:59Z",
+      "status": 200,
+      "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\005.bin"
+    },
+    "source_page": "Technische Daten & Preisliste_XPENG G9L, table columns Performance Ultra 6-seat / Long Range Ultra 7-seat / Performance Ultra 7-seat",
+    "recommendation": "QUARANTINE existing canonical row; split into exact official variants before admission; do not substitute ordinary G9 specifications.",
+    "variants": [
+      {
+        "variant": "Long Range Ultra (7 seats, RWD)",
+        "price_eur_gross": 74600,
+        "electric_peak_power_kw": 270,
+        "electric_continuous_power_kw": 110,
+        "wltp_consumption_kwh_100km": 21.1,
+        "at_own_weight_without_ahk_kg": 2700,
+        "at_own_weight_with_ahk_kg": 2725,
+        "gross_vehicle_weight_kg": 3300
+      },
+      {
+        "variant": "Performance Ultra (6 seats, AWD)",
+        "price_eur_gross": 85600,
+        "electric_peak_power_kw": 430,
+        "electric_continuous_power_kw": 160,
+        "wltp_consumption_kwh_100km": 22.5,
+        "at_own_weight_without_ahk_kg": 2760,
+        "at_own_weight_with_ahk_kg": 2785,
+        "gross_vehicle_weight_kg": 3360
+      },
+      {
+        "variant": "Performance Ultra (7 seats, AWD)",
+        "price_eur_gross": 79600,
+        "electric_peak_power_kw": 430,
+        "electric_continuous_power_kw": 160,
+        "wltp_consumption_kwh_100km": 22.5,
+        "at_own_weight_without_ahk_kg": 2800,
+        "at_own_weight_with_ahk_kg": 2825,
+        "gross_vehicle_weight_kg": 3400
+      }
+    ]
+  },
+  "cells": [
+    {
+      "canonical_id": "tesla.model-3.highland.standard-rwd.bev",
+      "field": "specs.at_own_weight_kg",
+      "candidate_value": 1772,
+      "unit": "kg",
+      "current_record_status": "RESOLVED_CONFIGURATION in OpenCode reference 6522626; candidate from B001 technical_discrepancies.json",
+      "resolution_status": "UNRESOLVED",
+      "disposition": "SOURCE_BLOCKED",
+      "reason": "Official Tesla AT/DE pages returned HTTP 403 for every attempted URL; snippets and third-party values are not accepted as verified bytes; no official CoC/Zulassungsbescheinigung available. Candidate remains unverified.",
+      "official_source_attempts": [
+        {
+          "source_id": "TERMINUS-B005-S008",
+          "url": "https://www.tesla.com/de_AT/model3",
+          "sha256": "d341e2bfe6ef96b5f3899aab17384a4c01f7f380ab9275528bf9347246bb1d90",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S009",
+          "url": "https://www.tesla.com/en_gb/support/power-consumption",
+          "sha256": "9d065c1617c24c0e4401e9602d7ef8159b61fe9512dc0fc976f9fd02a4d31b59",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S021",
+          "url": "https://www.tesla.com/de_at/model3",
+          "sha256": "5ff19541f4b5a7ee5b06095235ead4cd2c915a1af87d1c1c5e908bf710d8cda4",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S022",
+          "url": "https://www.tesla.com/de_DE/model3",
+          "sha256": "11f3373e55dd0cba8c1909662168e1785627655d729a7ce2725e70d67d70c384",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S023",
+          "url": "https://www.tesla.com/de_at/support/power-consumption",
+          "sha256": "a25ed6baf4014f4ab4e5f43cc535de40e5f0c8af6f2cedca4a78f500ae5a5b6d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S024",
+          "url": "https://www.tesla.com/de_DE/support/power-consumption",
+          "sha256": "79624fcd1372d22497a3bb1f0a8cf99bd4944df2b6566c554e0741c4c114581d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S041",
+          "url": "https://www.tesla.com/de_at/support/maximum-30-minute-power-values",
+          "sha256": "bba7dda3a8f76df8fd3934794829e242cb740b0ea9f9f892ad999a22881de5c1",
+          "retrieved_at": "2026-12-17T20:30:50Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        }
+      ],
+      "note": "Candidate AT own weight unverified"
+    },
+    {
+      "canonical_id": "tesla.model-3.highland.standard-rwd.bev",
+      "field": "specs.gross_vehicle_weight_kg",
+      "candidate_value": 2199,
+      "unit": "kg",
+      "current_record_status": "RESOLVED_CONFIGURATION in OpenCode reference 6522626; candidate from B001 technical_discrepancies.json",
+      "resolution_status": "UNRESOLVED",
+      "disposition": "SOURCE_BLOCKED",
+      "reason": "Official Tesla AT/DE pages returned HTTP 403 for every attempted URL; snippets and third-party values are not accepted as verified bytes; no official CoC/Zulassungsbescheinigung available. Candidate remains unverified.",
+      "official_source_attempts": [
+        {
+          "source_id": "TERMINUS-B005-S008",
+          "url": "https://www.tesla.com/de_AT/model3",
+          "sha256": "d341e2bfe6ef96b5f3899aab17384a4c01f7f380ab9275528bf9347246bb1d90",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S009",
+          "url": "https://www.tesla.com/en_gb/support/power-consumption",
+          "sha256": "9d065c1617c24c0e4401e9602d7ef8159b61fe9512dc0fc976f9fd02a4d31b59",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S021",
+          "url": "https://www.tesla.com/de_at/model3",
+          "sha256": "5ff19541f4b5a7ee5b06095235ead4cd2c915a1af87d1c1c5e908bf710d8cda4",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S022",
+          "url": "https://www.tesla.com/de_DE/model3",
+          "sha256": "11f3373e55dd0cba8c1909662168e1785627655d729a7ce2725e70d67d70c384",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S023",
+          "url": "https://www.tesla.com/de_at/support/power-consumption",
+          "sha256": "a25ed6baf4014f4ab4e5f43cc535de40e5f0c8af6f2cedca4a78f500ae5a5b6d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S024",
+          "url": "https://www.tesla.com/de_DE/support/power-consumption",
+          "sha256": "79624fcd1372d22497a3bb1f0a8cf99bd4944df2b6566c554e0741c4c114581d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S041",
+          "url": "https://www.tesla.com/de_at/support/maximum-30-minute-power-values",
+          "sha256": "bba7dda3a8f76df8fd3934794829e242cb740b0ea9f9f892ad999a22881de5c1",
+          "retrieved_at": "2026-12-17T20:30:50Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        }
+      ],
+      "note": "Candidate gross weight unverified"
+    },
+    {
+      "canonical_id": "tesla.model-3.highland.long-range-rwd.bev",
+      "field": "specs.wltp_consumption_kwh_100km",
+      "candidate_value": 13.6,
+      "unit": "kWh/100km",
+      "current_record_status": "RESOLVED_CONFIGURATION in OpenCode reference 6522626; candidate from B001 technical_discrepancies.json",
+      "resolution_status": "UNRESOLVED",
+      "disposition": "SOURCE_BLOCKED",
+      "reason": "Official Tesla AT/DE pages returned HTTP 403 for every attempted URL; snippets and third-party values are not accepted as verified bytes; no official CoC/Zulassungsbescheinigung available. Candidate remains unverified.",
+      "official_source_attempts": [
+        {
+          "source_id": "TERMINUS-B005-S008",
+          "url": "https://www.tesla.com/de_AT/model3",
+          "sha256": "d341e2bfe6ef96b5f3899aab17384a4c01f7f380ab9275528bf9347246bb1d90",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S009",
+          "url": "https://www.tesla.com/en_gb/support/power-consumption",
+          "sha256": "9d065c1617c24c0e4401e9602d7ef8159b61fe9512dc0fc976f9fd02a4d31b59",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S021",
+          "url": "https://www.tesla.com/de_at/model3",
+          "sha256": "5ff19541f4b5a7ee5b06095235ead4cd2c915a1af87d1c1c5e908bf710d8cda4",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S022",
+          "url": "https://www.tesla.com/de_DE/model3",
+          "sha256": "11f3373e55dd0cba8c1909662168e1785627655d729a7ce2725e70d67d70c384",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S023",
+          "url": "https://www.tesla.com/de_at/support/power-consumption",
+          "sha256": "a25ed6baf4014f4ab4e5f43cc535de40e5f0c8af6f2cedca4a78f500ae5a5b6d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S024",
+          "url": "https://www.tesla.com/de_DE/support/power-consumption",
+          "sha256": "79624fcd1372d22497a3bb1f0a8cf99bd4944df2b6566c554e0741c4c114581d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S041",
+          "url": "https://www.tesla.com/de_at/support/maximum-30-minute-power-values",
+          "sha256": "bba7dda3a8f76df8fd3934794829e242cb740b0ea9f9f892ad999a22881de5c1",
+          "retrieved_at": "2026-12-17T20:30:50Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        }
+      ],
+      "note": "Candidate WLTP unverified"
+    },
+    {
+      "canonical_id": "tesla.model-3.highland.long-range-rwd.bev",
+      "field": "specs.at_own_weight_kg",
+      "candidate_value": 1747,
+      "unit": "kg",
+      "current_record_status": "RESOLVED_CONFIGURATION in OpenCode reference 6522626; candidate from B001 technical_discrepancies.json",
+      "resolution_status": "UNRESOLVED",
+      "disposition": "SOURCE_BLOCKED",
+      "reason": "Official Tesla AT/DE pages returned HTTP 403 for every attempted URL; snippets and third-party values are not accepted as verified bytes; no official CoC/Zulassungsbescheinigung available. Candidate remains unverified.",
+      "official_source_attempts": [
+        {
+          "source_id": "TERMINUS-B005-S008",
+          "url": "https://www.tesla.com/de_AT/model3",
+          "sha256": "d341e2bfe6ef96b5f3899aab17384a4c01f7f380ab9275528bf9347246bb1d90",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S009",
+          "url": "https://www.tesla.com/en_gb/support/power-consumption",
+          "sha256": "9d065c1617c24c0e4401e9602d7ef8159b61fe9512dc0fc976f9fd02a4d31b59",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S021",
+          "url": "https://www.tesla.com/de_at/model3",
+          "sha256": "5ff19541f4b5a7ee5b06095235ead4cd2c915a1af87d1c1c5e908bf710d8cda4",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S022",
+          "url": "https://www.tesla.com/de_DE/model3",
+          "sha256": "11f3373e55dd0cba8c1909662168e1785627655d729a7ce2725e70d67d70c384",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S023",
+          "url": "https://www.tesla.com/de_at/support/power-consumption",
+          "sha256": "a25ed6baf4014f4ab4e5f43cc535de40e5f0c8af6f2cedca4a78f500ae5a5b6d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S024",
+          "url": "https://www.tesla.com/de_DE/support/power-consumption",
+          "sha256": "79624fcd1372d22497a3bb1f0a8cf99bd4944df2b6566c554e0741c4c114581d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S041",
+          "url": "https://www.tesla.com/de_at/support/maximum-30-minute-power-values",
+          "sha256": "bba7dda3a8f76df8fd3934794829e242cb740b0ea9f9f892ad999a22881de5c1",
+          "retrieved_at": "2026-12-17T20:30:50Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        }
+      ],
+      "note": "Candidate AT own weight unverified"
+    },
+    {
+      "canonical_id": "tesla.model-3.highland.long-range-rwd.bev",
+      "field": "specs.gross_vehicle_weight_kg",
+      "candidate_value": 2149,
+      "unit": "kg",
+      "current_record_status": "RESOLVED_CONFIGURATION in OpenCode reference 6522626; candidate from B001 technical_discrepancies.json",
+      "resolution_status": "UNRESOLVED",
+      "disposition": "SOURCE_BLOCKED",
+      "reason": "Official Tesla AT/DE pages returned HTTP 403 for every attempted URL; snippets and third-party values are not accepted as verified bytes; no official CoC/Zulassungsbescheinigung available. Candidate remains unverified.",
+      "official_source_attempts": [
+        {
+          "source_id": "TERMINUS-B005-S008",
+          "url": "https://www.tesla.com/de_AT/model3",
+          "sha256": "d341e2bfe6ef96b5f3899aab17384a4c01f7f380ab9275528bf9347246bb1d90",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S009",
+          "url": "https://www.tesla.com/en_gb/support/power-consumption",
+          "sha256": "9d065c1617c24c0e4401e9602d7ef8159b61fe9512dc0fc976f9fd02a4d31b59",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S021",
+          "url": "https://www.tesla.com/de_at/model3",
+          "sha256": "5ff19541f4b5a7ee5b06095235ead4cd2c915a1af87d1c1c5e908bf710d8cda4",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S022",
+          "url": "https://www.tesla.com/de_DE/model3",
+          "sha256": "11f3373e55dd0cba8c1909662168e1785627655d729a7ce2725e70d67d70c384",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S023",
+          "url": "https://www.tesla.com/de_at/support/power-consumption",
+          "sha256": "a25ed6baf4014f4ab4e5f43cc535de40e5f0c8af6f2cedca4a78f500ae5a5b6d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S024",
+          "url": "https://www.tesla.com/de_DE/support/power-consumption",
+          "sha256": "79624fcd1372d22497a3bb1f0a8cf99bd4944df2b6566c554e0741c4c114581d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S041",
+          "url": "https://www.tesla.com/de_at/support/maximum-30-minute-power-values",
+          "sha256": "bba7dda3a8f76df8fd3934794829e242cb740b0ea9f9f892ad999a22881de5c1",
+          "retrieved_at": "2026-12-17T20:30:50Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        }
+      ],
+      "note": "Candidate gross weight unverified"
+    },
+    {
+      "canonical_id": "tesla.model-3.highland.performance.bev",
+      "field": "specs.wltp_consumption_kwh_100km",
+      "candidate_value": 16.5,
+      "unit": "kWh/100km",
+      "current_record_status": "RESOLVED_CONFIGURATION in OpenCode reference 6522626; candidate from B001 technical_discrepancies.json",
+      "resolution_status": "UNRESOLVED",
+      "disposition": "SOURCE_BLOCKED",
+      "reason": "Official Tesla AT/DE pages returned HTTP 403 for every attempted URL; snippets and third-party values are not accepted as verified bytes; no official CoC/Zulassungsbescheinigung available. Candidate remains unverified.",
+      "official_source_attempts": [
+        {
+          "source_id": "TERMINUS-B005-S008",
+          "url": "https://www.tesla.com/de_AT/model3",
+          "sha256": "d341e2bfe6ef96b5f3899aab17384a4c01f7f380ab9275528bf9347246bb1d90",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S009",
+          "url": "https://www.tesla.com/en_gb/support/power-consumption",
+          "sha256": "9d065c1617c24c0e4401e9602d7ef8159b61fe9512dc0fc976f9fd02a4d31b59",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S021",
+          "url": "https://www.tesla.com/de_at/model3",
+          "sha256": "5ff19541f4b5a7ee5b06095235ead4cd2c915a1af87d1c1c5e908bf710d8cda4",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S022",
+          "url": "https://www.tesla.com/de_DE/model3",
+          "sha256": "11f3373e55dd0cba8c1909662168e1785627655d729a7ce2725e70d67d70c384",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S023",
+          "url": "https://www.tesla.com/de_at/support/power-consumption",
+          "sha256": "a25ed6baf4014f4ab4e5f43cc535de40e5f0c8af6f2cedca4a78f500ae5a5b6d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S024",
+          "url": "https://www.tesla.com/de_DE/support/power-consumption",
+          "sha256": "79624fcd1372d22497a3bb1f0a8cf99bd4944df2b6566c554e0741c4c114581d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S041",
+          "url": "https://www.tesla.com/de_at/support/maximum-30-minute-power-values",
+          "sha256": "bba7dda3a8f76df8fd3934794829e242cb740b0ea9f9f892ad999a22881de5c1",
+          "retrieved_at": "2026-12-17T20:30:50Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        }
+      ],
+      "note": "Candidate WLTP unverified"
+    },
+    {
+      "canonical_id": "tesla.model-3.highland.performance.bev",
+      "field": "specs.at_own_weight_kg",
+      "candidate_value": 1860,
+      "unit": "kg",
+      "current_record_status": "RESOLVED_CONFIGURATION in OpenCode reference 6522626; candidate from B001 technical_discrepancies.json",
+      "resolution_status": "UNRESOLVED",
+      "disposition": "SOURCE_BLOCKED",
+      "reason": "Official Tesla AT/DE pages returned HTTP 403 for every attempted URL; snippets and third-party values are not accepted as verified bytes; no official CoC/Zulassungsbescheinigung available. Candidate remains unverified.",
+      "official_source_attempts": [
+        {
+          "source_id": "TERMINUS-B005-S008",
+          "url": "https://www.tesla.com/de_AT/model3",
+          "sha256": "d341e2bfe6ef96b5f3899aab17384a4c01f7f380ab9275528bf9347246bb1d90",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S009",
+          "url": "https://www.tesla.com/en_gb/support/power-consumption",
+          "sha256": "9d065c1617c24c0e4401e9602d7ef8159b61fe9512dc0fc976f9fd02a4d31b59",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S021",
+          "url": "https://www.tesla.com/de_at/model3",
+          "sha256": "5ff19541f4b5a7ee5b06095235ead4cd2c915a1af87d1c1c5e908bf710d8cda4",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S022",
+          "url": "https://www.tesla.com/de_DE/model3",
+          "sha256": "11f3373e55dd0cba8c1909662168e1785627655d729a7ce2725e70d67d70c384",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S023",
+          "url": "https://www.tesla.com/de_at/support/power-consumption",
+          "sha256": "a25ed6baf4014f4ab4e5f43cc535de40e5f0c8af6f2cedca4a78f500ae5a5b6d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S024",
+          "url": "https://www.tesla.com/de_DE/support/power-consumption",
+          "sha256": "79624fcd1372d22497a3bb1f0a8cf99bd4944df2b6566c554e0741c4c114581d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S041",
+          "url": "https://www.tesla.com/de_at/support/maximum-30-minute-power-values",
+          "sha256": "bba7dda3a8f76df8fd3934794829e242cb740b0ea9f9f892ad999a22881de5c1",
+          "retrieved_at": "2026-12-17T20:30:50Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        }
+      ],
+      "note": "Candidate AT own weight unverified"
+    },
+    {
+      "canonical_id": "tesla.model-3.highland.performance.bev",
+      "field": "specs.gross_vehicle_weight_kg",
+      "candidate_value": 2232,
+      "unit": "kg",
+      "current_record_status": "RESOLVED_CONFIGURATION in OpenCode reference 6522626; candidate from B001 technical_discrepancies.json",
+      "resolution_status": "UNRESOLVED",
+      "disposition": "SOURCE_BLOCKED",
+      "reason": "Official Tesla AT/DE pages returned HTTP 403 for every attempted URL; snippets and third-party values are not accepted as verified bytes; no official CoC/Zulassungsbescheinigung available. Candidate remains unverified.",
+      "official_source_attempts": [
+        {
+          "source_id": "TERMINUS-B005-S008",
+          "url": "https://www.tesla.com/de_AT/model3",
+          "sha256": "d341e2bfe6ef96b5f3899aab17384a4c01f7f380ab9275528bf9347246bb1d90",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S009",
+          "url": "https://www.tesla.com/en_gb/support/power-consumption",
+          "sha256": "9d065c1617c24c0e4401e9602d7ef8159b61fe9512dc0fc976f9fd02a4d31b59",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S021",
+          "url": "https://www.tesla.com/de_at/model3",
+          "sha256": "5ff19541f4b5a7ee5b06095235ead4cd2c915a1af87d1c1c5e908bf710d8cda4",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S022",
+          "url": "https://www.tesla.com/de_DE/model3",
+          "sha256": "11f3373e55dd0cba8c1909662168e1785627655d729a7ce2725e70d67d70c384",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S023",
+          "url": "https://www.tesla.com/de_at/support/power-consumption",
+          "sha256": "a25ed6baf4014f4ab4e5f43cc535de40e5f0c8af6f2cedca4a78f500ae5a5b6d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S024",
+          "url": "https://www.tesla.com/de_DE/support/power-consumption",
+          "sha256": "79624fcd1372d22497a3bb1f0a8cf99bd4944df2b6566c554e0741c4c114581d",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S041",
+          "url": "https://www.tesla.com/de_at/support/maximum-30-minute-power-values",
+          "sha256": "bba7dda3a8f76df8fd3934794829e242cb740b0ea9f9f892ad999a22881de5c1",
+          "retrieved_at": "2026-12-17T20:30:50Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        }
+      ],
+      "note": "Candidate gross weight unverified"
+    },
+    {
+      "canonical_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "field": "electric_continuous_power_kw",
+      "candidate_value": 160,
+      "unit": "kW",
+      "resolution_status": "RESOLVED_VARIANT_SPECIFIC",
+      "disposition": "QUARANTINE_IDENTITY_SPLIT_REQUIRED",
+      "resolved_values_by_official_variant": [
+        {
+          "variant": "Long Range Ultra (7 seats, RWD)",
+          "price_eur_gross": 74600,
+          "electric_peak_power_kw": 270,
+          "electric_continuous_power_kw": 110,
+          "wltp_consumption_kwh_100km": 21.1,
+          "at_own_weight_without_ahk_kg": 2700,
+          "at_own_weight_with_ahk_kg": 2725,
+          "gross_vehicle_weight_kg": 3300
+        },
+        {
+          "variant": "Performance Ultra (6 seats, AWD)",
+          "price_eur_gross": 85600,
+          "electric_peak_power_kw": 430,
+          "electric_continuous_power_kw": 160,
+          "wltp_consumption_kwh_100km": 22.5,
+          "at_own_weight_without_ahk_kg": 2760,
+          "at_own_weight_with_ahk_kg": 2785,
+          "gross_vehicle_weight_kg": 3360
+        },
+        {
+          "variant": "Performance Ultra (7 seats, AWD)",
+          "price_eur_gross": 79600,
+          "electric_peak_power_kw": 430,
+          "electric_continuous_power_kw": 160,
+          "wltp_consumption_kwh_100km": 22.5,
+          "at_own_weight_without_ahk_kg": 2800,
+          "at_own_weight_with_ahk_kg": 2825,
+          "gross_vehicle_weight_kg": 3400
+        }
+      ],
+      "reason": "Official G9L PDF: 160 kW (Front 50 + Heck 110) for both Performance Ultra AWD variants; RWD Long Range Ultra is 110 kW. Candidate 160 is NOT valid for RWD; existing canonical ID says standard.rwd and is quarantined.",
+      "note": "160 kW applies only to AWD Performance Ultra.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S005",
+          "url": "https://d21buns5ku92am.cloudfront.net/70170/documents/65443-1796813412-Technische%20Daten%20%26%20Preisliste_XPENG%20G9L-5408db.pdf?download=1",
+          "sha256": "18624cfe41f1241b12745763e51245bd2ae60242e0874142806b2e8ae38ea2c7",
+          "retrieved_at": "2026-12-17T20:24:59Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\005.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S000",
+          "url": "https://www.xpeng.com/at/model/G9L",
+          "sha256": "876538cfc6dc6143351000c36168b86271f531e634c02e9719cb471de3a9ed0d",
+          "retrieved_at": "2026-12-17T20:24:56Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\000.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "field": "wltp_consumption_kwh_100km",
+      "candidate_value": {
+        "sqlite": 22.5,
+        "json": 21.1
+      },
+      "unit": "kWh/100km",
+      "resolution_status": "RESOLVED_VARIANT_SPECIFIC",
+      "disposition": "QUARANTINE_IDENTITY_SPLIT_REQUIRED",
+      "resolved_values_by_official_variant": [
+        {
+          "variant": "Long Range Ultra (7 seats, RWD)",
+          "price_eur_gross": 74600,
+          "electric_peak_power_kw": 270,
+          "electric_continuous_power_kw": 110,
+          "wltp_consumption_kwh_100km": 21.1,
+          "at_own_weight_without_ahk_kg": 2700,
+          "at_own_weight_with_ahk_kg": 2725,
+          "gross_vehicle_weight_kg": 3300
+        },
+        {
+          "variant": "Performance Ultra (6 seats, AWD)",
+          "price_eur_gross": 85600,
+          "electric_peak_power_kw": 430,
+          "electric_continuous_power_kw": 160,
+          "wltp_consumption_kwh_100km": 22.5,
+          "at_own_weight_without_ahk_kg": 2760,
+          "at_own_weight_with_ahk_kg": 2785,
+          "gross_vehicle_weight_kg": 3360
+        },
+        {
+          "variant": "Performance Ultra (7 seats, AWD)",
+          "price_eur_gross": 79600,
+          "electric_peak_power_kw": 430,
+          "electric_continuous_power_kw": 160,
+          "wltp_consumption_kwh_100km": 22.5,
+          "at_own_weight_without_ahk_kg": 2800,
+          "at_own_weight_with_ahk_kg": 2825,
+          "gross_vehicle_weight_kg": 3400
+        }
+      ],
+      "reason": "Official G9L PDF: RWD Long Range Ultra = 21.1 kWh/100km; AWD Performance Ultra = 22.5 kWh/100km. SQLite 22.5 matches AWD, JSON 21.1 matches RWD. Existing assertion 4233 with 22.5 and NEXUS-301 provenance is wrong for a RWD row and has wrong source provenance.",
+      "note": "Split: RWD Long Range -> 21.1; AWD Performance -> 22.5.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S005",
+          "url": "https://d21buns5ku92am.cloudfront.net/70170/documents/65443-1796813412-Technische%20Daten%20%26%20Preisliste_XPENG%20G9L-5408db.pdf?download=1",
+          "sha256": "18624cfe41f1241b12745763e51245bd2ae60242e0874142806b2e8ae38ea2c7",
+          "retrieved_at": "2026-12-17T20:24:59Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\005.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S000",
+          "url": "https://www.xpeng.com/at/model/G9L",
+          "sha256": "876538cfc6dc6143351000c36168b86271f531e634c02e9719cb471de3a9ed0d",
+          "retrieved_at": "2026-12-17T20:24:56Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\000.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "field": "at_own_weight_kg",
+      "candidate_value": 2725,
+      "unit": "kg",
+      "resolution_status": "RESOLVED_VARIANT_SPECIFIC",
+      "disposition": "QUARANTINE_IDENTITY_SPLIT_REQUIRED",
+      "resolved_values_by_official_variant": [
+        {
+          "variant": "Long Range Ultra (7 seats, RWD)",
+          "price_eur_gross": 74600,
+          "electric_peak_power_kw": 270,
+          "electric_continuous_power_kw": 110,
+          "wltp_consumption_kwh_100km": 21.1,
+          "at_own_weight_without_ahk_kg": 2700,
+          "at_own_weight_with_ahk_kg": 2725,
+          "gross_vehicle_weight_kg": 3300
+        },
+        {
+          "variant": "Performance Ultra (6 seats, AWD)",
+          "price_eur_gross": 85600,
+          "electric_peak_power_kw": 430,
+          "electric_continuous_power_kw": 160,
+          "wltp_consumption_kwh_100km": 22.5,
+          "at_own_weight_without_ahk_kg": 2760,
+          "at_own_weight_with_ahk_kg": 2785,
+          "gross_vehicle_weight_kg": 3360
+        },
+        {
+          "variant": "Performance Ultra (7 seats, AWD)",
+          "price_eur_gross": 79600,
+          "electric_peak_power_kw": 430,
+          "electric_continuous_power_kw": 160,
+          "wltp_consumption_kwh_100km": 22.5,
+          "at_own_weight_without_ahk_kg": 2800,
+          "at_own_weight_with_ahk_kg": 2825,
+          "gross_vehicle_weight_kg": 3400
+        }
+      ],
+      "reason": "Official G9L PDF: Long Range Ultra RWD 2700 kg without AHK / 2725 kg with AHK; Performance Ultra 6-seat 2760/2785; 7-seat 2800/2825. Candidate 2725 exact only for RWD Long Range with AHK; not a universal value. This is an OEM Leergewicht field, not Austrian statutory Eigengewicht; keep AT own weight unresolved.",
+      "note": "Variant/AHK-specific only.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S005",
+          "url": "https://d21buns5ku92am.cloudfront.net/70170/documents/65443-1796813412-Technische%20Daten%20%26%20Preisliste_XPENG%20G9L-5408db.pdf?download=1",
+          "sha256": "18624cfe41f1241b12745763e51245bd2ae60242e0874142806b2e8ae38ea2c7",
+          "retrieved_at": "2026-12-17T20:24:59Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\005.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S000",
+          "url": "https://www.xpeng.com/at/model/G9L",
+          "sha256": "876538cfc6dc6143351000c36168b86271f531e634c02e9719cb471de3a9ed0d",
+          "retrieved_at": "2026-12-17T20:24:56Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\000.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "field": "gross_vehicle_weight_kg",
+      "candidate_value": 3400,
+      "unit": "kg",
+      "resolution_status": "RESOLVED_VARIANT_SPECIFIC",
+      "disposition": "QUARANTINE_IDENTITY_SPLIT_REQUIRED",
+      "resolved_values_by_official_variant": [
+        {
+          "variant": "Long Range Ultra (7 seats, RWD)",
+          "price_eur_gross": 74600,
+          "electric_peak_power_kw": 270,
+          "electric_continuous_power_kw": 110,
+          "wltp_consumption_kwh_100km": 21.1,
+          "at_own_weight_without_ahk_kg": 2700,
+          "at_own_weight_with_ahk_kg": 2725,
+          "gross_vehicle_weight_kg": 3300
+        },
+        {
+          "variant": "Performance Ultra (6 seats, AWD)",
+          "price_eur_gross": 85600,
+          "electric_peak_power_kw": 430,
+          "electric_continuous_power_kw": 160,
+          "wltp_consumption_kwh_100km": 22.5,
+          "at_own_weight_without_ahk_kg": 2760,
+          "at_own_weight_with_ahk_kg": 2785,
+          "gross_vehicle_weight_kg": 3360
+        },
+        {
+          "variant": "Performance Ultra (7 seats, AWD)",
+          "price_eur_gross": 79600,
+          "electric_peak_power_kw": 430,
+          "electric_continuous_power_kw": 160,
+          "wltp_consumption_kwh_100km": 22.5,
+          "at_own_weight_without_ahk_kg": 2800,
+          "at_own_weight_with_ahk_kg": 2825,
+          "gross_vehicle_weight_kg": 3400
+        }
+      ],
+      "reason": "Official G9L PDF: RWD Long Range 3300 kg; AWD Performance 6-seat 3360 kg; AWD Performance 7-seat 3400 kg. Candidate 3400 exact only for 7-seat AWD Performance Ultra.",
+      "note": "Variant-specific only.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S005",
+          "url": "https://d21buns5ku92am.cloudfront.net/70170/documents/65443-1796813412-Technische%20Daten%20%26%20Preisliste_XPENG%20G9L-5408db.pdf?download=1",
+          "sha256": "18624cfe41f1241b12745763e51245bd2ae60242e0874142806b2e8ae38ea2c7",
+          "retrieved_at": "2026-12-17T20:24:59Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\005.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S000",
+          "url": "https://www.xpeng.com/at/model/G9L",
+          "sha256": "876538cfc6dc6143351000c36168b86271f531e634c02e9719cb471de3a9ed0d",
+          "retrieved_at": "2026-12-17T20:24:56Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\000.bin"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+ "schema_version": "carautopsy.terminus_b002.duplicate_candidate_register.v1",
+ "generated_at": "2026-12-17T19:55:00Z",
+ "source": "scripts/ledger_admission.py --base 2595b9a1d5943ec7c194ea7401a2fc610f6eb6d7",
+ "counts": {
+  "candidates": 3,
+  "confirmed_duplicates": 2,
+  "confirmed_distinct": 1,
+  "insufficient_evidence": 0
+ },
+ "policy": "Recommendation only: preserve existing canonical IDs; do not delete or reassign IDs. Existing smart.5.brabus.awd.my2026.bev is an additional semantic duplicate outside the admission rule output (addendum, not counted in the 3).",
+ "candidates": [
+  {
+   "candidate_canonical_id": "smart.5.pro.rwd.bev",
+   "existing_canonical_id": "smart.5.pro.rwd.my2026.bev",
+   "conclusion": "CONFIRMED_DUPLICATE",
+   "recommended_action": "Preserve existing smart.5.pro.rwd.my2026.bev; map B002 candidate to it; do not add candidate as new configuration.",
+   "identity_fingerprint": {
+    "manufacturer": "smart",
+    "model": "#5 (HY11)",
+    "generation": null,
+    "body_style": "SUV",
+    "model_year": 2026,
+    "market": "DE / AT",
+    "trim": "Pro",
+    "battery": "76 kWh gross / 74.4 kWh usable LFP",
+    "power": "250 kW peak / 78 kW continuous",
+    "drivetrain": "RWD",
+    "homologation": "HSN 2320 / AAG"
+   },
+   "evidence": "ADAC page idx 028: window 04/25-08/26, 76/74.4 kWh, 250/78, 2200 kg EU mass, HSN 2320/AAG; official DE launch 28.04.2025 EUR 45,900 (idx 105); official AT launch 08.05.2025 EUR 49,000 (idx 103/104). Existing canonical row carries the same MY2026 Pro fingerprint. Price conflict on existing canonical remains held.",
+   "supporting_evidence": [
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339567/",
+     "sha256": "efca39a1ad6291d78dbb9dd0b4df07e8ee55ec71d2080f8544ffa2dab019340f",
+     "retrieved_at": "2026-12-17T19:43:07Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-DE/260877-mit-spannung-erwartet-smart-5-startet-in-deutschland-und-eroffnet-ein-neues-segment-fur-die-marke",
+     "sha256": "c170ef5098eddc9fc87940ed4984efcdd1131287f193b7a5b526e8e8a32bc7c0",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spanung-erwartet",
+     "sha256": "637bdfc1e7365cccf42a26640817f405dd4f699cee5a9f02074588da78663c80",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spannung-erwartet",
+     "sha256": "cc6bd471ec9c865ef2ed2bcea01a8eac0c9f13402f3c7eb032798aeb55d6acd5",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "candidate_canonical_id": "smart.5.pro-plus.rwd.bev",
+   "existing_canonical_id": "smart.5.pro.rwd.my2026.bev (admission collision); compared also with smart.5.pro.rwd.bev",
+   "conclusion": "CONFIRMED_DISTINCT",
+   "recommended_action": "Keep candidate canonical ID as distinct Pro+ configuration; do not merge with Pro. Fix duplicate-key normalization (stripping + masks Pro+ as Pro) in a future admission-rule change owned by OpenCode; do not change rules in this research PR.",
+   "identity_fingerprint": {
+    "manufacturer": "smart",
+    "model": "#5 (HY11)",
+    "generation": null,
+    "body_style": "SUV",
+    "model_year": 2026,
+    "market": "DE / AT",
+    "trim": "Pro+",
+    "battery": "100 kWh gross / 94 kWh usable NCM",
+    "power": "267 kW peak / 85 kW continuous",
+    "drivetrain": "RWD",
+    "homologation": "HSN 2320 / AAH"
+   },
+   "distinguishing_attributes": [
+    "Battery gross/usable 100/94 kWh NCM vs 76/74.4 kWh LFP",
+    "Peak power 267 kW vs 250 kW",
+    "Continuous power 85 kW vs 78 kW",
+    "Homologation HSN 2320/AAH vs 2320/AAG",
+    "800 V architecture vs 400 V class"
+   ],
+   "evidence": "ADAC idx 030: Pro+ 51,400, 100/94, 267/85, 2260 kg, HSN 2320/AAH; official smart DE Line Overview 12.08.2026 idx 106: Pro+ 51,400; AT launch idx 103/104 Pro+ 54,000.",
+   "supporting_evidence": [
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339567/",
+     "sha256": "efca39a1ad6291d78dbb9dd0b4df07e8ee55ec71d2080f8544ffa2dab019340f",
+     "retrieved_at": "2026-12-17T19:43:07Z",
+     "status": 200
+    },
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339568/",
+     "sha256": "791ba0b5a4648c63ca00442d131ac52ec7446f525c1ccc7371f580fafcf9237e",
+     "retrieved_at": "2026-12-17T19:43:10Z",
+     "status": 200
+    },
+    {
+     "url": "https://d21buns5ku92am.cloudfront.net/70298/documents/63734-1787066815-5141%20smart%20%235%20Line%20Overview-DE-dbedac.pdf?download=1",
+     "sha256": "aa1b70e37837686563eecdb63513571b1ffa5eb3595a9245534ea2c9900760c5",
+     "retrieved_at": "2026-12-17T19:48:57Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-DE/260877-mit-spannung-erwartet-smart-5-startet-in-deutschland-und-eroffnet-ein-neues-segment-fur-die-marke",
+     "sha256": "c170ef5098eddc9fc87940ed4984efcdd1131287f193b7a5b526e8e8a32bc7c0",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spanung-erwartet",
+     "sha256": "637bdfc1e7365cccf42a26640817f405dd4f699cee5a9f02074588da78663c80",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spannung-erwartet",
+     "sha256": "cc6bd471ec9c865ef2ed2bcea01a8eac0c9f13402f3c7eb032798aeb55d6acd5",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "candidate_canonical_id": "smart.5.premium.rwd.bev",
+   "existing_canonical_id": "smart.5.premium.rwd.my2026.bev",
+   "conclusion": "CONFIRMED_DUPLICATE",
+   "recommended_action": "Preserve existing smart.5.premium.rwd.my2026.bev; map B002 candidate to it; do not add candidate as new configuration.",
+   "identity_fingerprint": {
+    "manufacturer": "smart",
+    "model": "#5 (HY11)",
+    "generation": null,
+    "body_style": "SUV",
+    "model_year": 2026,
+    "market": "DE / AT",
+    "trim": "Premium",
+    "battery": "100 kWh gross / 94 kWh usable NCM",
+    "power": "267 kW peak / 85 kW continuous",
+    "drivetrain": "RWD",
+    "homologation": "HSN 2320 / AAH"
+   },
+   "evidence": "ADAC idx 032: Premium 55,900, 100/94, 267/85, 2260 kg, HSN 2320/AAH; official smart DE Line Overview 12.08.2026 Premium 55,900; official DE launch 28.04.2025 Premium 55,400; AT launch 08.05.2025 58,500. Existing canonical row matches fingerprint; dated price evidence needed.",
+   "supporting_evidence": [
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339569/",
+     "sha256": "d4d1f2a6352b4381103a735ad0d71d43095f6d075309ba74ce0d649ee7c9dffc",
+     "retrieved_at": "2026-12-17T19:43:12Z",
+     "status": 200
+    },
+    {
+     "url": "https://d21buns5ku92am.cloudfront.net/70298/documents/63734-1787066815-5141%20smart%20%235%20Line%20Overview-DE-dbedac.pdf?download=1",
+     "sha256": "aa1b70e37837686563eecdb63513571b1ffa5eb3595a9245534ea2c9900760c5",
+     "retrieved_at": "2026-12-17T19:48:57Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-DE/260877-mit-spannung-erwartet-smart-5-startet-in-deutschland-und-eroffnet-ein-neues-segment-fur-die-marke",
+     "sha256": "c170ef5098eddc9fc87940ed4984efcdd1131287f193b7a5b526e8e8a32bc7c0",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spanung-erwartet",
+     "sha256": "637bdfc1e7365cccf42a26640817f405dd4f699cee5a9f02074588da78663c80",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spannung-erwartet",
+     "sha256": "cc6bd471ec9c865ef2ed2bcea01a8eac0c9f13402f3c7eb032798aeb55d6acd5",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    }
+   ]
+  }
+ ],
+ "addendum": [
+  {
+   "candidate_canonical_id": "smart.5.brabus.awd.bev",
+   "existing_canonical_id": "smart.5.brabus.awd.my2026.bev",
+   "conclusion": "CONFIRMED_DUPLICATE",
+   "recommended_action": "Preserve existing smart.5.brabus.awd.my2026.bev; map candidate to it. Not emitted by admission duplicate key because variant strings differ (Brabus AWD vs BRABUS).",
+   "identity_fingerprint": {
+    "manufacturer": "smart",
+    "model": "#5 (HY11)",
+    "model_year": 2026,
+    "trim": "BRABUS",
+    "battery": "100/94 kWh",
+    "power": "475/140 kW",
+    "drivetrain": "AWD",
+    "homologation": "HSN 2320/AAF"
+   },
+   "supporting_evidence": [
+    {
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339897/",
+     "sha256": "4d2ad3db1c71036221511dece12dfc050fb77bc83e7f7572600505489c06459d",
+     "retrieved_at": "2026-12-17T19:43:12Z",
+     "status": 200
+    },
+    {
+     "url": "https://d21buns5ku92am.cloudfront.net/70298/documents/63734-1787066815-5141%20smart%20%235%20Line%20Overview-DE-dbedac.pdf?download=1",
+     "sha256": "aa1b70e37837686563eecdb63513571b1ffa5eb3595a9245534ea2c9900760c5",
+     "retrieved_at": "2026-12-17T19:48:57Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-DE/260877-mit-spannung-erwartet-smart-5-startet-in-deutschland-und-eroffnet-ein-neues-segment-fur-die-marke",
+     "sha256": "c170ef5098eddc9fc87940ed4984efcdd1131287f193b7a5b526e8e8a32bc7c0",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spanung-erwartet",
+     "sha256": "637bdfc1e7365cccf42a26640817f405dd4f699cee5a9f02074588da78663c80",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    },
+    {
+     "url": "https://media.smart.com/de-AT-AT/261264-mit-spannung-erwartet",
+     "sha256": "cc6bd471ec9c865ef2ed2bcea01a8eac0c9f13402f3c7eb032798aeb55d6acd5",
+     "retrieved_at": "2026-12-17T19:48:56Z",
+     "status": 200
+    }
+   ]
+  }
+ ]
+}

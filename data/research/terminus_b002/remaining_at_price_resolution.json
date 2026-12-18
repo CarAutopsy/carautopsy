@@ -1,0 +1,864 @@
+{
+  "schema_version": "carautopsy.terminus_b005.remaining_at_price_resolution.v1",
+  "generated_at": "2026-12-17T20:44:27.257083Z",
+  "operation": "TERMINUS B005",
+  "targets": 30,
+  "counts": {
+    "VERIFIED_OFFICIAL_AT_PRICE": 5,
+    "VERIFIED_APPROVED_BDP": 0,
+    "NOT_OFFERED_IN_AT": 6,
+    "ANNOUNCED_NOT_PRICED": 0,
+    "IDENTITY_UNRESOLVED": 14,
+    "SOURCE_BLOCKED": 5,
+    "PRICE_UNAVAILABLE": 0
+  },
+  "deduplication_note": "Toyota Urban Cruiser Teamplayer EUR 38,990 was already verified in B002 at_price_evidence_register; retained as verified/deduplicated, not double-counted as new retrieval.",
+  "entries": [
+    {
+      "canonical_id": "zeekr.7x.long-range.rwd.bev",
+      "model": "7X",
+      "trim": "Long Range",
+      "market": "AT",
+      "status": "VERIFIED_OFFICIAL_AT_PRICE",
+      "verified_official_at_price_eur": 57990,
+      "candidate_eur": null,
+      "effective_date": "2026-11-30",
+      "reason": "Official Zeekr Austria price list Stand 30.11.2026 / Dezember 2026 lists exact trim; gross incl. 20% USt. Exact battery/power match: Core 75 kWh/310 kW; Long Range 100 kWh/310 kW; Privilege AWD 100 kWh/475 kW.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S025",
+          "url": "https://cmsimages.carusseldwt.com/cms/downloads/PROD/AT/Zeekr/ZRAT_0000/a1260d07-f448-44b2-b2ee-8433d5262ab7/D_260194_Zeekr_Preislisten%207X_2_1.pdf",
+          "sha256": "acdeaca1e63a80dba2f16b9047d25c0dfa958661f53ee6f5b28d3a103624100d",
+          "retrieved_at": "2026-12-17T20:27:47Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\025.bin"
+        }
+      ],
+      "disposition": "VERIFIED_OFFICIAL_AT_PRICE"
+    },
+    {
+      "canonical_id": "zeekr.7x.core.rwd.bev",
+      "model": "7X",
+      "trim": "Core",
+      "market": "AT",
+      "status": "VERIFIED_OFFICIAL_AT_PRICE",
+      "verified_official_at_price_eur": 54990,
+      "candidate_eur": null,
+      "effective_date": "2026-11-30",
+      "reason": "Official Zeekr Austria price list Stand 30.11.2026 / Dezember 2026 lists exact trim; gross incl. 20% USt. Exact battery/power match: Core 75 kWh/310 kW; Long Range 100 kWh/310 kW; Privilege AWD 100 kWh/475 kW.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S025",
+          "url": "https://cmsimages.carusseldwt.com/cms/downloads/PROD/AT/Zeekr/ZRAT_0000/a1260d07-f448-44b2-b2ee-8433d5262ab7/D_260194_Zeekr_Preislisten%207X_2_1.pdf",
+          "sha256": "acdeaca1e63a80dba2f16b9047d25c0dfa958661f53ee6f5b28d3a103624100d",
+          "retrieved_at": "2026-12-17T20:27:47Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\025.bin"
+        }
+      ],
+      "disposition": "VERIFIED_OFFICIAL_AT_PRICE"
+    },
+    {
+      "canonical_id": "zeekr.7x.privilege.awd.bev",
+      "model": "7X",
+      "trim": "Privilege AWD",
+      "market": "AT",
+      "status": "VERIFIED_OFFICIAL_AT_PRICE",
+      "verified_official_at_price_eur": 64990,
+      "candidate_eur": null,
+      "effective_date": "2026-11-30",
+      "reason": "Official Zeekr Austria price list Stand 30.11.2026 / Dezember 2026 lists exact trim; gross incl. 20% USt. Exact battery/power match: Core 75 kWh/310 kW; Long Range 100 kWh/310 kW; Privilege AWD 100 kWh/475 kW.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S025",
+          "url": "https://cmsimages.carusseldwt.com/cms/downloads/PROD/AT/Zeekr/ZRAT_0000/a1260d07-f448-44b2-b2ee-8433d5262ab7/D_260194_Zeekr_Preislisten%207X_2_1.pdf",
+          "sha256": "acdeaca1e63a80dba2f16b9047d25c0dfa958661f53ee6f5b28d3a103624100d",
+          "retrieved_at": "2026-12-17T20:27:47Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\025.bin"
+        }
+      ],
+      "disposition": "VERIFIED_OFFICIAL_AT_PRICE"
+    },
+    {
+      "canonical_id": "lucid.gravity.grand-touring.awd.bev",
+      "model": "Gravity",
+      "trim": "Grand Touring AWD",
+      "market": "AT",
+      "status": "NOT_OFFERED_IN_AT",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": null,
+      "effective_date": null,
+      "reason": "Official Lucid de-de market pages list Germany/Switzerland only and contain no Austria market/offer; no Austrian market availability established. Austrian price is not a missing price for a non-offered model.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S036",
+          "url": "https://www.lucidmotors.com/de-de/gravity",
+          "sha256": "e71605cb4580a11befa54bfcf2c3ca049a86ab903bab70a9bdcd1f3857d65eb2",
+          "retrieved_at": "2026-12-17T20:28:36Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\036.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S042",
+          "url": "https://lucidmotors.com/de-de",
+          "sha256": "7eb2e807eb8accc61509109d664da213233ff01bacc120241c4300b5a54969cc",
+          "retrieved_at": "2026-12-17T20:30:51Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\042.bin"
+        }
+      ],
+      "disposition": "NOT_OFFERED_IN_AT"
+    },
+    {
+      "canonical_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+      "model": "ES90",
+      "trim": "Single Motor Extended Range Plus",
+      "market": "AT",
+      "status": "IDENTITY_UNRESOLVED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": 74190,
+      "effective_date": null,
+      "reason": "Official Volvo AT pages returned HTTP 403; Denzel-hosted MY27 price list (retrieved 2026-12-17) shows MY27 lineup Plus Single ER 74,190 / Ultra Single ER 81,190 / Plus Twin Motor 79,290 / Ultra Twin Motor 86,290, single 245 kW / twin 335 kW and no 500 kW Performance Plus. B002 rows are MY2026 with different trim naming/power (Performance Plus 500 kW); exact variant/model-year identity unresolved. Candidate values are not accepted.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S028",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/volvo-es90_preisliste-my27.pdf",
+          "sha256": "617a4b907c0f9093aabfbf92fe0413420a903ed75cdd92af866b04006eed0e84",
+          "retrieved_at": "2026-12-17T20:27:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\028.bin"
+        }
+      ],
+      "disposition": "IDENTITY_UNRESOLVED"
+    },
+    {
+      "canonical_id": "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+      "model": "ES90",
+      "trim": "Single Motor Extended Range Ultra",
+      "market": "AT",
+      "status": "IDENTITY_UNRESOLVED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": 81190,
+      "effective_date": null,
+      "reason": "Official Volvo AT pages returned HTTP 403; Denzel-hosted MY27 price list (retrieved 2026-12-17) shows MY27 lineup Plus Single ER 74,190 / Ultra Single ER 81,190 / Plus Twin Motor 79,290 / Ultra Twin Motor 86,290, single 245 kW / twin 335 kW and no 500 kW Performance Plus. B002 rows are MY2026 with different trim naming/power (Performance Plus 500 kW); exact variant/model-year identity unresolved. Candidate values are not accepted.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S028",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/volvo-es90_preisliste-my27.pdf",
+          "sha256": "617a4b907c0f9093aabfbf92fe0413420a903ed75cdd92af866b04006eed0e84",
+          "retrieved_at": "2026-12-17T20:27:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\028.bin"
+        }
+      ],
+      "disposition": "IDENTITY_UNRESOLVED"
+    },
+    {
+      "canonical_id": "volvo.es90.twin-motor-performance.plus.awd.bev",
+      "model": "ES90",
+      "trim": "Twin Motor Performance Plus AWD",
+      "market": "AT",
+      "status": "IDENTITY_UNRESOLVED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": null,
+      "effective_date": null,
+      "reason": "Official Volvo AT pages returned HTTP 403; Denzel-hosted MY27 price list (retrieved 2026-12-17) shows MY27 lineup Plus Single ER 74,190 / Ultra Single ER 81,190 / Plus Twin Motor 79,290 / Ultra Twin Motor 86,290, single 245 kW / twin 335 kW and no 500 kW Performance Plus. B002 rows are MY2026 with different trim naming/power (Performance Plus 500 kW); exact variant/model-year identity unresolved. Candidate values are not accepted.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S028",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/volvo-es90_preisliste-my27.pdf",
+          "sha256": "617a4b907c0f9093aabfbf92fe0413420a903ed75cdd92af866b04006eed0e84",
+          "retrieved_at": "2026-12-17T20:27:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\028.bin"
+        }
+      ],
+      "disposition": "IDENTITY_UNRESOLVED"
+    },
+    {
+      "canonical_id": "volvo.es90.twin-motor.ultra.awd.bev",
+      "model": "ES90",
+      "trim": "Twin Motor Ultra AWD",
+      "market": "AT",
+      "status": "IDENTITY_UNRESOLVED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": 86290,
+      "effective_date": null,
+      "reason": "Official Volvo AT pages returned HTTP 403; Denzel-hosted MY27 price list (retrieved 2026-12-17) shows MY27 lineup Plus Single ER 74,190 / Ultra Single ER 81,190 / Plus Twin Motor 79,290 / Ultra Twin Motor 86,290, single 245 kW / twin 335 kW and no 500 kW Performance Plus. B002 rows are MY2026 with different trim naming/power (Performance Plus 500 kW); exact variant/model-year identity unresolved. Candidate values are not accepted.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S028",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/volvo-es90_preisliste-my27.pdf",
+          "sha256": "617a4b907c0f9093aabfbf92fe0413420a903ed75cdd92af866b04006eed0e84",
+          "retrieved_at": "2026-12-17T20:27:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\028.bin"
+        }
+      ],
+      "disposition": "IDENTITY_UNRESOLVED"
+    },
+    {
+      "canonical_id": "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+      "model": "Grande Panda Electric",
+      "trim": "52.8 kWh Pop",
+      "market": "AT",
+      "status": "IDENTITY_UNRESOLVED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": null,
+      "effective_date": null,
+      "reason": "Official fiat.at returned HTTP 403 and direct PDF timed out; Denzel-hosted Austrian price lists (Datenstand 01.07.2026 and 01.12.2026) show electric Pop only as 44 kWh with 43.8 kWh net (EUR 24,500 Jul / 26,400 Dec gross), Icon 26,000/27,900, La Prima 29,000/30,900; 54 kWh gross variants exist as Icon/La Prima but no 52.8 kWh Pop. B002 52.8 kWh Pop does not match an Austrian commercial variant.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S039",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/fiat-grande-panda_preisliste_07-2026.pdf",
+          "sha256": "1ba6da643e6b32fbb59e49c8b511d029922ae47d7bfffbcb08f0404c1c37fe9b",
+          "retrieved_at": "2026-12-17T20:30:50Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\039.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S040",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/preisliste_fiat_grande_panda_2026-12-01.pdf",
+          "sha256": "973a2c57cd9375879c854651d6fd17660c7c63a3733e88a103e32d1ed750b492",
+          "retrieved_at": "2026-12-17T20:30:50Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\040.bin"
+        }
+      ],
+      "disposition": "IDENTITY_UNRESOLVED"
+    },
+    {
+      "canonical_id": "renault.r4-e-tech.52-kwh.advance.bev",
+      "model": "R4 E-Tech",
+      "trim": "52 kWh Advance",
+      "market": "AT",
+      "status": "NOT_OFFERED_IN_AT",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": null,
+      "effective_date": null,
+      "reason": "B002 identity is a German ADAC Advance trim; official Renault Austria R4 E-Tech price list lineup uses Evolution/Techno/Iconic (Iconic plein sud verified at EUR 38,590); Advance is not in the Austrian lineup.",
+      "evidence": [],
+      "disposition": "NOT_OFFERED_IN_AT"
+    },
+    {
+      "canonical_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
+      "model": "e Vitara",
+      "trim": "49 kWh Club",
+      "market": "AT",
+      "status": "IDENTITY_UNRESOLVED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": null,
+      "effective_date": null,
+      "reason": "B002 trims Club / Comfort+ / Comfort ALLGRIP-e are German ADAC trims; existing Austrian Suzuki e Vitara lineup uses clear / shine / flash trims; exact AT trim mapping and model-year identity require resolution before an AT price can be attached.",
+      "evidence": [],
+      "disposition": "IDENTITY_UNRESOLVED"
+    },
+    {
+      "canonical_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+      "model": "e Vitara",
+      "trim": "61 kWh Comfort+",
+      "market": "AT",
+      "status": "IDENTITY_UNRESOLVED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": null,
+      "effective_date": null,
+      "reason": "B002 trims Club / Comfort+ / Comfort ALLGRIP-e are German ADAC trims; existing Austrian Suzuki e Vitara lineup uses clear / shine / flash trims; exact AT trim mapping and model-year identity require resolution before an AT price can be attached.",
+      "evidence": [],
+      "disposition": "IDENTITY_UNRESOLVED"
+    },
+    {
+      "canonical_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+      "model": "e Vitara",
+      "trim": "61 kWh Comfort ALLGRIP-e",
+      "market": "AT",
+      "status": "IDENTITY_UNRESOLVED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": null,
+      "effective_date": null,
+      "reason": "B002 trims Club / Comfort+ / Comfort ALLGRIP-e are German ADAC trims; existing Austrian Suzuki e Vitara lineup uses clear / shine / flash trims; exact AT trim mapping and model-year identity require resolution before an AT price can be attached.",
+      "evidence": [],
+      "disposition": "IDENTITY_UNRESOLVED"
+    },
+    {
+      "canonical_id": "smart.5.pro.rwd.bev",
+      "model": "#5",
+      "trim": "Pro",
+      "market": "AT",
+      "status": "SOURCE_BLOCKED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": 44600,
+      "effective_date": null,
+      "reason": "Official smart AT static model/specification pages do not expose a current gross Austrian list price (JS shell/product data); launch release is historical; Pappas authorized dealer page (Stand 07/2026) lists current gross prices Pro 44,600 / Pro+ 49,600 / Premium 54,100 / BRABUS 59,600 but is not OEM/importer price list. Official OEM AT current price remains source-blocked; candidate is research-only.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S010",
+          "url": "https://www.pappas.at/modelle/pkw/smart/hashtag-five",
+          "sha256": "e1ec982bef2e5f31340e959097c50573c24b7d93d705833027723a03591d5c00",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\010.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S011",
+          "url": "https://at.smart.com/de/models/hashtag-five/",
+          "sha256": "1f9a91db1e479944961024d9498c9d312e433e891e03ae72c529755873648b74",
+          "retrieved_at": "2026-12-17T20:25:01Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\011.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S012",
+          "url": "https://at.smart.com/de/models/hashtag-five/specifications",
+          "sha256": "9220f9e9cf70b8a6dde6aec0e8798124d2806c849c308ebe2e7b37a43ccde7fe",
+          "retrieved_at": "2026-12-17T20:25:01Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\012.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S014",
+          "url": "https://media.smart.com/de-AT-AT/261264-mit-spannung-erwartet",
+          "sha256": "45368129a933fa6264d47d36bb53006124c595e22afe23fddf10a5223f373351",
+          "retrieved_at": "2026-12-17T20:25:03Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\014.bin"
+        }
+      ],
+      "disposition": "SOURCE_BLOCKED_CURRENT_DEALER_CANDIDATE_ONLY"
+    },
+    {
+      "canonical_id": "smart.5.pro-plus.rwd.bev",
+      "model": "#5",
+      "trim": "Pro+",
+      "market": "AT",
+      "status": "SOURCE_BLOCKED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": 49600,
+      "effective_date": null,
+      "reason": "Official smart AT static model/specification pages do not expose a current gross Austrian list price (JS shell/product data); launch release is historical; Pappas authorized dealer page (Stand 07/2026) lists current gross prices Pro 44,600 / Pro+ 49,600 / Premium 54,100 / BRABUS 59,600 but is not OEM/importer price list. Official OEM AT current price remains source-blocked; candidate is research-only.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S010",
+          "url": "https://www.pappas.at/modelle/pkw/smart/hashtag-five",
+          "sha256": "e1ec982bef2e5f31340e959097c50573c24b7d93d705833027723a03591d5c00",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\010.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S011",
+          "url": "https://at.smart.com/de/models/hashtag-five/",
+          "sha256": "1f9a91db1e479944961024d9498c9d312e433e891e03ae72c529755873648b74",
+          "retrieved_at": "2026-12-17T20:25:01Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\011.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S012",
+          "url": "https://at.smart.com/de/models/hashtag-five/specifications",
+          "sha256": "9220f9e9cf70b8a6dde6aec0e8798124d2806c849c308ebe2e7b37a43ccde7fe",
+          "retrieved_at": "2026-12-17T20:25:01Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\012.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S014",
+          "url": "https://media.smart.com/de-AT-AT/261264-mit-spannung-erwartet",
+          "sha256": "45368129a933fa6264d47d36bb53006124c595e22afe23fddf10a5223f373351",
+          "retrieved_at": "2026-12-17T20:25:03Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\014.bin"
+        }
+      ],
+      "disposition": "SOURCE_BLOCKED_CURRENT_DEALER_CANDIDATE_ONLY"
+    },
+    {
+      "canonical_id": "smart.5.pro-plus-black-collection.rwd.bev",
+      "model": "#5",
+      "trim": "Pro+ Black Collection",
+      "market": "AT",
+      "status": "IDENTITY_UNRESOLVED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": null,
+      "effective_date": null,
+      "reason": "No Austrian current price or lineup listing for Pro+ Black Collection found; official smart AT specifications page lists Pro+, Pro+ Black Collection, Premium, Premium AWD, BRABUS but AT dealer price page lists Pro/Pro+/Premium/Pulse/BRABUS; identity and AT availability unresolved.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S010",
+          "url": "https://www.pappas.at/modelle/pkw/smart/hashtag-five",
+          "sha256": "e1ec982bef2e5f31340e959097c50573c24b7d93d705833027723a03591d5c00",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\010.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S012",
+          "url": "https://at.smart.com/de/models/hashtag-five/specifications",
+          "sha256": "9220f9e9cf70b8a6dde6aec0e8798124d2806c849c308ebe2e7b37a43ccde7fe",
+          "retrieved_at": "2026-12-17T20:25:01Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\012.bin"
+        }
+      ],
+      "disposition": "IDENTITY_UNRESOLVED"
+    },
+    {
+      "canonical_id": "smart.5.premium.rwd.bev",
+      "model": "#5",
+      "trim": "Premium",
+      "market": "AT",
+      "status": "SOURCE_BLOCKED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": 54100,
+      "effective_date": null,
+      "reason": "Official smart AT static model/specification pages do not expose a current gross Austrian list price (JS shell/product data); launch release is historical; Pappas authorized dealer page (Stand 07/2026) lists current gross prices Pro 44,600 / Pro+ 49,600 / Premium 54,100 / BRABUS 59,600 but is not OEM/importer price list. Official OEM AT current price remains source-blocked; candidate is research-only.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S010",
+          "url": "https://www.pappas.at/modelle/pkw/smart/hashtag-five",
+          "sha256": "e1ec982bef2e5f31340e959097c50573c24b7d93d705833027723a03591d5c00",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\010.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S011",
+          "url": "https://at.smart.com/de/models/hashtag-five/",
+          "sha256": "1f9a91db1e479944961024d9498c9d312e433e891e03ae72c529755873648b74",
+          "retrieved_at": "2026-12-17T20:25:01Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\011.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S012",
+          "url": "https://at.smart.com/de/models/hashtag-five/specifications",
+          "sha256": "9220f9e9cf70b8a6dde6aec0e8798124d2806c849c308ebe2e7b37a43ccde7fe",
+          "retrieved_at": "2026-12-17T20:25:01Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\012.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S014",
+          "url": "https://media.smart.com/de-AT-AT/261264-mit-spannung-erwartet",
+          "sha256": "45368129a933fa6264d47d36bb53006124c595e22afe23fddf10a5223f373351",
+          "retrieved_at": "2026-12-17T20:25:03Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\014.bin"
+        }
+      ],
+      "disposition": "SOURCE_BLOCKED_CURRENT_DEALER_CANDIDATE_ONLY"
+    },
+    {
+      "canonical_id": "smart.5.premium-awd.awd.bev",
+      "model": "#5",
+      "trim": "Premium AWD",
+      "market": "AT",
+      "status": "IDENTITY_UNRESOLVED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": null,
+      "effective_date": null,
+      "reason": "Austrian dealer current lineup lists Premium as 267 kW RWD and Pulse 432 kW AWD, BRABUS 475 kW; no Premium AWD 432 kW trim shown; official AT specifications page lists Premium AWD but AT price/lineup mapping unresolved.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S010",
+          "url": "https://www.pappas.at/modelle/pkw/smart/hashtag-five",
+          "sha256": "e1ec982bef2e5f31340e959097c50573c24b7d93d705833027723a03591d5c00",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\010.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S012",
+          "url": "https://at.smart.com/de/models/hashtag-five/specifications",
+          "sha256": "9220f9e9cf70b8a6dde6aec0e8798124d2806c849c308ebe2e7b37a43ccde7fe",
+          "retrieved_at": "2026-12-17T20:25:01Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\012.bin"
+        }
+      ],
+      "disposition": "IDENTITY_UNRESOLVED"
+    },
+    {
+      "canonical_id": "smart.5.brabus.awd.bev",
+      "model": "#5",
+      "trim": "Brabus AWD",
+      "market": "AT",
+      "status": "SOURCE_BLOCKED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": 59600,
+      "effective_date": null,
+      "reason": "Official smart AT static model/specification pages do not expose a current gross Austrian list price (JS shell/product data); launch release is historical; Pappas authorized dealer page (Stand 07/2026) lists current gross prices Pro 44,600 / Pro+ 49,600 / Premium 54,100 / BRABUS 59,600 but is not OEM/importer price list. Official OEM AT current price remains source-blocked; candidate is research-only.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S010",
+          "url": "https://www.pappas.at/modelle/pkw/smart/hashtag-five",
+          "sha256": "e1ec982bef2e5f31340e959097c50573c24b7d93d705833027723a03591d5c00",
+          "retrieved_at": "2026-12-17T20:25:00Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\010.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S011",
+          "url": "https://at.smart.com/de/models/hashtag-five/",
+          "sha256": "1f9a91db1e479944961024d9498c9d312e433e891e03ae72c529755873648b74",
+          "retrieved_at": "2026-12-17T20:25:01Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\011.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S012",
+          "url": "https://at.smart.com/de/models/hashtag-five/specifications",
+          "sha256": "9220f9e9cf70b8a6dde6aec0e8798124d2806c849c308ebe2e7b37a43ccde7fe",
+          "retrieved_at": "2026-12-17T20:25:01Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\012.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S014",
+          "url": "https://media.smart.com/de-AT-AT/261264-mit-spannung-erwartet",
+          "sha256": "45368129a933fa6264d47d36bb53006124c595e22afe23fddf10a5223f373351",
+          "retrieved_at": "2026-12-17T20:25:03Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\014.bin"
+        }
+      ],
+      "disposition": "SOURCE_BLOCKED_CURRENT_DEALER_CANDIDATE_ONLY"
+    },
+    {
+      "canonical_id": "mazda.6e.258-takumi.rwd.bev",
+      "model": "6e",
+      "trim": "258 Takumi",
+      "market": "AT",
+      "status": "IDENTITY_UNRESOLVED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": 44475,
+      "effective_date": null,
+      "reason": "Official Mazda Austria configurator raw data is for Mazda6e 2027 and lists Takumi EUR 44,475, Homura Plus EUR 46,425, Takumi Plus EUR 46,425 (77.94 kWh, 560 km etc.); B002 rows are MY2026 258/245 kW trim naming. Model-year/trim/power mismatch; candidate prices not accepted.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S047",
+          "url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/",
+          "sha256": "b7b5388be7f783788d924d57c3e11a63f61142f933a914eaaacff4b16fd9190e",
+          "retrieved_at": "2026-12-17T20:33:58Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\047.bin"
+        }
+      ],
+      "disposition": "IDENTITY_UNRESOLVED"
+    },
+    {
+      "canonical_id": "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+      "model": "6e",
+      "trim": "245 Long Range Takumi Plus",
+      "market": "AT",
+      "status": "IDENTITY_UNRESOLVED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": 46425,
+      "effective_date": null,
+      "reason": "Official Mazda Austria configurator raw data is for Mazda6e 2027 and lists Takumi EUR 44,475, Homura Plus EUR 46,425, Takumi Plus EUR 46,425 (77.94 kWh, 560 km etc.); B002 rows are MY2026 258/245 kW trim naming. Model-year/trim/power mismatch; candidate prices not accepted.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S047",
+          "url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/",
+          "sha256": "b7b5388be7f783788d924d57c3e11a63f61142f933a914eaaacff4b16fd9190e",
+          "retrieved_at": "2026-12-17T20:33:58Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\047.bin"
+        }
+      ],
+      "disposition": "IDENTITY_UNRESOLVED"
+    },
+    {
+      "canonical_id": "mazda.6e.258-homura-plus.rwd.bev",
+      "model": "6e",
+      "trim": "258 Homura Plus",
+      "market": "AT",
+      "status": "IDENTITY_UNRESOLVED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": 46425,
+      "effective_date": null,
+      "reason": "Official Mazda Austria configurator raw data is for Mazda6e 2027 and lists Takumi EUR 44,475, Homura Plus EUR 46,425, Takumi Plus EUR 46,425 (77.94 kWh, 560 km etc.); B002 rows are MY2026 258/245 kW trim naming. Model-year/trim/power mismatch; candidate prices not accepted.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S047",
+          "url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/",
+          "sha256": "b7b5388be7f783788d924d57c3e11a63f61142f933a914eaaacff4b16fd9190e",
+          "retrieved_at": "2026-12-17T20:33:58Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\047.bin"
+        }
+      ],
+      "disposition": "IDENTITY_UNRESOLVED"
+    },
+    {
+      "canonical_id": "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
+      "model": "Urban Cruiser",
+      "trim": "61 kWh Teamplayer",
+      "market": "AT",
+      "status": "VERIFIED_OFFICIAL_AT_PRICE",
+      "verified_official_at_price_eur": 38990,
+      "candidate_eur": null,
+      "effective_date": "2026-07",
+      "reason": "Deduplicated against existing B002 verified AT price evidence: Toyota AT price list TEAMPLAYER 61 kWh FWD 128/174, Listenpreis Brutto EUR 38,990; Stand Juli 2026 (month precision).",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B002-S039",
+          "url": "https://localform.toyota.at/pdf/pricelist/urban-cruiser.pdf#page=2",
+          "sha256": "7b9cf8fbc81a68b58c3478eb0c393e80b8d29243f4b4b42b43dccd4f36ba92e9",
+          "retrieved_at": "2026-12-17T19:43:17Z"
+        }
+      ],
+      "disposition": "VERIFIED_OFFICIAL_AT_PRICE_DEDUPLICATED_EXISTING_B002"
+    },
+    {
+      "canonical_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+      "model": "Inster",
+      "trim": "42 kWh Trend",
+      "market": "AT",
+      "status": "NOT_OFFERED_IN_AT",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": null,
+      "effective_date": null,
+      "reason": "Official Hyundai Austria Preisliste Juli 2026 and current hyundai.at/inster/preise list only Smart Line, Comfort Line and Cross Line; Trend, Lounge and Prime are German/ADAC trims and are not in the Austrian lineup.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S017",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+          "retrieved_at": "2026-12-17T20:25:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\017.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S018",
+          "url": "https://www.hyundai.at/inster/preise",
+          "sha256": "66930192a8674e346d16e7ae124e5e99efc9a1b43f2f796ab55e4a51a4d4e21f",
+          "retrieved_at": "2026-12-17T20:25:49Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\018.bin"
+        }
+      ],
+      "disposition": "NOT_OFFERED_IN_AT"
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+      "model": "Inster",
+      "trim": "49 kWh Trend",
+      "market": "AT",
+      "status": "NOT_OFFERED_IN_AT",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": null,
+      "effective_date": null,
+      "reason": "Official Hyundai Austria Preisliste Juli 2026 and current hyundai.at/inster/preise list only Smart Line, Comfort Line and Cross Line; Trend, Lounge and Prime are German/ADAC trims and are not in the Austrian lineup.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S017",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+          "retrieved_at": "2026-12-17T20:25:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\017.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S018",
+          "url": "https://www.hyundai.at/inster/preise",
+          "sha256": "66930192a8674e346d16e7ae124e5e99efc9a1b43f2f796ab55e4a51a4d4e21f",
+          "retrieved_at": "2026-12-17T20:25:49Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\018.bin"
+        }
+      ],
+      "disposition": "NOT_OFFERED_IN_AT"
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.cross.fwd.bev",
+      "model": "Inster",
+      "trim": "49 kWh Cross",
+      "market": "AT",
+      "status": "VERIFIED_OFFICIAL_AT_PRICE",
+      "verified_official_at_price_eur": 33590,
+      "candidate_eur": null,
+      "effective_date": "2026-07",
+      "reason": "Official Hyundai Austria Preisliste Juli 2026 lists CROSS LINE 49 kWh 84,5/115 kW (85 kW) at EUR 33,590 gross incl. NoVA, MwSt and transport; mapping B002 trim Cross -> AT Cross Line. Official hyundai.at/inster/preise confirms current line names.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S017",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+          "retrieved_at": "2026-12-17T20:25:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\017.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S018",
+          "url": "https://www.hyundai.at/inster/preise",
+          "sha256": "66930192a8674e346d16e7ae124e5e99efc9a1b43f2f796ab55e4a51a4d4e21f",
+          "retrieved_at": "2026-12-17T20:25:49Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\018.bin"
+        }
+      ],
+      "disposition": "VERIFIED_OFFICIAL_AT_PRICE_TRIM_ALIAS_CROSS_LINE"
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+      "model": "Inster",
+      "trim": "49 kWh Lounge",
+      "market": "AT",
+      "status": "NOT_OFFERED_IN_AT",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": null,
+      "effective_date": null,
+      "reason": "Official Hyundai Austria Preisliste Juli 2026 and current hyundai.at/inster/preise list only Smart Line, Comfort Line and Cross Line; Trend, Lounge and Prime are German/ADAC trims and are not in the Austrian lineup.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S017",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+          "retrieved_at": "2026-12-17T20:25:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\017.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S018",
+          "url": "https://www.hyundai.at/inster/preise",
+          "sha256": "66930192a8674e346d16e7ae124e5e99efc9a1b43f2f796ab55e4a51a4d4e21f",
+          "retrieved_at": "2026-12-17T20:25:49Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\018.bin"
+        }
+      ],
+      "disposition": "NOT_OFFERED_IN_AT"
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+      "model": "Inster",
+      "trim": "49 kWh Prime",
+      "market": "AT",
+      "status": "NOT_OFFERED_IN_AT",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": null,
+      "effective_date": null,
+      "reason": "Official Hyundai Austria Preisliste Juli 2026 and current hyundai.at/inster/preise list only Smart Line, Comfort Line and Cross Line; Trend, Lounge and Prime are German/ADAC trims and are not in the Austrian lineup.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S017",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+          "retrieved_at": "2026-12-17T20:25:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\017.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S018",
+          "url": "https://www.hyundai.at/inster/preise",
+          "sha256": "66930192a8674e346d16e7ae124e5e99efc9a1b43f2f796ab55e4a51a4d4e21f",
+          "retrieved_at": "2026-12-17T20:25:49Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\018.bin"
+        }
+      ],
+      "disposition": "NOT_OFFERED_IN_AT"
+    },
+    {
+      "canonical_id": "opel.frontera-electric.gs.fwd.bev",
+      "model": "Frontera Electric",
+      "trim": "GS",
+      "market": "AT",
+      "status": "SOURCE_BLOCKED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": 34610,
+      "effective_date": null,
+      "reason": "All official opel.at overview/offer/datasheet URLs returned HTTP 403 Access Denied; old Denzel PDF returned 404; snippets are not accepted as verified source bytes. No alternative official Austrian document accessible in this pass.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S020",
+          "url": "https://www.opel.at/fahrzeuge/frontera/frontera/uebersicht.html",
+          "sha256": "2b4159e37f2ef31e094c175d1a63806a92d18e246767b920ea44290ddc625250",
+          "retrieved_at": "2026-12-17T20:26:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S034",
+          "url": "https://www.opel.at/angebote/angebote-privatkunden/opel-frontera-elektro.html",
+          "sha256": "6e682b30bd8cfec5f4590ae7836b7ea41482ca9829f1c3204257cd8ccb92861c",
+          "retrieved_at": "2026-12-17T20:28:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S035",
+          "url": "https://www.opel.at/angebote/opel-frontera.html",
+          "sha256": "f097351ab47b55f2403adacb4a2c3a0c7aa2ed5d23d0af24dce70f871eee1184",
+          "retrieved_at": "2026-12-17T20:28:35Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S043",
+          "url": "https://www.opel.at/hub/datasheet/frontera-my26-at.html",
+          "sha256": "e9036791551825cb4de4bec8422df68c5364527ae9e2cd984a9a7a255ea38dce",
+          "retrieved_at": "2026-12-17T20:30:51Z",
+          "status": 403,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S045",
+          "url": "https://www.denzel.at/sites/denzel.at/files/downloads/opel-frontera-preisliste-myb0-07-01072025_0.pdf",
+          "sha256": "597648985989fd367587c65a930adbd31e75cba22e56b7861f152c20a7c34028",
+          "retrieved_at": "2026-12-17T20:33:12Z",
+          "status": 404,
+          "local_restricted_archive_path": null
+        }
+      ],
+      "disposition": "SOURCE_BLOCKED"
+    },
+    {
+      "canonical_id": "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+      "model": "iX3",
+      "trim": "50 M Sportpaket xDrive",
+      "market": "AT",
+      "status": "IDENTITY_UNRESOLVED",
+      "verified_official_at_price_eur": null,
+      "candidate_eur": null,
+      "effective_date": null,
+      "reason": "Official BMW AT price list/model pages timed out on all attempts; search snippet names iX3 50 xDrive / iX3 40 but bytes not verified; B002 trim \"50 M Sportpaket xDrive\" does not match the unverified AT naming. Identity/source unresolved.",
+      "evidence": [
+        {
+          "source_id": "TERMINUS-B005-S019",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX3.pdf",
+          "sha256": null,
+          "retrieved_at": "2026-12-17T20:25:50Z",
+          "status": null,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S033",
+          "url": "https://www.bmw.at/de/all-models/x-series/ix3/bmw-ix3.html",
+          "sha256": null,
+          "retrieved_at": "2026-12-17T20:27:50Z",
+          "status": null,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S044",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX3.pdf.asset.1793785381451.pdf",
+          "sha256": null,
+          "retrieved_at": "2026-12-17T20:30:51Z",
+          "status": null,
+          "local_restricted_archive_path": null
+        },
+        {
+          "source_id": "TERMINUS-B005-S046",
+          "url": "https://www.bmw.at/de/topics/details/pricelist-brochure-download.html",
+          "sha256": null,
+          "retrieved_at": "2026-12-17T20:33:13Z",
+          "status": null,
+          "local_restricted_archive_path": null
+        }
+      ],
+      "disposition": "IDENTITY_UNRESOLVED"
+    }
+  ]
+}

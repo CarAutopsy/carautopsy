@@ -1,0 +1,232 @@
+{
+  "schema_version": "carautopsy.terminus_b010.source_artifact_index.v1",
+  "operation": "TERMINUS B010",
+  "agent": "FreeBUF",
+  "generated_at": "2026-12-18T00:00:00Z",
+  "repository": "https://github.com/CarAutopsy/carautopsy",
+  "pr_url": "https://github.com/CarAutopsy/carautopsy/pull/543",
+  "branch": "research/rosetta-europe-ii-terminus-b002",
+  "start_head": "6addbf3ff357c04535ee9c40dfe84bf47b32c751",
+  "start_tree": "fd3963c5c8a2b1312e542be794f0857b0682c64b",
+  "reference_database_head": "f4e23a396800dcb28ca6ae2b3ba31805e36b34cb",
+  "reference_database_tree": "c267bc490e8f1034b3662a09f9f7e0bae6f001c5",
+  "reference_database_note": "Read-only isolated extraction from OpenCode B006 commit/tree. Research branch parent database was not used as cumulative inventory.",
+  "policy": {
+    "production_sqlite_modified": false,
+    "inventory_json_modified": false,
+    "readiness_matrix_modified": false,
+    "admission_implementation_modified": false,
+    "human_approval_register_modified": false,
+    "opencode_branch_modified": false,
+    "human_approval_status": "PENDING for every decision; no decision approved",
+    "restricted_source_bytes_committed": false,
+    "new_external_vehicle_research": false
+  },
+  "local_archive": {
+    "archive_root": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive",
+    "archive_relative_reference_only": "The archive lives outside git; only this metadata/hash index is committed.",
+    "archive_records": 93,
+    "unique_byte_streams": 91,
+    "restricted_documents": 91,
+    "public_documents": 2,
+    "restricted_source_bytes_committed": false,
+    "manifest_sha256": "797c6dd75a56eff26880c4c8fddd674686ea20ae97919df680b4eb1e69f708e6"
+  },
+  "inputs": [
+    {
+      "path": "data/research/terminus_b002/SHA256SUMS",
+      "role": "B002_INPUT_ARTIFACT",
+      "sha256": "2dcca5aab3afc30626bf7600d739aecc8d5eddd411869e932c491af12743b647",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/at_own_weight_evidence_register.json",
+      "role": "B002_INPUT_ARTIFACT",
+      "sha256": "a66293e187944159c8f1215a4a4c815c960063687113f699c00d31ecab859347",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/at_price_evidence_register.json",
+      "role": "B002_INPUT_ARTIFACT",
+      "sha256": "9a2399671ceabd1b7f9c0f08a10d6c6b2b16c142dc97665679ca55d417eccac3",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/at_weight_acquisition_register.json",
+      "role": "B005_INPUT_ARTIFACT",
+      "sha256": "77c37154cde18744096dbd01fc04b75fe7a8979d6dffca593577433f7c842dcc",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/b002_research_queue.json",
+      "role": "B002_INPUT_ARTIFACT",
+      "sha256": "ed938ee990b885202a5949c543be4645e44e9c2e61631db7d9a2832630f3e279",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/duplicate_candidate_register.json",
+      "role": "B002_INPUT_ARTIFACT",
+      "sha256": "e4db8505d946edeba0277ebad63abe461129fe815baa8f309605aa2ba2401f5d",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/evidence_delta.json",
+      "role": "B002_INPUT_ARTIFACT",
+      "sha256": "c3d81fcce795b732a12a2c5669c5e8da5bff986ba80b045e2e395b881c3a2fe9",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/generation_mapping_proposals.json",
+      "role": "B005_INPUT_ARTIFACT",
+      "sha256": "48a71cd3e53d72d46375d535c1f4124593e09360620ebb05d5b8155d7530a3c7",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/identity_resolution_register.json",
+      "role": "B002_INPUT_ARTIFACT",
+      "sha256": "a7a3288e57b2706c799cd9817a9d853495966364b742cb0ffd4355fde330631b",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/identity_review_b005.json",
+      "role": "B005_INPUT_ARTIFACT",
+      "sha256": "9f2988be5a5ac1f6eb9ed737b967d483504ea55c99e662ef6c1f5561270334af",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/remaining_at_price_resolution.json",
+      "role": "B005_INPUT_ARTIFACT",
+      "sha256": "ee459477a2b72186e7ee1aab68e6c41567017e125d6120888c8b95f04af87ddf",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/remaining_research_blockers.json",
+      "role": "B005_INPUT_ARTIFACT",
+      "sha256": "2864bbd82de0652723daa2a9843d145adc4f22158379a8c765df42da1effc5ef",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/research_receipt.json",
+      "role": "B002_INPUT_ARTIFACT",
+      "sha256": "f05a321757b76a415e7ec74cedbe460e24beae385a6ed60dbcfe51c51c8cf43e",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/smart_pro_price_conflict.json",
+      "role": "B005_INPUT_ARTIFACT",
+      "sha256": "032c29c9d44f771524685f387df9fb29ccb1f2b103c41c2a09d451259d6c68cd",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/source_archive_receipt.json",
+      "role": "B002_INPUT_ARTIFACT",
+      "sha256": "96946d663fc27a54dec0aecb709062ec7f677a4b4b4ab900bf4f7f1eba52a3d9",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/source_manifest.json",
+      "role": "B002_INPUT_ARTIFACT",
+      "sha256": "7af4f9872c3b560c859b1b603b39af1bc813b58ac3d16874f46a5ba074d61617",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/technical_12_cell_resolution.json",
+      "role": "B005_INPUT_ARTIFACT",
+      "sha256": "1ae874fe0e1da285a5e89ab9503662e7d02776abeabbb21f3c779ed7d7a30b3c",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "data/research/terminus_b002/xpeng_market_isolation_research.json",
+      "role": "B005_INPUT_ARTIFACT",
+      "sha256": "b26c114250142bfc2fe6af2d053deb11b7dd770b508216064c15463f011b233f",
+      "read_from": "start_head 6addbf3ff357c04535ee9c40dfe84bf47b32c751"
+    },
+    {
+      "path": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/terminus_b005_local_archive_manifest.json",
+      "role": "LOCAL_ARCHIVE_MANIFEST_METADATA_ONLY",
+      "sha256": "797c6dd75a56eff26880c4c8fddd674686ea20ae97919df680b4eb1e69f708e6",
+      "read_from": "owner-local cache outside git"
+    },
+    {
+      "path": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/terminus_b005_archive_verification.json",
+      "role": "LOCAL_ARCHIVE_VERIFICATION",
+      "sha256": "8f2c5915a4629f4f228b5dee63fad738b2478cc3dd35aff58d26189e45e6ce09",
+      "read_from": "owner-local cache outside git"
+    },
+    {
+      "path": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/terminus_b008_external_documents_required.json",
+      "role": "EXTERNAL_REQUIREMENTS_EXTRACT",
+      "sha256": "0bc5c1f4e96a4a9c77823c66b4f5604deee14f55bf04a1108918226979f79b40",
+      "read_from": "owner-local cache outside git"
+    },
+    {
+      "path": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/TERMINUS-B008-VERIFICATION.md",
+      "role": "PRIOR_OPERATION_REPORT",
+      "sha256": "e5d5b5e550b2db15a3e4b1fe90054c37410b844bdd0a489430ff273e234278aa",
+      "read_from": "owner-local cache outside git"
+    },
+    {
+      "path": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/source_archive_receipt.json",
+      "role": "SOURCE_ARCHIVE_RECEIPT_LOCAL_COPY",
+      "sha256": "96946d663fc27a54dec0aecb709062ec7f677a4b4b4ab900bf4f7f1eba52a3d9",
+      "read_from": "owner-local cache outside git"
+    },
+    {
+      "path": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/b010_ref/carautopsy_ref.db",
+      "repo_path": "data/inventory/carautopsy.db",
+      "commit": "f4e23a396800dcb28ca6ae2b3ba31805e36b34cb",
+      "role": "REFERENCE_SQLITE_READONLY",
+      "sha256": "17033a4e1072325b28fcd5825cce58c9a77d55dac91cc00ea2e234281deba44e"
+    },
+    {
+      "path": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/b010_ref/consolidated_vehicle_inventory_ref.json",
+      "repo_path": "data/inventory/consolidated_vehicle_inventory.json",
+      "commit": "f4e23a396800dcb28ca6ae2b3ba31805e36b34cb",
+      "role": "REFERENCE_INVENTORY_JSON",
+      "sha256": "43bb795bd530f49fb2fc2c55f5bb3d4cbddf6d73b07d266ca04871236ca80425"
+    },
+    {
+      "path": "C:/Users/Architekt/Documents/GitHub/_worktrees/CarAutopsy-terminus-b001/docs/audits/terminus-b006/owner_review_queue.json",
+      "repo_path": "docs/audits/terminus-b006/owner_review_queue.json",
+      "commit": "f4e23a396800dcb28ca6ae2b3ba31805e36b34cb",
+      "role": "B006_OWNER_REVIEW_QUEUE_EMPTY",
+      "sha256": "ab8f7853d993683ab061fc37b2ca099848afc5ad5239c0a3e18f6b23fef8a53e"
+    },
+    {
+      "path": "C:/Users/Architekt/Documents/GitHub/_worktrees/CarAutopsy-terminus-b001/docs/audits/terminus-b006/OWNER-REVIEW.md",
+      "repo_path": "docs/audits/terminus-b006/OWNER-REVIEW.md",
+      "commit": "f4e23a396800dcb28ca6ae2b3ba31805e36b34cb",
+      "role": "B006_OWNER_REVIEW",
+      "sha256": "b857a704a7a21858f495bcfee41f14988ca6713857d4b2a0f2a5b397186d181c"
+    },
+    {
+      "path": "C:/Users/Architekt/Documents/GitHub/_worktrees/CarAutopsy-terminus-b001/docs/audits/terminus-b006/technical_conflict_resolution.json",
+      "repo_path": "docs/audits/terminus-b006/technical_conflict_resolution.json",
+      "commit": "f4e23a396800dcb28ca6ae2b3ba31805e36b34cb",
+      "role": "B006_TECHNICAL_CONFLICT_RESOLUTION",
+      "sha256": "f922bda57e7395f1b4660c99c55889163e39675ceeaf9aa90d68da84f9baae03"
+    },
+    {
+      "path": "C:/Users/Architekt/Documents/GitHub/_worktrees/CarAutopsy-terminus-b001/docs/audits/terminus-b006/market_applicability_register.json",
+      "repo_path": "docs/audits/terminus-b006/market_applicability_register.json",
+      "commit": "f4e23a396800dcb28ca6ae2b3ba31805e36b34cb",
+      "role": "B006_MARKET_APPLICABILITY_REGISTER",
+      "sha256": "a1e8d653c5a7f978d954c3d25e0366aff41e4f1f9ffedbed97ac577b7fbf27ed"
+    },
+    {
+      "path": "C:/Users/Architekt/Documents/GitHub/_worktrees/CarAutopsy-terminus-b001/data/inventory/admission/README.md",
+      "repo_path": "data/inventory/admission/README.md",
+      "commit": "f4e23a396800dcb28ca6ae2b3ba31805e36b34cb",
+      "role": "ADMISSION_CONTRACT_README",
+      "sha256": "421fbb8124e03c0bcdabd9a64653d5b1cc37fcecb8e03733f6c02b24163066a1"
+    },
+    {
+      "path": "C:/Users/Architekt/Documents/GitHub/_worktrees/CarAutopsy-terminus-b001/scripts/ledger_admission.py",
+      "repo_path": "scripts/ledger_admission.py",
+      "commit": "f4e23a396800dcb28ca6ae2b3ba31805e36b34cb",
+      "role": "ADMISSION_DIGEST_IMPLEMENTATION",
+      "sha256": "ce2139a571237e25e8c37d0e380dc3ae117f071d8d7cfb4517ab5d85bbebaeb9"
+    }
+  ],
+  "note": "No restricted source bytes are part of this index or any B010 output. Only paths, URLs, hashes and extracted metadata are published."
+}

@@ -1,0 +1,566 @@
+{
+  "schema_version": "carautopsy.terminus_b005.generation_mapping_proposals.v1",
+  "generated_at": "2026-12-17T20:44:27.257083Z",
+  "operation": "TERMINUS B005",
+  "rule": "Proposals only; no human-approved; no new naming convention; use existing inventory taxonomy values where exact values already exist, otherwise existing genN-YYYY convention.",
+  "records": 37,
+  "proposed": 37,
+  "unresolved": 0,
+  "human_approved": 0,
+  "entries": [
+    {
+      "canonical_id": "zeekr.7x.long-range.rwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S025",
+          "url": "https://cmsimages.carusseldwt.com/cms/downloads/PROD/AT/Zeekr/ZRAT_0000/a1260d07-f448-44b2-b2ee-8433d5262ab7/D_260194_Zeekr_Preislisten%207X_2_1.pdf",
+          "sha256": "acdeaca1e63a80dba2f16b9047d25c0dfa958661f53ee6f5b28d3a103624100d",
+          "retrieved_at": "2026-12-17T20:27:47Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\025.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "zeekr.7x.core.rwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S025",
+          "url": "https://cmsimages.carusseldwt.com/cms/downloads/PROD/AT/Zeekr/ZRAT_0000/a1260d07-f448-44b2-b2ee-8433d5262ab7/D_260194_Zeekr_Preislisten%207X_2_1.pdf",
+          "sha256": "acdeaca1e63a80dba2f16b9047d25c0dfa958661f53ee6f5b28d3a103624100d",
+          "retrieved_at": "2026-12-17T20:27:47Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\025.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "zeekr.7x.privilege.awd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S025",
+          "url": "https://cmsimages.carusseldwt.com/cms/downloads/PROD/AT/Zeekr/ZRAT_0000/a1260d07-f448-44b2-b2ee-8433d5262ab7/D_260194_Zeekr_Preislisten%207X_2_1.pdf",
+          "sha256": "acdeaca1e63a80dba2f16b9047d25c0dfa958661f53ee6f5b28d3a103624100d",
+          "retrieved_at": "2026-12-17T20:27:47Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\025.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "lucid.gravity.grand-touring.awd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "LOW",
+      "conditional_on_identity_resolution": true,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S028",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/volvo-es90_preisliste-my27.pdf",
+          "sha256": "617a4b907c0f9093aabfbf92fe0413420a903ed75cdd92af866b04006eed0e84",
+          "retrieved_at": "2026-12-17T20:27:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\028.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "LOW",
+      "conditional_on_identity_resolution": true,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S028",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/volvo-es90_preisliste-my27.pdf",
+          "sha256": "617a4b907c0f9093aabfbf92fe0413420a903ed75cdd92af866b04006eed0e84",
+          "retrieved_at": "2026-12-17T20:27:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\028.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "volvo.es90.twin-motor-performance.plus.awd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "LOW",
+      "conditional_on_identity_resolution": true,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S028",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/volvo-es90_preisliste-my27.pdf",
+          "sha256": "617a4b907c0f9093aabfbf92fe0413420a903ed75cdd92af866b04006eed0e84",
+          "retrieved_at": "2026-12-17T20:27:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\028.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "volvo.es90.twin-motor.ultra.awd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "LOW",
+      "conditional_on_identity_resolution": true,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S028",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/volvo-es90_preisliste-my27.pdf",
+          "sha256": "617a4b907c0f9093aabfbf92fe0413420a903ed75cdd92af866b04006eed0e84",
+          "retrieved_at": "2026-12-17T20:27:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\028.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "volkswagen.id-polo.37-kwh.life.fwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "HIGH",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "existing exact inventory taxonomy value on 2 Volkswagen ID. Polo rows",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "volkswagen.id-polo.52-kwh.life.fwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "HIGH",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "existing exact inventory taxonomy value on 2 Volkswagen ID. Polo rows",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "volkswagen.id-polo.52-kwh.style.fwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "HIGH",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "existing exact inventory taxonomy value on 2 Volkswagen ID. Polo rows",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "LOW",
+      "conditional_on_identity_resolution": true,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S040",
+          "url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/preisliste_fiat_grande_panda_2026-12-01.pdf",
+          "sha256": "973a2c57cd9375879c854651d6fd17660c7c63a3733e88a103e32d1ed750b492",
+          "retrieved_at": "2026-12-17T20:30:50Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\040.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "renault.r4-e-tech.52-kwh.advance.bev",
+      "proposed_generation": "I (E-Tech elektrisch, seit 2025)",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "existing Renault E-Tech generation string in inventory; 2025 launch convention; verify exact assignment",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev",
+      "proposed_generation": "I (E-Tech elektrisch, seit 2025)",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "existing Renault E-Tech generation string in inventory; 2025 launch convention; verify exact assignment",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "nissan.micra.40-kwh.engage.fwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "nissan.micra.40-kwh.advance.fwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "nissan.micra.52-kwh.evolve.fwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
+      "proposed_generation": "Vitara II Facelift (ab 07/2024) & e Vitara (ab 01/2026)",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "HIGH",
+      "conditional_on_identity_resolution": true,
+      "evidence_basis": "existing exact inventory taxonomy value on Suzuki e Vitara rows (model-year 2026)",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+      "proposed_generation": "Vitara II Facelift (ab 07/2024) & e Vitara (ab 01/2026)",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "HIGH",
+      "conditional_on_identity_resolution": true,
+      "evidence_basis": "existing exact inventory taxonomy value on Suzuki e Vitara rows (model-year 2026)",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+      "proposed_generation": "Vitara II Facelift (ab 07/2024) & e Vitara (ab 01/2026)",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "HIGH",
+      "conditional_on_identity_resolution": true,
+      "evidence_basis": "existing exact inventory taxonomy value on Suzuki e Vitara rows (model-year 2026)",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "smart.5.pro.rwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "smart.5.pro-plus.rwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "smart.5.pro-plus-black-collection.rwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "smart.5.premium.rwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "smart.5.premium-awd.awd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "smart.5.brabus.awd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "mazda.6e.258-takumi.rwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "LOW",
+      "conditional_on_identity_resolution": true,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S047",
+          "url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/",
+          "sha256": "b7b5388be7f783788d924d57c3e11a63f61142f933a914eaaacff4b16fd9190e",
+          "retrieved_at": "2026-12-17T20:33:58Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\047.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "LOW",
+      "conditional_on_identity_resolution": true,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S047",
+          "url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/",
+          "sha256": "b7b5388be7f783788d924d57c3e11a63f61142f933a914eaaacff4b16fd9190e",
+          "retrieved_at": "2026-12-17T20:33:58Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\047.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "mazda.6e.258-homura-plus.rwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "LOW",
+      "conditional_on_identity_resolution": true,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S047",
+          "url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/",
+          "sha256": "b7b5388be7f783788d924d57c3e11a63f61142f933a914eaaacff4b16fd9190e",
+          "retrieved_at": "2026-12-17T20:33:58Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\047.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S017",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+          "retrieved_at": "2026-12-17T20:25:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\017.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S018",
+          "url": "https://www.hyundai.at/inster/preise",
+          "sha256": "66930192a8674e346d16e7ae124e5e99efc9a1b43f2f796ab55e4a51a4d4e21f",
+          "retrieved_at": "2026-12-17T20:25:49Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\018.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S017",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+          "retrieved_at": "2026-12-17T20:25:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\017.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S018",
+          "url": "https://www.hyundai.at/inster/preise",
+          "sha256": "66930192a8674e346d16e7ae124e5e99efc9a1b43f2f796ab55e4a51a4d4e21f",
+          "retrieved_at": "2026-12-17T20:25:49Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\018.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.cross.fwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S017",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+          "retrieved_at": "2026-12-17T20:25:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\017.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S018",
+          "url": "https://www.hyundai.at/inster/preise",
+          "sha256": "66930192a8674e346d16e7ae124e5e99efc9a1b43f2f796ab55e4a51a4d4e21f",
+          "retrieved_at": "2026-12-17T20:25:49Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\018.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S017",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+          "retrieved_at": "2026-12-17T20:25:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\017.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S018",
+          "url": "https://www.hyundai.at/inster/preise",
+          "sha256": "66930192a8674e346d16e7ae124e5e99efc9a1b43f2f796ab55e4a51a4d4e21f",
+          "retrieved_at": "2026-12-17T20:25:49Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\018.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "MEDIUM",
+      "conditional_on_identity_resolution": false,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": [
+        {
+          "source_id": "TERMINUS-B005-S017",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+          "retrieved_at": "2026-12-17T20:25:48Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\017.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S018",
+          "url": "https://www.hyundai.at/inster/preise",
+          "sha256": "66930192a8674e346d16e7ae124e5e99efc9a1b43f2f796ab55e4a51a4d4e21f",
+          "retrieved_at": "2026-12-17T20:25:49Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\018.bin"
+        }
+      ]
+    },
+    {
+      "canonical_id": "opel.frontera-electric.gs.fwd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "LOW",
+      "conditional_on_identity_resolution": true,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": []
+    },
+    {
+      "canonical_id": "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+      "proposed_generation": "gen1-2026",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "human_review_required": true,
+      "confidence": "LOW",
+      "conditional_on_identity_resolution": true,
+      "evidence_basis": "new 2026 BEV configuration in B002; uses existing genN-YYYY convention already present in inventory; no new naming convention created; generation numeral requires owner/human confirmation",
+      "source_evidence": []
+    }
+  ]
+}

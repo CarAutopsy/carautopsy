@@ -1,0 +1,2533 @@
+{
+  "schema_version": 1,
+  "operation": "TERMINUS B023",
+  "agent": "FreeBUF",
+  "generated_at": "2026-12-18",
+  "scope": "Tesla Model Y Juniper Long Range AWD, Long Range RWD, Performance — AT and DE (six pairs)",
+  "constraints": [
+    "No AT-specific evidence imposed on DE",
+    "No fabricated price dates",
+    "No approval/admission claims"
+  ],
+  "summary": {
+    "tesla_pairs_expected": 6,
+    "tesla_pairs_assessed": 6,
+    "pairs_with_official_price_document_recovered": 3,
+    "pairs_with_gross_basis_candidate_recovered": 3,
+    "pairs_with_explicit_day_price_date_recovered": 0,
+    "pairs_with_documentary_reconstruction_complete": 0,
+    "tesla_six_recovered_definition": "Count of the six pairs for which at least the current official market price document + variant identity candidate was recovered; complete reconstruction requires every required field including explicit price date and market-specific mass/power fields.",
+    "tesla_six_recovered": 3,
+    "at_official_pages_access": "tesla.com AT/DE design and support power URLs returned HTTP 403 in B023 targeted fetch; AT price evidence remains blocked/unrecovered.",
+    "de_evidence_note": "DE ADAC exact pages 339445 (Long Range AWD 52,990), 339444 (Long Range RWD 49,990), 343407 (Performance 62,990) fetched HTTP 200 and matched; AT offers resolved to official Tesla design URLs but returned HTTP 403 with no AT price document verified."
+  },
+  "pairs": [
+    {
+      "canonical_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+      "variant_label": "Long Range AWD",
+      "market": "AT",
+      "market_pair_id": "tesla.model-y.juniper.long-range-awd.my2025.bev::AT",
+      "row_found": true,
+      "row_digest_at_c79": "b97ca4d3b6f205c2d8aca4590a36274589452660c948fa2340373b3325acc059",
+      "official_offer_recovery": [
+        {
+          "pair_id": "tesla.model-y.juniper.long-range-awd.my2025.bev::AT",
+          "canonical_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+          "market": "AT",
+          "offer_index_in_row": 0,
+          "offer_identity": {
+            "market": "AT",
+            "country": null,
+            "source_id": "NEXUS #281",
+            "source_ids": [
+              "NEXUS #281"
+            ],
+            "source_url": null,
+            "price_value": 54990.0,
+            "currency": "EUR",
+            "price_basis": "uvp_gross",
+            "price_date": "2026-12",
+            "note": null
+          },
+          "current": {
+            "source_url": null,
+            "source_kind": null,
+            "source_market": null,
+            "price_value": 54990.0,
+            "price_basis": "uvp_gross",
+            "price_date": "2026-12",
+            "vat_status": null,
+            "value_status": null
+          },
+          "resolved_references": [
+            {
+              "url": "https://www.tesla.com/de_at/modely/design",
+              "role": "nexus_observation",
+              "label": "nexus_obs:281:tesla.model-y.juniper.long-range-awd",
+              "nexus_observation_id": "281:tesla.model-y.juniper.long-range-awd"
+            }
+          ],
+          "resolved_urls": [
+            "https://www.tesla.com/de_at/modely/design"
+          ],
+          "source_documents": [],
+          "primary_document": null,
+          "matched_document": null,
+          "document_match": {
+            "document_verified": false,
+            "price_token_matched": false,
+            "identity_match": null
+          },
+          "proposed": {
+            "source_url": "https://www.tesla.com/de_at/modely/design",
+            "source_kind": "OEM",
+            "source_market": "AT",
+            "price_basis": null,
+            "price_basis_evidence_level": null,
+            "price_basis_reason": null,
+            "price_date": "2026-12",
+            "date_precision": "MONTH",
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": null,
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": false
+          },
+          "recovered_field_paths": [
+            "source_url",
+            "source_kind",
+            "source_market"
+          ],
+          "gaps": [
+            "price_basis_admissible",
+            "explicit_iso_day_effective_date",
+            "document_price_and_identity_match",
+            "value_status_verified_candidate"
+          ],
+          "verification_level": "METADATA_RECOVERED",
+          "source_evidence": null,
+          "date_conflict": false,
+          "nexus_observation": {
+            "id": "281:tesla.model-y.juniper.long-range-awd",
+            "source_url": "https://www.tesla.com/de_at/modely/design",
+            "market": null
+          },
+          "atlas_record_id": null,
+          "catalog_file": null,
+          "existing_date_not_newly_verified": true
+        }
+      ],
+      "requirements": [
+        {
+          "requirement": "current_official_market_price",
+          "required_for": "AT",
+          "status": "NOT_RECOVERED",
+          "value": null,
+          "evidence_sha256": null,
+          "locator": null,
+          "source_url": null,
+          "non_admissible_match_note": null
+        },
+        {
+          "requirement": "gross_price_basis",
+          "required_for": "AT",
+          "status": "NOT_RECOVERED",
+          "value": null,
+          "basis_evidence_level": null
+        },
+        {
+          "requirement": "price_date",
+          "required_for": "AT",
+          "status": "PARTIAL_EXISTING_DATE_NOT_NEWLY_DOCUMENTED",
+          "value": "2026-12",
+          "precision": "MONTH",
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          }
+        },
+        {
+          "requirement": "exact_variant_identity",
+          "required_for": "AT",
+          "status": "REQUIRES_HUMAN_REVIEW",
+          "identity_match": null,
+          "row_identity_status": "RESOLVED_CONFIGURATION"
+        },
+        {
+          "requirement": "wltp_consumption",
+          "required_for": "AT",
+          "status": "RECOVERED_CANDIDATE",
+          "assertions": [
+            {
+              "value": 15.0,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe",
+              "locator": {
+                "kind": "text_offset",
+                "offset": 5088,
+                "token": "15",
+                "snippet": "Maximum Range AWD (03/25 - 10/25) 1 © ADAC Grundpreis 52.990 € Kraftstoff Strom Verbrauch 15,3 kWh/100 km Leistung 324 kW (440 PS) Zum Fahrzeugvergleich hinzufügen Zu meinen Fahrzeugen hinzufügen Alle Modelle Tes",
+                "record_path": "specs.wltp_consumption_kwh_100km",
+                "record_section": null
+              }
+            }
+          ]
+        },
+        {
+          "requirement": "electric_peak_power",
+          "required_for": "AT",
+          "status": "NOT_RECOVERED",
+          "assertions": [
+            {
+              "value": 338.0,
+              "verification_level": "REFERENCE_RESOLVED",
+              "source_sha256": null
+            }
+          ]
+        },
+        {
+          "requirement": "electric_continuous_power_30min",
+          "required_for": "AT",
+          "status": "NOT_RECOVERED",
+          "assertions": [
+            {
+              "value": 165.0,
+              "verification_level": "UNRECOVERABLE",
+              "basis": null,
+              "gaps": [
+                "source_document_with_value",
+                "measurement_basis",
+                "statutory_evidence_not_fully_recovered"
+              ],
+              "source_sha256": null
+            }
+          ]
+        },
+        {
+          "requirement": "mass_fields",
+          "required_for": "AT",
+          "status": "NOT_RECOVERED",
+          "curb_weight_recovered": false,
+          "gross_weight_recovered": false,
+          "gross_vehicle_weight_assertions": [
+            {
+              "value": 2515.0,
+              "verification_level": "REFERENCE_RESOLVED",
+              "source_sha256": null
+            }
+          ]
+        },
+        {
+          "requirement": "at_own_weight_eigengewicht",
+          "required_for": "AT",
+          "status": "NOT_RECOVERED_REQUIRES_AT_EIGENGEWICHT_SOURCE",
+          "assertions": [
+            {
+              "value": 1997.0,
+              "verification_level": "UNRECOVERABLE",
+              "gaps": [
+                "source_document_with_value",
+                "source_kind_admissible",
+                "source_market_admissible",
+                "measurement_basis",
+                "AT_EIGENGEWICHT_DOCUMENT_NOT_FOUND",
+                "statutory_evidence_not_fully_recovered"
+              ],
+              "note": "AT Eigengewicht not documented; curb weight/EU weight/derived value is not AT own weight"
+            }
+          ]
+        },
+        {
+          "requirement": "battery_capacity",
+          "required_for": "AT",
+          "status": "RECOVERED_CANDIDATE",
+          "assertions": [
+            {
+              "value": 79.0,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe"
+            }
+          ]
+        }
+      ],
+      "source_document_hashes": [
+        "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe"
+      ],
+      "source_field_locators": [
+        {
+          "field": "battery_usable_kwh",
+          "value": 79.0,
+          "sha256": "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 7114,
+            "token": "79",
+            "snippet": "tromotor 2) 158 kW (215 PS) / n.b. Nm Maße und Gewichte Kategorie Herstellerangabe Länge 4790 mm Breite 1921 mm Breite (inkl. Außenspiegel) 2129 mm Höhe 1624 mm Radstand 2890 mm Bodenfreiheit maximal 167 mm Wende",
+            "record_path": "specs.battery_usable_kwh",
+            "record_section": null
+          }
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 83.0,
+          "sha256": "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 8548,
+            "token": "83",
+            "snippet": "z.B. Lithiumionen, Feststoff etc.) Nickel-Mangan-Cobalt Batteriekapazität (Brutto) in kWh 83,0 Batteriekapazität (Netto) in kWh 79,0 Ladeanschlussposition Fahrerseite hinten AC-Ladeanschluss am Fahrzeug Typ 2 DC-",
+            "record_path": "specs.battery_gross_kwh",
+            "record_section": null
+          }
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.0,
+          "sha256": "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 5088,
+            "token": "15",
+            "snippet": "Maximum Range AWD (03/25 - 10/25) 1 © ADAC Grundpreis 52.990 € Kraftstoff Strom Verbrauch 15,3 kWh/100 km Leistung 324 kW (440 PS) Zum Fahrzeugvergleich hinzufügen Zu meinen Fahrzeugen hinzufügen Alle Modelle Tes",
+            "record_path": "specs.wltp_consumption_kwh_100km",
+            "record_section": null
+          }
+        }
+      ],
+      "conflicts": [],
+      "account": {
+        "price_document_recovered": false,
+        "gross_basis_candidate_recovered": false,
+        "explicit_day_price_date_recovered": false,
+        "variant_identity_candidate": false,
+        "technical_fields_recovered": false,
+        "at_own_weight_required_and_recovered": false,
+        "documentary_reconstruction_complete": false,
+        "remaining_human_review_requirements": [
+          "Owner approval of recovered evidence candidates and price classification",
+          "Human source review of field locators",
+          "AT official market price/technical source remains inaccessible (HTTP 403); AT own weight requires manufacturer/CoC evidence",
+          "Fill not-recovered requirements shown in the checklist"
+        ],
+        "no_admission_claim": true
+      }
+    },
+    {
+      "canonical_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+      "variant_label": "Long Range AWD",
+      "market": "DE",
+      "market_pair_id": "tesla.model-y.juniper.long-range-awd.my2025.bev::DE",
+      "row_found": true,
+      "row_digest_at_c79": "b97ca4d3b6f205c2d8aca4590a36274589452660c948fa2340373b3325acc059",
+      "official_offer_recovery": [
+        {
+          "pair_id": "tesla.model-y.juniper.long-range-awd.my2025.bev::DE",
+          "canonical_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+          "market": "DE",
+          "offer_index_in_row": 1,
+          "offer_identity": {
+            "market": "DE",
+            "country": "DE",
+            "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+            "source_ids": [
+              "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+            ],
+            "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+            "price_value": 52990.0,
+            "currency": "EUR",
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_date": "2026-12-17",
+            "note": "ADAC exact trim page (Tesla Model Y Maximum Range AWD, 324 kW, 03/25-10/25): Leergewicht (EU) 2072 kg -> 2072 - 75 = 1997 kg; Grundpreis DE 52.990 EUR. Tesla AT official 30-minute power table (https://www.tesla.com/de_at/support/maximum-30-minute-power-values): Premium Maximale Reichweite Allradantrieb 55 kW front + 110 kW rear = 165 kW continuous, MRO 2072 kg matches ADAC EU weight."
+          },
+          "current": {
+            "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+            "source_kind": null,
+            "source_market": null,
+            "price_value": 52990.0,
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_date": "2026-12-17",
+            "vat_status": "brutto_incl_vat",
+            "value_status": null
+          },
+          "resolved_references": [
+            {
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+              "role": "offer_source_url",
+              "label": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+            },
+            {
+              "url": "https://www.tesla.com/de_at/support/maximum-30-minute-power-values",
+              "role": "note_url",
+              "label": "note-url"
+            }
+          ],
+          "resolved_urls": [
+            "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+            "https://www.tesla.com/de_at/support/maximum-30-minute-power-values"
+          ],
+          "source_documents": [
+            {
+              "role": "offer_source_url",
+              "reference_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+              "doc": {
+                "sha256": "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe",
+                "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+                "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+                "title": "Tesla Model Y Maximum Range AWD (03/25 - 10/25): Technische Daten, Bilder, Preise | ADAC",
+                "source_id": null,
+                "source_market": "DE",
+                "content_type": "text/html; charset=utf-8",
+                "size_bytes": 1040231,
+                "origin": "B023_FETCH",
+                "previously_archived": false,
+                "retrieved_at": "2026-12-18T10:22:48.195982Z",
+                "http_status": 200,
+                "text_chars": 18199,
+                "restricted_local_bytes": true,
+                "used_for": [
+                  "offer:tesla.model-y.juniper.long-range-awd.my2025.bev::DE"
+                ]
+              },
+              "price_token": {
+                "token": "52990",
+                "snippet": "ohne Befreiung/Jahr (kann durch WLTP abweichen) 74 Euro CO2-Effizienzklasse A Grundpreis 52990 Euro Motor und Antrieb Kategorie Herstellerangabe Motorart Elektro Motorcode 3D3(front);4D3(rear) Leistung maximal in k",
+                "offset": 6404
+              },
+              "identity": {
+                "make_match": true,
+                "model_match": true,
+                "variant_hits": [
+                  "awd"
+                ],
+                "identity_match": true,
+                "identity_scope_note": null
+              },
+              "classified_kind": "ADAC",
+              "classified_market": "DE"
+            }
+          ],
+          "primary_document": {
+            "sha256": "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+            "title": "Tesla Model Y Maximum Range AWD (03/25 - 10/25): Technische Daten, Bilder, Preise | ADAC",
+            "source_id": null,
+            "source_market": "DE",
+            "content_type": "text/html; charset=utf-8",
+            "size_bytes": 1040231,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "retrieved_at": "2026-12-18T10:22:48.195982Z",
+            "http_status": 200,
+            "text_chars": 18199,
+            "restricted_local_bytes": true,
+            "used_for": [
+              "offer:tesla.model-y.juniper.long-range-awd.my2025.bev::DE"
+            ]
+          },
+          "matched_document": {
+            "sha256": "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+            "title": "Tesla Model Y Maximum Range AWD (03/25 - 10/25): Technische Daten, Bilder, Preise | ADAC",
+            "source_id": null,
+            "source_market": "DE",
+            "content_type": "text/html; charset=utf-8",
+            "size_bytes": 1040231,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "retrieved_at": "2026-12-18T10:22:48.195982Z",
+            "http_status": 200,
+            "text_chars": 18199,
+            "restricted_local_bytes": true,
+            "used_for": [
+              "offer:tesla.model-y.juniper.long-range-awd.my2025.bev::DE"
+            ]
+          },
+          "document_match": {
+            "document_verified": true,
+            "price_token_matched": true,
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "awd"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "proposed": {
+            "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+            "source_kind": "ADAC",
+            "source_market": "DE",
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document contains gross manufacturer list-price wording",
+            "price_date": "2026-12-17",
+            "date_precision": "DAY",
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": "VERIFIED",
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": true
+          },
+          "recovered_field_paths": [
+            "source_kind",
+            "source_market",
+            "value_status"
+          ],
+          "gaps": [
+            "explicit_iso_day_effective_date"
+          ],
+          "verification_level": "DOCUMENT_VERIFIED",
+          "source_evidence": {
+            "sha256": "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+            "title": "Tesla Model Y Maximum Range AWD (03/25 - 10/25): Technische Daten, Bilder, Preise | ADAC",
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "DE",
+            "locator": {
+              "kind": "text_offset",
+              "offset": 6404,
+              "snippet": "ohne Befreiung/Jahr (kann durch WLTP abweichen) 74 Euro CO2-Effizienzklasse A Grundpreis 52990 Euro Motor und Antrieb Kategorie Herstellerangabe Motorart Elektro Motorcode 3D3(front);4D3(rear) Leistung maximal in k",
+              "token": "52990"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "awd"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "date_conflict": false,
+          "nexus_observation": null,
+          "atlas_record_id": null,
+          "catalog_file": null,
+          "existing_date_not_newly_verified": true
+        }
+      ],
+      "requirements": [
+        {
+          "requirement": "current_official_market_price",
+          "required_for": "DE",
+          "status": "RECOVERED_CANDIDATE",
+          "value": 52990.0,
+          "evidence_sha256": "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 6404,
+            "snippet": "ohne Befreiung/Jahr (kann durch WLTP abweichen) 74 Euro CO2-Effizienzklasse A Grundpreis 52990 Euro Motor und Antrieb Kategorie Herstellerangabe Motorart Elektro Motorcode 3D3(front);4D3(rear) Leistung maximal in k",
+            "token": "52990"
+          },
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+          "non_admissible_match_note": null
+        },
+        {
+          "requirement": "gross_price_basis",
+          "required_for": "DE",
+          "status": "RECOVERED_CANDIDATE",
+          "value": "oem_list_price_brutto_eur",
+          "basis_evidence_level": "DOCUMENT_TEXT"
+        },
+        {
+          "requirement": "price_date",
+          "required_for": "DE",
+          "status": "PARTIAL_EXISTING_DATE_NOT_NEWLY_DOCUMENTED",
+          "value": "2026-12-17",
+          "precision": "DAY",
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          }
+        },
+        {
+          "requirement": "exact_variant_identity",
+          "required_for": "DE",
+          "status": "VERIFIED_CANDIDATE",
+          "identity_match": {
+            "make_match": true,
+            "model_match": true,
+            "variant_hits": [
+              "awd"
+            ],
+            "identity_match": true,
+            "identity_scope_note": null
+          },
+          "row_identity_status": "RESOLVED_CONFIGURATION"
+        },
+        {
+          "requirement": "wltp_consumption",
+          "required_for": "DE",
+          "status": "RECOVERED_CANDIDATE",
+          "assertions": [
+            {
+              "value": 15.0,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe",
+              "locator": {
+                "kind": "text_offset",
+                "offset": 5088,
+                "token": "15",
+                "snippet": "Maximum Range AWD (03/25 - 10/25) 1 © ADAC Grundpreis 52.990 € Kraftstoff Strom Verbrauch 15,3 kWh/100 km Leistung 324 kW (440 PS) Zum Fahrzeugvergleich hinzufügen Zu meinen Fahrzeugen hinzufügen Alle Modelle Tes",
+                "record_path": "specs.wltp_consumption_kwh_100km",
+                "record_section": null
+              }
+            }
+          ]
+        },
+        {
+          "requirement": "electric_peak_power",
+          "required_for": "DE",
+          "status": "NOT_RECOVERED",
+          "assertions": [
+            {
+              "value": 338.0,
+              "verification_level": "REFERENCE_RESOLVED",
+              "source_sha256": null
+            }
+          ]
+        },
+        {
+          "requirement": "electric_continuous_power_30min",
+          "required_for": "DE",
+          "status": "NOT_RECOVERED",
+          "assertions": [
+            {
+              "value": 165.0,
+              "verification_level": "UNRECOVERABLE",
+              "basis": null,
+              "gaps": [
+                "source_document_with_value",
+                "measurement_basis",
+                "statutory_evidence_not_fully_recovered"
+              ],
+              "source_sha256": null
+            }
+          ]
+        },
+        {
+          "requirement": "mass_fields",
+          "required_for": "DE",
+          "status": "NOT_RECOVERED",
+          "curb_weight_recovered": false,
+          "gross_weight_recovered": false,
+          "gross_vehicle_weight_assertions": [
+            {
+              "value": 2515.0,
+              "verification_level": "REFERENCE_RESOLVED",
+              "source_sha256": null
+            }
+          ]
+        },
+        {
+          "requirement": "at_own_weight_eigengewicht",
+          "required_for": "DE",
+          "status": "NOT_REQUIRED_FOR_DE_ONLY_ASSESSMENT",
+          "assertions": [
+            {
+              "value": 1997.0,
+              "verification_level": "UNRECOVERABLE",
+              "gaps": [
+                "source_document_with_value",
+                "source_kind_admissible",
+                "source_market_admissible",
+                "measurement_basis",
+                "AT_EIGENGEWICHT_DOCUMENT_NOT_FOUND",
+                "statutory_evidence_not_fully_recovered"
+              ],
+              "note": "AT Eigengewicht not documented; curb weight/EU weight/derived value is not AT own weight"
+            }
+          ]
+        },
+        {
+          "requirement": "battery_capacity",
+          "required_for": "DE",
+          "status": "RECOVERED_CANDIDATE",
+          "assertions": [
+            {
+              "value": 79.0,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe"
+            }
+          ]
+        }
+      ],
+      "source_document_hashes": [
+        "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe"
+      ],
+      "source_field_locators": [
+        {
+          "field": "battery_usable_kwh",
+          "value": 79.0,
+          "sha256": "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 7114,
+            "token": "79",
+            "snippet": "tromotor 2) 158 kW (215 PS) / n.b. Nm Maße und Gewichte Kategorie Herstellerangabe Länge 4790 mm Breite 1921 mm Breite (inkl. Außenspiegel) 2129 mm Höhe 1624 mm Radstand 2890 mm Bodenfreiheit maximal 167 mm Wende",
+            "record_path": "specs.battery_usable_kwh",
+            "record_section": null
+          }
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 83.0,
+          "sha256": "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 8548,
+            "token": "83",
+            "snippet": "z.B. Lithiumionen, Feststoff etc.) Nickel-Mangan-Cobalt Batteriekapazität (Brutto) in kWh 83,0 Batteriekapazität (Netto) in kWh 79,0 Ladeanschlussposition Fahrerseite hinten AC-Ladeanschluss am Fahrzeug Typ 2 DC-",
+            "record_path": "specs.battery_gross_kwh",
+            "record_section": null
+          }
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.0,
+          "sha256": "23ab89072a7afcacb88db2a7b133380f9efa037fba105485786b4ee87b642bfe",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 5088,
+            "token": "15",
+            "snippet": "Maximum Range AWD (03/25 - 10/25) 1 © ADAC Grundpreis 52.990 € Kraftstoff Strom Verbrauch 15,3 kWh/100 km Leistung 324 kW (440 PS) Zum Fahrzeugvergleich hinzufügen Zu meinen Fahrzeugen hinzufügen Alle Modelle Tes",
+            "record_path": "specs.wltp_consumption_kwh_100km",
+            "record_section": null
+          }
+        }
+      ],
+      "conflicts": [],
+      "account": {
+        "price_document_recovered": true,
+        "gross_basis_candidate_recovered": true,
+        "explicit_day_price_date_recovered": false,
+        "variant_identity_candidate": true,
+        "technical_fields_recovered": false,
+        "at_own_weight_required_and_recovered": "not_required_for_DE",
+        "documentary_reconstruction_complete": false,
+        "remaining_human_review_requirements": [
+          "Owner approval of recovered evidence candidates and price classification",
+          "Human source review of field locators",
+          "AT-specific own weight evidence was not imposed on DE; DE price date/day must meet German policy if required",
+          "Fill not-recovered requirements shown in the checklist"
+        ],
+        "no_admission_claim": true
+      }
+    },
+    {
+      "canonical_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+      "variant_label": "Long Range RWD",
+      "market": "AT",
+      "market_pair_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev::AT",
+      "row_found": true,
+      "row_digest_at_c79": "070e9b9b0d158cc5b0c7c2bf3eaa6e252d03d41ac6a926f79f90f5e88c4fb2e8",
+      "official_offer_recovery": [
+        {
+          "pair_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev::AT",
+          "canonical_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+          "market": "AT",
+          "offer_index_in_row": 0,
+          "offer_identity": {
+            "market": "AT",
+            "country": null,
+            "source_id": "NEXUS #281",
+            "source_ids": [
+              "NEXUS #281"
+            ],
+            "source_url": null,
+            "price_value": 49990.0,
+            "currency": "EUR",
+            "price_basis": "uvp_gross",
+            "price_date": "2026-12",
+            "note": null
+          },
+          "current": {
+            "source_url": null,
+            "source_kind": null,
+            "source_market": null,
+            "price_value": 49990.0,
+            "price_basis": "uvp_gross",
+            "price_date": "2026-12",
+            "vat_status": null,
+            "value_status": null
+          },
+          "resolved_references": [
+            {
+              "url": "https://www.tesla.com/de_at/modely/design",
+              "role": "nexus_observation",
+              "label": "nexus_obs:281:tesla.model-y.juniper.long-range-rwd",
+              "nexus_observation_id": "281:tesla.model-y.juniper.long-range-rwd"
+            }
+          ],
+          "resolved_urls": [
+            "https://www.tesla.com/de_at/modely/design"
+          ],
+          "source_documents": [],
+          "primary_document": null,
+          "matched_document": null,
+          "document_match": {
+            "document_verified": false,
+            "price_token_matched": false,
+            "identity_match": null
+          },
+          "proposed": {
+            "source_url": "https://www.tesla.com/de_at/modely/design",
+            "source_kind": "OEM",
+            "source_market": "AT",
+            "price_basis": null,
+            "price_basis_evidence_level": null,
+            "price_basis_reason": null,
+            "price_date": "2026-12",
+            "date_precision": "MONTH",
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": null,
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": false
+          },
+          "recovered_field_paths": [
+            "source_url",
+            "source_kind",
+            "source_market"
+          ],
+          "gaps": [
+            "price_basis_admissible",
+            "explicit_iso_day_effective_date",
+            "document_price_and_identity_match",
+            "value_status_verified_candidate"
+          ],
+          "verification_level": "METADATA_RECOVERED",
+          "source_evidence": null,
+          "date_conflict": false,
+          "nexus_observation": {
+            "id": "281:tesla.model-y.juniper.long-range-rwd",
+            "source_url": "https://www.tesla.com/de_at/modely/design",
+            "market": null
+          },
+          "atlas_record_id": null,
+          "catalog_file": null,
+          "existing_date_not_newly_verified": true
+        }
+      ],
+      "requirements": [
+        {
+          "requirement": "current_official_market_price",
+          "required_for": "AT",
+          "status": "NOT_RECOVERED",
+          "value": null,
+          "evidence_sha256": null,
+          "locator": null,
+          "source_url": null,
+          "non_admissible_match_note": null
+        },
+        {
+          "requirement": "gross_price_basis",
+          "required_for": "AT",
+          "status": "NOT_RECOVERED",
+          "value": null,
+          "basis_evidence_level": null
+        },
+        {
+          "requirement": "price_date",
+          "required_for": "AT",
+          "status": "PARTIAL_EXISTING_DATE_NOT_NEWLY_DOCUMENTED",
+          "value": "2026-12",
+          "precision": "MONTH",
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          }
+        },
+        {
+          "requirement": "exact_variant_identity",
+          "required_for": "AT",
+          "status": "REQUIRES_HUMAN_REVIEW",
+          "identity_match": null,
+          "row_identity_status": "RESOLVED_CONFIGURATION"
+        },
+        {
+          "requirement": "wltp_consumption",
+          "required_for": "AT",
+          "status": "NOT_RECOVERED",
+          "assertions": [
+            {
+              "value": 14.5,
+              "verification_level": "REFERENCE_RESOLVED",
+              "source_sha256": null,
+              "locator": null
+            }
+          ]
+        },
+        {
+          "requirement": "electric_peak_power",
+          "required_for": "AT",
+          "status": "RECOVERED_CANDIDATE",
+          "assertions": [
+            {
+              "value": 220.0,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e"
+            }
+          ]
+        },
+        {
+          "requirement": "electric_continuous_power_30min",
+          "required_for": "AT",
+          "status": "NOT_RECOVERED",
+          "assertions": [
+            {
+              "value": 114.0,
+              "verification_level": "UNRECOVERABLE",
+              "basis": null,
+              "gaps": [
+                "source_document_with_value",
+                "measurement_basis",
+                "statutory_evidence_not_fully_recovered"
+              ],
+              "source_sha256": null
+            }
+          ]
+        },
+        {
+          "requirement": "mass_fields",
+          "required_for": "AT",
+          "status": "NOT_RECOVERED",
+          "curb_weight_recovered": false,
+          "gross_weight_recovered": false,
+          "gross_vehicle_weight_assertions": [
+            {
+              "value": 2445.0,
+              "verification_level": "REFERENCE_RESOLVED",
+              "source_sha256": null
+            }
+          ]
+        },
+        {
+          "requirement": "at_own_weight_eigengewicht",
+          "required_for": "AT",
+          "status": "NOT_RECOVERED_REQUIRES_AT_EIGENGEWICHT_SOURCE",
+          "assertions": [
+            {
+              "value": 1901.0,
+              "verification_level": "UNRECOVERABLE",
+              "gaps": [
+                "source_document_with_value",
+                "source_kind_admissible",
+                "source_market_admissible",
+                "measurement_basis",
+                "AT_EIGENGEWICHT_DOCUMENT_NOT_FOUND",
+                "statutory_evidence_not_fully_recovered"
+              ],
+              "note": "AT Eigengewicht not documented; curb weight/EU weight/derived value is not AT own weight"
+            }
+          ]
+        },
+        {
+          "requirement": "battery_capacity",
+          "required_for": "AT",
+          "status": "RECOVERED_CANDIDATE",
+          "assertions": [
+            {
+              "value": 79.0,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e"
+            }
+          ]
+        }
+      ],
+      "source_document_hashes": [
+        "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e"
+      ],
+      "source_field_locators": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 220.0,
+          "sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 5115,
+            "token": "220",
+            "snippet": "- 10/25) 1 © ADAC Grundpreis 49.990 € Kraftstoff Strom Verbrauch 14,2 kWh/100 km Leistung 220 kW (299 PS) Zum Fahrzeugvergleich hinzufügen Zu meinen Fahrzeugen hinzufügen Alle Modelle Testergebnis November 2025 Te",
+            "record_path": "specs.electric_peak_power_kw",
+            "record_section": null
+          }
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 79.0,
+          "sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 8543,
+            "token": "79",
+            "snippet": "ktromotor 1) 220 kW (299 PS) / 420 Nm Maße und Gewichte Kategorie Herstellerangabe Länge 4790 mm Breite 1921 mm Breite (inkl. Außenspiegel) 2129 mm Höhe 1624 mm Radstand 2890 mm Bodenfreiheit maximal 167 mm Wende",
+            "record_path": "specs.battery_usable_kwh",
+            "record_section": null
+          }
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 83.0,
+          "sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 9977,
+            "token": "83",
+            "snippet": "z.B. Lithiumionen, Feststoff etc.) Nickel-Mangan-Cobalt Batteriekapazität (Brutto) in kWh 83,0 Batteriekapazität (Netto) in kWh 79,0 Ladeanschlussposition Fahrerseite hinten AC-Ladeanschluss am Fahrzeug Typ 2 DC-",
+            "record_path": "specs.battery_gross_kwh",
+            "record_section": null
+          }
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 603.0,
+          "sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 21490,
+            "token": "603",
+            "snippet": "kW (299 PS) Temperatur 10 °C -10 30 Geschwindigkeit 90 km/h 50 130 Berechnete Reichweite 603 km (Reichweite laut Hersteller: 622 km) Ladekurve Dieses Diagramm zeigt die Ladekurve des Fahrzeugs. Geben Sie hier den",
+            "record_path": "specs.wltp_range_km",
+            "record_section": null
+          }
+        }
+      ],
+      "conflicts": [],
+      "account": {
+        "price_document_recovered": false,
+        "gross_basis_candidate_recovered": false,
+        "explicit_day_price_date_recovered": false,
+        "variant_identity_candidate": false,
+        "technical_fields_recovered": false,
+        "at_own_weight_required_and_recovered": false,
+        "documentary_reconstruction_complete": false,
+        "remaining_human_review_requirements": [
+          "Owner approval of recovered evidence candidates and price classification",
+          "Human source review of field locators",
+          "AT official market price/technical source remains inaccessible (HTTP 403); AT own weight requires manufacturer/CoC evidence",
+          "Fill not-recovered requirements shown in the checklist"
+        ],
+        "no_admission_claim": true
+      }
+    },
+    {
+      "canonical_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+      "variant_label": "Long Range RWD",
+      "market": "DE",
+      "market_pair_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev::DE",
+      "row_found": true,
+      "row_digest_at_c79": "070e9b9b0d158cc5b0c7c2bf3eaa6e252d03d41ac6a926f79f90f5e88c4fb2e8",
+      "official_offer_recovery": [
+        {
+          "pair_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev::DE",
+          "canonical_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+          "market": "DE",
+          "offer_index_in_row": 1,
+          "offer_identity": {
+            "market": "DE",
+            "country": "DE",
+            "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+            "source_ids": [
+              "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+            ],
+            "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+            "price_value": 49990.0,
+            "currency": "EUR",
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_date": "2026-12-17",
+            "note": "ADAC exact trim page (Tesla Model Y Maximum Range RWD, 220 kW, 06/25-10/25): Leergewicht (EU) 1976 kg -> 1976 - 75 = 1901 kg; Grundpreis DE 49.990 EUR. Tesla AT official 30-minute power table (https://www.tesla.com/de_at/support/maximum-30-minute-power-values): Maximale Reichweite Hinterradantrieb 114 kW (rear)."
+          },
+          "current": {
+            "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+            "source_kind": null,
+            "source_market": null,
+            "price_value": 49990.0,
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_date": "2026-12-17",
+            "vat_status": "brutto_incl_vat",
+            "value_status": null
+          },
+          "resolved_references": [
+            {
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+              "role": "offer_source_url",
+              "label": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+            },
+            {
+              "url": "https://www.tesla.com/de_at/support/maximum-30-minute-power-values",
+              "role": "note_url",
+              "label": "note-url"
+            }
+          ],
+          "resolved_urls": [
+            "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+            "https://www.tesla.com/de_at/support/maximum-30-minute-power-values"
+          ],
+          "source_documents": [
+            {
+              "role": "offer_source_url",
+              "reference_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+              "doc": {
+                "sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e",
+                "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+                "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+                "title": "Tesla Model Y Maximum Range (06/25 - 10/25): Technische Daten, Bilder, Preise | ADAC",
+                "source_id": null,
+                "source_market": "DE",
+                "content_type": "text/html; charset=utf-8",
+                "size_bytes": 1114183,
+                "origin": "B023_FETCH",
+                "previously_archived": false,
+                "retrieved_at": "2026-12-18T10:22:48.959481Z",
+                "http_status": 200,
+                "text_chars": 23727,
+                "restricted_local_bytes": true,
+                "used_for": [
+                  "offer:tesla.model-y.juniper.long-range-rwd.my2025.bev::DE"
+                ]
+              },
+              "price_token": {
+                "token": "49.990",
+                "snippet": "d geladen 1 von 6 1 von 6 Tesla Model Y Maximum Range (06/25 - 10/25) 1 © ADAC Grundpreis 49.990 € Kraftstoff Strom Verbrauch 14,2 kWh/100 km Leistung 220 kW (299 PS) Zum Fahrzeugvergleich hinzufügen Zu meinen Fahrze",
+                "offset": 5054
+              },
+              "identity": {
+                "make_match": true,
+                "model_match": true,
+                "variant_hits": [
+                  "maximum"
+                ],
+                "identity_match": true,
+                "identity_scope_note": null
+              },
+              "classified_kind": "ADAC",
+              "classified_market": "DE"
+            }
+          ],
+          "primary_document": {
+            "sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+            "title": "Tesla Model Y Maximum Range (06/25 - 10/25): Technische Daten, Bilder, Preise | ADAC",
+            "source_id": null,
+            "source_market": "DE",
+            "content_type": "text/html; charset=utf-8",
+            "size_bytes": 1114183,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "retrieved_at": "2026-12-18T10:22:48.959481Z",
+            "http_status": 200,
+            "text_chars": 23727,
+            "restricted_local_bytes": true,
+            "used_for": [
+              "offer:tesla.model-y.juniper.long-range-rwd.my2025.bev::DE"
+            ]
+          },
+          "matched_document": {
+            "sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+            "title": "Tesla Model Y Maximum Range (06/25 - 10/25): Technische Daten, Bilder, Preise | ADAC",
+            "source_id": null,
+            "source_market": "DE",
+            "content_type": "text/html; charset=utf-8",
+            "size_bytes": 1114183,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "retrieved_at": "2026-12-18T10:22:48.959481Z",
+            "http_status": 200,
+            "text_chars": 23727,
+            "restricted_local_bytes": true,
+            "used_for": [
+              "offer:tesla.model-y.juniper.long-range-rwd.my2025.bev::DE"
+            ]
+          },
+          "document_match": {
+            "document_verified": true,
+            "price_token_matched": true,
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "maximum"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "proposed": {
+            "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+            "source_kind": "ADAC",
+            "source_market": "DE",
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document contains gross manufacturer list-price wording",
+            "price_date": "2026-12-17",
+            "date_precision": "DAY",
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": "VERIFIED",
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": true
+          },
+          "recovered_field_paths": [
+            "source_kind",
+            "source_market",
+            "value_status"
+          ],
+          "gaps": [
+            "explicit_iso_day_effective_date"
+          ],
+          "verification_level": "DOCUMENT_VERIFIED",
+          "source_evidence": {
+            "sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+            "title": "Tesla Model Y Maximum Range (06/25 - 10/25): Technische Daten, Bilder, Preise | ADAC",
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "DE",
+            "locator": {
+              "kind": "text_offset",
+              "offset": 5054,
+              "snippet": "d geladen 1 von 6 1 von 6 Tesla Model Y Maximum Range (06/25 - 10/25) 1 © ADAC Grundpreis 49.990 € Kraftstoff Strom Verbrauch 14,2 kWh/100 km Leistung 220 kW (299 PS) Zum Fahrzeugvergleich hinzufügen Zu meinen Fahrze",
+              "token": "49.990"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "maximum"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "date_conflict": false,
+          "nexus_observation": null,
+          "atlas_record_id": null,
+          "catalog_file": null,
+          "existing_date_not_newly_verified": true
+        }
+      ],
+      "requirements": [
+        {
+          "requirement": "current_official_market_price",
+          "required_for": "DE",
+          "status": "RECOVERED_CANDIDATE",
+          "value": 49990.0,
+          "evidence_sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 5054,
+            "snippet": "d geladen 1 von 6 1 von 6 Tesla Model Y Maximum Range (06/25 - 10/25) 1 © ADAC Grundpreis 49.990 € Kraftstoff Strom Verbrauch 14,2 kWh/100 km Leistung 220 kW (299 PS) Zum Fahrzeugvergleich hinzufügen Zu meinen Fahrze",
+            "token": "49.990"
+          },
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+          "non_admissible_match_note": null
+        },
+        {
+          "requirement": "gross_price_basis",
+          "required_for": "DE",
+          "status": "RECOVERED_CANDIDATE",
+          "value": "oem_list_price_brutto_eur",
+          "basis_evidence_level": "DOCUMENT_TEXT"
+        },
+        {
+          "requirement": "price_date",
+          "required_for": "DE",
+          "status": "PARTIAL_EXISTING_DATE_NOT_NEWLY_DOCUMENTED",
+          "value": "2026-12-17",
+          "precision": "DAY",
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          }
+        },
+        {
+          "requirement": "exact_variant_identity",
+          "required_for": "DE",
+          "status": "VERIFIED_CANDIDATE",
+          "identity_match": {
+            "make_match": true,
+            "model_match": true,
+            "variant_hits": [
+              "maximum"
+            ],
+            "identity_match": true,
+            "identity_scope_note": null
+          },
+          "row_identity_status": "RESOLVED_CONFIGURATION"
+        },
+        {
+          "requirement": "wltp_consumption",
+          "required_for": "DE",
+          "status": "NOT_RECOVERED",
+          "assertions": [
+            {
+              "value": 14.5,
+              "verification_level": "REFERENCE_RESOLVED",
+              "source_sha256": null,
+              "locator": null
+            }
+          ]
+        },
+        {
+          "requirement": "electric_peak_power",
+          "required_for": "DE",
+          "status": "RECOVERED_CANDIDATE",
+          "assertions": [
+            {
+              "value": 220.0,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e"
+            }
+          ]
+        },
+        {
+          "requirement": "electric_continuous_power_30min",
+          "required_for": "DE",
+          "status": "NOT_RECOVERED",
+          "assertions": [
+            {
+              "value": 114.0,
+              "verification_level": "UNRECOVERABLE",
+              "basis": null,
+              "gaps": [
+                "source_document_with_value",
+                "measurement_basis",
+                "statutory_evidence_not_fully_recovered"
+              ],
+              "source_sha256": null
+            }
+          ]
+        },
+        {
+          "requirement": "mass_fields",
+          "required_for": "DE",
+          "status": "NOT_RECOVERED",
+          "curb_weight_recovered": false,
+          "gross_weight_recovered": false,
+          "gross_vehicle_weight_assertions": [
+            {
+              "value": 2445.0,
+              "verification_level": "REFERENCE_RESOLVED",
+              "source_sha256": null
+            }
+          ]
+        },
+        {
+          "requirement": "at_own_weight_eigengewicht",
+          "required_for": "DE",
+          "status": "NOT_REQUIRED_FOR_DE_ONLY_ASSESSMENT",
+          "assertions": [
+            {
+              "value": 1901.0,
+              "verification_level": "UNRECOVERABLE",
+              "gaps": [
+                "source_document_with_value",
+                "source_kind_admissible",
+                "source_market_admissible",
+                "measurement_basis",
+                "AT_EIGENGEWICHT_DOCUMENT_NOT_FOUND",
+                "statutory_evidence_not_fully_recovered"
+              ],
+              "note": "AT Eigengewicht not documented; curb weight/EU weight/derived value is not AT own weight"
+            }
+          ]
+        },
+        {
+          "requirement": "battery_capacity",
+          "required_for": "DE",
+          "status": "RECOVERED_CANDIDATE",
+          "assertions": [
+            {
+              "value": 79.0,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e"
+            }
+          ]
+        }
+      ],
+      "source_document_hashes": [
+        "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e"
+      ],
+      "source_field_locators": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 220.0,
+          "sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 5115,
+            "token": "220",
+            "snippet": "- 10/25) 1 © ADAC Grundpreis 49.990 € Kraftstoff Strom Verbrauch 14,2 kWh/100 km Leistung 220 kW (299 PS) Zum Fahrzeugvergleich hinzufügen Zu meinen Fahrzeugen hinzufügen Alle Modelle Testergebnis November 2025 Te",
+            "record_path": "specs.electric_peak_power_kw",
+            "record_section": null
+          }
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 79.0,
+          "sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 8543,
+            "token": "79",
+            "snippet": "ktromotor 1) 220 kW (299 PS) / 420 Nm Maße und Gewichte Kategorie Herstellerangabe Länge 4790 mm Breite 1921 mm Breite (inkl. Außenspiegel) 2129 mm Höhe 1624 mm Radstand 2890 mm Bodenfreiheit maximal 167 mm Wende",
+            "record_path": "specs.battery_usable_kwh",
+            "record_section": null
+          }
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 83.0,
+          "sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 9977,
+            "token": "83",
+            "snippet": "z.B. Lithiumionen, Feststoff etc.) Nickel-Mangan-Cobalt Batteriekapazität (Brutto) in kWh 83,0 Batteriekapazität (Netto) in kWh 79,0 Ladeanschlussposition Fahrerseite hinten AC-Ladeanschluss am Fahrzeug Typ 2 DC-",
+            "record_path": "specs.battery_gross_kwh",
+            "record_section": null
+          }
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 603.0,
+          "sha256": "c1a3c37c6db711a8477afb480d65682f412ce542ac9299465a80a5f9ead4a33e",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 21490,
+            "token": "603",
+            "snippet": "kW (299 PS) Temperatur 10 °C -10 30 Geschwindigkeit 90 km/h 50 130 Berechnete Reichweite 603 km (Reichweite laut Hersteller: 622 km) Ladekurve Dieses Diagramm zeigt die Ladekurve des Fahrzeugs. Geben Sie hier den",
+            "record_path": "specs.wltp_range_km",
+            "record_section": null
+          }
+        }
+      ],
+      "conflicts": [],
+      "account": {
+        "price_document_recovered": true,
+        "gross_basis_candidate_recovered": true,
+        "explicit_day_price_date_recovered": false,
+        "variant_identity_candidate": true,
+        "technical_fields_recovered": false,
+        "at_own_weight_required_and_recovered": "not_required_for_DE",
+        "documentary_reconstruction_complete": false,
+        "remaining_human_review_requirements": [
+          "Owner approval of recovered evidence candidates and price classification",
+          "Human source review of field locators",
+          "AT-specific own weight evidence was not imposed on DE; DE price date/day must meet German policy if required",
+          "Fill not-recovered requirements shown in the checklist"
+        ],
+        "no_admission_claim": true
+      }
+    },
+    {
+      "canonical_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+      "variant_label": "Performance AWD",
+      "market": "AT",
+      "market_pair_id": "tesla.model-y.juniper.performance.awd.my2025.bev::AT",
+      "row_found": true,
+      "row_digest_at_c79": "72a2662826fdfe01bf867f620d1d69cb312a358e5c5cd47becc6b1a58df0e006",
+      "official_offer_recovery": [
+        {
+          "pair_id": "tesla.model-y.juniper.performance.awd.my2025.bev::AT",
+          "canonical_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+          "market": "AT",
+          "offer_index_in_row": 0,
+          "offer_identity": {
+            "market": "AT",
+            "country": null,
+            "source_id": "NEXUS #281",
+            "source_ids": [
+              "NEXUS #281"
+            ],
+            "source_url": null,
+            "price_value": 62990.0,
+            "currency": "EUR",
+            "price_basis": "uvp_gross",
+            "price_date": "2026-12",
+            "note": null
+          },
+          "current": {
+            "source_url": null,
+            "source_kind": null,
+            "source_market": null,
+            "price_value": 62990.0,
+            "price_basis": "uvp_gross",
+            "price_date": "2026-12",
+            "vat_status": null,
+            "value_status": null
+          },
+          "resolved_references": [
+            {
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+              "role": "nexus_observation",
+              "label": "nexus_obs:281:tesla.model-y.juniper.performance",
+              "nexus_observation_id": "281:tesla.model-y.juniper.performance"
+            }
+          ],
+          "resolved_urls": [
+            "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/"
+          ],
+          "source_documents": [
+            {
+              "role": "nexus_observation",
+              "reference_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+              "doc": {
+                "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+                "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+                "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+                "title": "Tesla Model Y im Test: Welche Version ist die beste?",
+                "source_id": null,
+                "source_market": "DE",
+                "content_type": "text/html; charset=utf-8",
+                "size_bytes": 774699,
+                "origin": "B023_FETCH",
+                "previously_archived": false,
+                "retrieved_at": "2026-12-18T10:22:51.626710Z",
+                "http_status": 200,
+                "text_chars": 21125,
+                "restricted_local_bytes": true,
+                "used_for": [
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:electric_peak_power_kw",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_usable_kwh",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_gross_kwh",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_consumption_kwh_100km",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_consumption_kwh_100km",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_range_km",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_range_km",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:curb_weight_kg",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:gross_vehicle_weight_kg",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:electric_peak_power_kw",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_usable_kwh",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_gross_kwh",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_consumption_kwh_100km",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_consumption_kwh_100km",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_range_km",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_range_km",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:curb_weight_kg",
+                  "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:gross_vehicle_weight_kg",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_peak_power_kw",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_usable_kwh",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_gross_kwh",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_consumption_kwh_100km",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_range_km",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:measured_range_km",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:curb_weight_kg",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:gross_vehicle_weight_kg",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_peak_power_kw",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_usable_kwh",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_gross_kwh",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_consumption_kwh_100km",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_range_km",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:measured_range_km",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:curb_weight_kg",
+                  "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:gross_vehicle_weight_kg"
+                ]
+              },
+              "price_token": {
+                "token": "62.990",
+                "snippet": "wohl das Basismodell Standard (ab 39.990 Euro) als auch das Topmodell Performance AWD (ab 62.990 Euro) ausführlich getestet. Die Ergebnisse beschreiben von daher die Bandbreite im Angebot des Model Y. Model Y Standar",
+                "offset": 6868
+              },
+              "identity": {
+                "make_match": true,
+                "model_match": true,
+                "variant_hits": [
+                  "performance"
+                ],
+                "identity_match": true,
+                "identity_scope_note": null
+              },
+              "classified_kind": "ADAC",
+              "classified_market": "DE"
+            }
+          ],
+          "primary_document": {
+            "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "title": "Tesla Model Y im Test: Welche Version ist die beste?",
+            "source_id": null,
+            "source_market": "DE",
+            "content_type": "text/html; charset=utf-8",
+            "size_bytes": 774699,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "retrieved_at": "2026-12-18T10:22:51.626710Z",
+            "http_status": 200,
+            "text_chars": 21125,
+            "restricted_local_bytes": true,
+            "used_for": [
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:gross_vehicle_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:gross_vehicle_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:gross_vehicle_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:gross_vehicle_weight_kg"
+            ]
+          },
+          "matched_document": {
+            "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "title": "Tesla Model Y im Test: Welche Version ist die beste?",
+            "source_id": null,
+            "source_market": "DE",
+            "content_type": "text/html; charset=utf-8",
+            "size_bytes": 774699,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "retrieved_at": "2026-12-18T10:22:51.626710Z",
+            "http_status": 200,
+            "text_chars": 21125,
+            "restricted_local_bytes": true,
+            "used_for": [
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:gross_vehicle_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.performance.awd.my2025.bev:gross_vehicle_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:gross_vehicle_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:electric_peak_power_kw",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_usable_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:battery_gross_kwh",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_consumption_kwh_100km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:wltp_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:measured_range_km",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:curb_weight_kg",
+              "assertion-nexus:tesla.model-y.juniper.standard-rwd.my2025.bev:gross_vehicle_weight_kg"
+            ]
+          },
+          "document_match": {
+            "document_verified": true,
+            "price_token_matched": true,
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "performance"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "proposed": {
+            "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "source_kind": "ADAC",
+            "source_market": "DE",
+            "price_basis": "financing_or_promotional",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document uses financing/leasing language",
+            "price_date": "2026-12",
+            "date_precision": "MONTH",
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": null,
+            "source_kind_allowed_for_market": false,
+            "source_market_matches_pair": false,
+            "price_basis_admissible": false
+          },
+          "recovered_field_paths": [
+            "source_url",
+            "source_kind",
+            "source_market",
+            "price_basis"
+          ],
+          "gaps": [
+            "source_kind_admissible_for_market",
+            "source_market_matches_pair",
+            "price_basis_admissible",
+            "explicit_iso_day_effective_date",
+            "value_status_verified_candidate"
+          ],
+          "verification_level": "DOCUMENT_VERIFIED",
+          "source_evidence": {
+            "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "title": "Tesla Model Y im Test: Welche Version ist die beste?",
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "DE",
+            "locator": {
+              "kind": "text_offset",
+              "offset": 6868,
+              "snippet": "wohl das Basismodell Standard (ab 39.990 Euro) als auch das Topmodell Performance AWD (ab 62.990 Euro) ausführlich getestet. Die Ergebnisse beschreiben von daher die Bandbreite im Angebot des Model Y. Model Y Standar",
+              "token": "62.990"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "performance"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "date_conflict": false,
+          "nexus_observation": {
+            "id": "281:tesla.model-y.juniper.performance",
+            "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+            "market": null
+          },
+          "atlas_record_id": null,
+          "catalog_file": null,
+          "existing_date_not_newly_verified": true
+        }
+      ],
+      "requirements": [
+        {
+          "requirement": "current_official_market_price",
+          "required_for": "AT",
+          "status": "DOCUMENT_MATCH_NON_ADMISSIBLE_SOURCE_FOR_MARKET_NOT_RECOVERED",
+          "value": 62990.0,
+          "evidence_sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 6868,
+            "snippet": "wohl das Basismodell Standard (ab 39.990 Euro) als auch das Topmodell Performance AWD (ab 62.990 Euro) ausführlich getestet. Die Ergebnisse beschreiben von daher die Bandbreite im Angebot des Model Y. Model Y Standar",
+            "token": "62.990"
+          },
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+          "non_admissible_match_note": "Matched document is for another market/source class and is not admissible as the official price evidence for this pair."
+        },
+        {
+          "requirement": "gross_price_basis",
+          "required_for": "AT",
+          "status": "NOT_RECOVERED",
+          "value": "financing_or_promotional",
+          "basis_evidence_level": "DOCUMENT_TEXT"
+        },
+        {
+          "requirement": "price_date",
+          "required_for": "AT",
+          "status": "PARTIAL_EXISTING_DATE_NOT_NEWLY_DOCUMENTED",
+          "value": "2026-12",
+          "precision": "MONTH",
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          }
+        },
+        {
+          "requirement": "exact_variant_identity",
+          "required_for": "AT",
+          "status": "REQUIRES_HUMAN_REVIEW",
+          "identity_match": null,
+          "row_identity_status": "RESOLVED_CONFIGURATION"
+        },
+        {
+          "requirement": "wltp_consumption",
+          "required_for": "AT",
+          "status": "RECOVERED_CANDIDATE",
+          "assertions": [
+            {
+              "value": 16.2,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+              "locator": {
+                "kind": "text_offset",
+                "offset": 18862,
+                "token": "16,2",
+                "snippet": "CO2-Wert kombiniert (WLTP) 0 g/km 0 g/km Stromverbrauch kombiniert (WLTP) 13,4 kWh/100 km 16,2 kWh/100 km Batteriekapazität (Brutto) in kWh 64,5 83,0 Batteriekapazität (Netto) in kWh 60,0 79,0 Ladeleistung (kW) AC:",
+                "record_path": "specs.wltp_consumption_kwh_100km",
+                "record_section": null
+              }
+            }
+          ]
+        },
+        {
+          "requirement": "electric_peak_power",
+          "required_for": "AT",
+          "status": "RECOVERED_CANDIDATE",
+          "assertions": [
+            {
+              "value": 338.0,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2"
+            }
+          ]
+        },
+        {
+          "requirement": "electric_continuous_power_30min",
+          "required_for": "AT",
+          "status": "NOT_RECOVERED",
+          "assertions": [
+            {
+              "value": 190.0,
+              "verification_level": "UNRECOVERABLE",
+              "basis": null,
+              "gaps": [
+                "source_document_with_value",
+                "measurement_basis",
+                "statutory_evidence_not_fully_recovered"
+              ],
+              "source_sha256": null
+            }
+          ]
+        },
+        {
+          "requirement": "mass_fields",
+          "required_for": "AT",
+          "status": "RECOVERED_CANDIDATE",
+          "curb_weight_recovered": true,
+          "gross_weight_recovered": true,
+          "gross_vehicle_weight_assertions": [
+            {
+              "value": 2543.0,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "6e6ed14612b8eed99cf9a9f8860d5984ce1112b01bcc013c4cbd00794667130f"
+            }
+          ]
+        },
+        {
+          "requirement": "at_own_weight_eigengewicht",
+          "required_for": "AT",
+          "status": "NOT_RECOVERED_REQUIRES_AT_EIGENGEWICHT_SOURCE",
+          "assertions": [
+            {
+              "value": 2033.0,
+              "verification_level": "UNRECOVERABLE",
+              "gaps": [
+                "source_document_with_value",
+                "source_kind_admissible",
+                "source_market_admissible",
+                "measurement_basis",
+                "AT_EIGENGEWICHT_DOCUMENT_NOT_FOUND",
+                "statutory_evidence_not_fully_recovered"
+              ],
+              "note": "AT Eigengewicht not documented; curb weight/EU weight/derived value is not AT own weight"
+            }
+          ]
+        },
+        {
+          "requirement": "battery_capacity",
+          "required_for": "AT",
+          "status": "RECOVERED_CANDIDATE",
+          "assertions": [
+            {
+              "value": 79.0,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2"
+            }
+          ]
+        }
+      ],
+      "source_document_hashes": [
+        "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+        "6e6ed14612b8eed99cf9a9f8860d5984ce1112b01bcc013c4cbd00794667130f"
+      ],
+      "source_field_locators": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 338.0,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 14973,
+            "token": "338",
+            "snippet": "t die sportliche Spitze der Baureihe: Zwei Elektromotoren liefern eine Gesamtleistung von 338 kW/460 PS, beschleunigen das SUV in 3,5 Sekunden aus dem Stand auf 100 km/h und ermöglichen eine für E-Autos unübliche",
+            "record_path": "specs.electric_peak_power_kw",
+            "record_section": null
+          }
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 79.0,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 18960,
+            "token": "79",
+            "snippet": "/100 km Batteriekapazität (Brutto) in kWh 64,5 83,0 Batteriekapazität (Netto) in kWh 60,0 79,0 Ladeleistung (kW) AC:11,0 DC:175 AC:11,0 DC:250 Kofferraumvolumen normal 836 l 822 l Kofferraumvolumen dachhoch mit u",
+            "record_path": "specs.battery_usable_kwh",
+            "record_section": null
+          }
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 83.0,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 18917,
+            "token": "83",
+            "snippet": "kombiniert (WLTP) 13,4 kWh/100 km 16,2 kWh/100 km Batteriekapazität (Brutto) in kWh 64,5 83,0 Batteriekapazität (Netto) in kWh 60,0 79,0 Ladeleistung (kW) AC:11,0 DC:175 AC:11,0 DC:250 Kofferraumvolumen normal 8",
+            "record_path": "specs.battery_gross_kwh",
+            "record_section": null
+          }
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.2,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 18862,
+            "token": "16,2",
+            "snippet": "CO2-Wert kombiniert (WLTP) 0 g/km 0 g/km Stromverbrauch kombiniert (WLTP) 13,4 kWh/100 km 16,2 kWh/100 km Batteriekapazität (Brutto) in kWh 64,5 83,0 Batteriekapazität (Netto) in kWh 60,0 79,0 Ladeleistung (kW) AC:",
+            "record_path": "specs.wltp_consumption_kwh_100km",
+            "record_section": null
+          }
+        },
+        {
+          "field": "measured_consumption_kwh_100km",
+          "value": 20.2,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 6663,
+            "token": "20.2",
+            "snippet": "VW ID.3 27.165 5. VW ID.7 26.048 6. VW ID.4/5 21.772 7. BMW iX1 20.534 8. Mercedes CLA EQ 20.231 9. Mini Electric 17.209 10. Audi A6 e-tron 17.167 KBA-Neuzulassungen Januar bis Oktober 2026 Der ADAC hat sowohl das",
+            "record_path": "specs.measured_consumption_kwh_100km",
+            "record_section": null
+          }
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 580.0,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 18765,
+            "token": "580",
+            "snippet": "h 7,2 s 3,5 s Höchstgeschwindigkeit 201 km/h 250 km/h Reichweite WLTP (elektrisch) 525 km 580 km CO2-Wert kombiniert (WLTP) 0 g/km 0 g/km Stromverbrauch kombiniert (WLTP) 13,4 kWh/100 km 16,2 kWh/100 km Batterieka",
+            "record_path": "specs.wltp_range_km",
+            "record_section": null
+          }
+        },
+        {
+          "field": "measured_range_km",
+          "value": 443.0,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 16201,
+            "token": "443",
+            "snippet": "kel für die Performance-Variante. Die ermittelte Reichweite mit dem größeren Akku beträgt 443 Kilometer. Der Vorteil des größeren Akkus wird also durch den höheren Verbrauch wieder zunichtegemacht. Im Ranking der",
+            "record_path": "specs.measured_range_km",
+            "record_section": null
+          }
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 2108.0,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 19149,
+            "token": "2.108",
+            "snippet": "mvolumen dachhoch mit umgeklappter Rücksitzbank 2.118 l 2.138 l Leergewicht (EU) 1.981 kg 2.108 kg Zuladung 435 kg 435 kg Anhängelast ungebremst 750 kg 750 kg Anhängelast gebremst 12% 1.600 kg 1.600 kg Garantie (Fah",
+            "record_path": "specs.curb_weight_kg",
+            "record_section": null
+          }
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2543.0,
+          "sha256": "6e6ed14612b8eed99cf9a9f8860d5984ce1112b01bcc013c4cbd00794667130f",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 9992,
+            "token": "2543",
+            "snippet": "sitzbank 2138 l Rücksitzbank umklappbar Serie Leergewicht (EU) 2108 kg Zul. Gesamtgewicht 2543 kg Zuladung 435 kg Anhängelast gebremst 12% 1600 kg Anhängelast ungebremst 750 kg Stützlast 100 kg Dachlast 75 kg Karos",
+            "record_path": "specs.gross_vehicle_weight_kg",
+            "record_section": null
+          }
+        }
+      ],
+      "conflicts": [],
+      "account": {
+        "price_document_recovered": false,
+        "gross_basis_candidate_recovered": false,
+        "explicit_day_price_date_recovered": false,
+        "variant_identity_candidate": false,
+        "technical_fields_recovered": false,
+        "at_own_weight_required_and_recovered": false,
+        "documentary_reconstruction_complete": false,
+        "remaining_human_review_requirements": [
+          "Owner approval of recovered evidence candidates and price classification",
+          "Human source review of field locators",
+          "AT official market price/technical source remains inaccessible (HTTP 403); AT own weight requires manufacturer/CoC evidence",
+          "Fill not-recovered requirements shown in the checklist"
+        ],
+        "no_admission_claim": true
+      }
+    },
+    {
+      "canonical_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+      "variant_label": "Performance AWD",
+      "market": "DE",
+      "market_pair_id": "tesla.model-y.juniper.performance.awd.my2025.bev::DE",
+      "row_found": true,
+      "row_digest_at_c79": "72a2662826fdfe01bf867f620d1d69cb312a358e5c5cd47becc6b1a58df0e006",
+      "official_offer_recovery": [
+        {
+          "pair_id": "tesla.model-y.juniper.performance.awd.my2025.bev::DE",
+          "canonical_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+          "market": "DE",
+          "offer_index_in_row": 1,
+          "offer_identity": {
+            "market": "DE",
+            "country": "DE",
+            "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+            "source_ids": [
+              "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+            ],
+            "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+            "price_value": 62990.0,
+            "currency": "EUR",
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_date": "2026-12-17",
+            "note": "ADAC exact trim page (Tesla Model Y Performance AWD, 338 kW, ab 08/25): Leergewicht (EU) 2108 kg -> 2108 - 75 = 2033 kg; Grundpreis DE 62.990 EUR. Tesla AT official 30-minute power table (https://www.tesla.com/de_at/support/maximum-30-minute-power-values): Performance Allradantrieb 65 kW front + 125 kW rear = 190 kW continuous, MRO 2108 kg matches ADAC EU weight."
+          },
+          "current": {
+            "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+            "source_kind": null,
+            "source_market": null,
+            "price_value": 62990.0,
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_date": "2026-12-17",
+            "vat_status": "brutto_incl_vat",
+            "value_status": null
+          },
+          "resolved_references": [
+            {
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+              "role": "offer_source_url",
+              "label": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+            },
+            {
+              "url": "https://www.tesla.com/de_at/support/maximum-30-minute-power-values",
+              "role": "note_url",
+              "label": "note-url"
+            }
+          ],
+          "resolved_urls": [
+            "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+            "https://www.tesla.com/de_at/support/maximum-30-minute-power-values"
+          ],
+          "source_documents": [
+            {
+              "role": "offer_source_url",
+              "reference_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+              "doc": {
+                "sha256": "6e6ed14612b8eed99cf9a9f8860d5984ce1112b01bcc013c4cbd00794667130f",
+                "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+                "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+                "title": "Tesla Model Y Performance AWD (ab 08/25): Technische Daten, Bilder, Preise | ADAC",
+                "source_id": null,
+                "source_market": "DE",
+                "content_type": "text/html; charset=utf-8",
+                "size_bytes": 1124913,
+                "origin": "B023_FETCH",
+                "previously_archived": false,
+                "retrieved_at": "2026-12-18T10:22:50.922299Z",
+                "http_status": 200,
+                "text_chars": 21164,
+                "restricted_local_bytes": true,
+                "used_for": [
+                  "offer:tesla.model-y.juniper.performance.awd.my2025.bev::DE"
+                ]
+              },
+              "price_token": {
+                "token": "62.990",
+                "snippet": "wird geladen 1 von 6 1 von 6 Tesla Model Y Performance AWD (ab 08/25) 1 © ADAC Grundpreis 62.990 € Kraftstoff Strom Verbrauch 16,2 kWh/100 km Leistung 338 kW (460 PS) Zum Fahrzeugvergleich hinzufügen Zu meinen Fahrze",
+                "offset": 5033
+              },
+              "identity": {
+                "make_match": true,
+                "model_match": true,
+                "variant_hits": [
+                  "performance"
+                ],
+                "identity_match": true,
+                "identity_scope_note": null
+              },
+              "classified_kind": "ADAC",
+              "classified_market": "DE"
+            }
+          ],
+          "primary_document": {
+            "sha256": "6e6ed14612b8eed99cf9a9f8860d5984ce1112b01bcc013c4cbd00794667130f",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+            "title": "Tesla Model Y Performance AWD (ab 08/25): Technische Daten, Bilder, Preise | ADAC",
+            "source_id": null,
+            "source_market": "DE",
+            "content_type": "text/html; charset=utf-8",
+            "size_bytes": 1124913,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "retrieved_at": "2026-12-18T10:22:50.922299Z",
+            "http_status": 200,
+            "text_chars": 21164,
+            "restricted_local_bytes": true,
+            "used_for": [
+              "offer:tesla.model-y.juniper.performance.awd.my2025.bev::DE"
+            ]
+          },
+          "matched_document": {
+            "sha256": "6e6ed14612b8eed99cf9a9f8860d5984ce1112b01bcc013c4cbd00794667130f",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+            "title": "Tesla Model Y Performance AWD (ab 08/25): Technische Daten, Bilder, Preise | ADAC",
+            "source_id": null,
+            "source_market": "DE",
+            "content_type": "text/html; charset=utf-8",
+            "size_bytes": 1124913,
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "retrieved_at": "2026-12-18T10:22:50.922299Z",
+            "http_status": 200,
+            "text_chars": 21164,
+            "restricted_local_bytes": true,
+            "used_for": [
+              "offer:tesla.model-y.juniper.performance.awd.my2025.bev::DE"
+            ]
+          },
+          "document_match": {
+            "document_verified": true,
+            "price_token_matched": true,
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "performance"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "proposed": {
+            "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+            "source_kind": "ADAC",
+            "source_market": "DE",
+            "price_basis": "oem_list_price_brutto_eur",
+            "price_basis_evidence_level": "DOCUMENT_TEXT",
+            "price_basis_reason": "document contains gross manufacturer list-price wording",
+            "price_date": "2026-12-17",
+            "date_precision": "DAY",
+            "date_evidence": {
+              "raw": null,
+              "explicit_document_date": false,
+              "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+            },
+            "value_status_candidate": "VERIFIED",
+            "source_kind_allowed_for_market": true,
+            "source_market_matches_pair": true,
+            "price_basis_admissible": true
+          },
+          "recovered_field_paths": [
+            "source_kind",
+            "source_market",
+            "value_status"
+          ],
+          "gaps": [
+            "explicit_iso_day_effective_date"
+          ],
+          "verification_level": "DOCUMENT_VERIFIED",
+          "source_evidence": {
+            "sha256": "6e6ed14612b8eed99cf9a9f8860d5984ce1112b01bcc013c4cbd00794667130f",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+            "final_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+            "title": "Tesla Model Y Performance AWD (ab 08/25): Technische Daten, Bilder, Preise | ADAC",
+            "origin": "B023_FETCH",
+            "previously_archived": false,
+            "source_market": "DE",
+            "locator": {
+              "kind": "text_offset",
+              "offset": 5033,
+              "snippet": "wird geladen 1 von 6 1 von 6 Tesla Model Y Performance AWD (ab 08/25) 1 © ADAC Grundpreis 62.990 € Kraftstoff Strom Verbrauch 16,2 kWh/100 km Leistung 338 kW (460 PS) Zum Fahrzeugvergleich hinzufügen Zu meinen Fahrze",
+              "token": "62.990"
+            },
+            "identity_match": {
+              "make_match": true,
+              "model_match": true,
+              "variant_hits": [
+                "performance"
+              ],
+              "identity_match": true,
+              "identity_scope_note": null
+            }
+          },
+          "date_conflict": false,
+          "nexus_observation": null,
+          "atlas_record_id": null,
+          "catalog_file": null,
+          "existing_date_not_newly_verified": true
+        }
+      ],
+      "requirements": [
+        {
+          "requirement": "current_official_market_price",
+          "required_for": "DE",
+          "status": "RECOVERED_CANDIDATE",
+          "value": 62990.0,
+          "evidence_sha256": "6e6ed14612b8eed99cf9a9f8860d5984ce1112b01bcc013c4cbd00794667130f",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 5033,
+            "snippet": "wird geladen 1 von 6 1 von 6 Tesla Model Y Performance AWD (ab 08/25) 1 © ADAC Grundpreis 62.990 € Kraftstoff Strom Verbrauch 16,2 kWh/100 km Leistung 338 kW (460 PS) Zum Fahrzeugvergleich hinzufügen Zu meinen Fahrze",
+            "token": "62.990"
+          },
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+          "non_admissible_match_note": null
+        },
+        {
+          "requirement": "gross_price_basis",
+          "required_for": "DE",
+          "status": "RECOVERED_CANDIDATE",
+          "value": "oem_list_price_brutto_eur",
+          "basis_evidence_level": "DOCUMENT_TEXT"
+        },
+        {
+          "requirement": "price_date",
+          "required_for": "DE",
+          "status": "PARTIAL_EXISTING_DATE_NOT_NEWLY_DOCUMENTED",
+          "value": "2026-12-17",
+          "precision": "DAY",
+          "date_evidence": {
+            "raw": null,
+            "explicit_document_date": false,
+            "note": "no explicit document effective date recovered; existing inventory date retained without new verification"
+          }
+        },
+        {
+          "requirement": "exact_variant_identity",
+          "required_for": "DE",
+          "status": "VERIFIED_CANDIDATE",
+          "identity_match": {
+            "make_match": true,
+            "model_match": true,
+            "variant_hits": [
+              "performance"
+            ],
+            "identity_match": true,
+            "identity_scope_note": null
+          },
+          "row_identity_status": "RESOLVED_CONFIGURATION"
+        },
+        {
+          "requirement": "wltp_consumption",
+          "required_for": "DE",
+          "status": "RECOVERED_CANDIDATE",
+          "assertions": [
+            {
+              "value": 16.2,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+              "locator": {
+                "kind": "text_offset",
+                "offset": 18862,
+                "token": "16,2",
+                "snippet": "CO2-Wert kombiniert (WLTP) 0 g/km 0 g/km Stromverbrauch kombiniert (WLTP) 13,4 kWh/100 km 16,2 kWh/100 km Batteriekapazität (Brutto) in kWh 64,5 83,0 Batteriekapazität (Netto) in kWh 60,0 79,0 Ladeleistung (kW) AC:",
+                "record_path": "specs.wltp_consumption_kwh_100km",
+                "record_section": null
+              }
+            }
+          ]
+        },
+        {
+          "requirement": "electric_peak_power",
+          "required_for": "DE",
+          "status": "RECOVERED_CANDIDATE",
+          "assertions": [
+            {
+              "value": 338.0,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2"
+            }
+          ]
+        },
+        {
+          "requirement": "electric_continuous_power_30min",
+          "required_for": "DE",
+          "status": "NOT_RECOVERED",
+          "assertions": [
+            {
+              "value": 190.0,
+              "verification_level": "UNRECOVERABLE",
+              "basis": null,
+              "gaps": [
+                "source_document_with_value",
+                "measurement_basis",
+                "statutory_evidence_not_fully_recovered"
+              ],
+              "source_sha256": null
+            }
+          ]
+        },
+        {
+          "requirement": "mass_fields",
+          "required_for": "DE",
+          "status": "RECOVERED_CANDIDATE",
+          "curb_weight_recovered": true,
+          "gross_weight_recovered": true,
+          "gross_vehicle_weight_assertions": [
+            {
+              "value": 2543.0,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "6e6ed14612b8eed99cf9a9f8860d5984ce1112b01bcc013c4cbd00794667130f"
+            }
+          ]
+        },
+        {
+          "requirement": "at_own_weight_eigengewicht",
+          "required_for": "DE",
+          "status": "NOT_REQUIRED_FOR_DE_ONLY_ASSESSMENT",
+          "assertions": [
+            {
+              "value": 2033.0,
+              "verification_level": "UNRECOVERABLE",
+              "gaps": [
+                "source_document_with_value",
+                "source_kind_admissible",
+                "source_market_admissible",
+                "measurement_basis",
+                "AT_EIGENGEWICHT_DOCUMENT_NOT_FOUND",
+                "statutory_evidence_not_fully_recovered"
+              ],
+              "note": "AT Eigengewicht not documented; curb weight/EU weight/derived value is not AT own weight"
+            }
+          ]
+        },
+        {
+          "requirement": "battery_capacity",
+          "required_for": "DE",
+          "status": "RECOVERED_CANDIDATE",
+          "assertions": [
+            {
+              "value": 79.0,
+              "verification_level": "DOCUMENT_VERIFIED",
+              "source_sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2"
+            }
+          ]
+        }
+      ],
+      "source_document_hashes": [
+        "6e6ed14612b8eed99cf9a9f8860d5984ce1112b01bcc013c4cbd00794667130f",
+        "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2"
+      ],
+      "source_field_locators": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 338.0,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 14973,
+            "token": "338",
+            "snippet": "t die sportliche Spitze der Baureihe: Zwei Elektromotoren liefern eine Gesamtleistung von 338 kW/460 PS, beschleunigen das SUV in 3,5 Sekunden aus dem Stand auf 100 km/h und ermöglichen eine für E-Autos unübliche",
+            "record_path": "specs.electric_peak_power_kw",
+            "record_section": null
+          }
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 79.0,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 18960,
+            "token": "79",
+            "snippet": "/100 km Batteriekapazität (Brutto) in kWh 64,5 83,0 Batteriekapazität (Netto) in kWh 60,0 79,0 Ladeleistung (kW) AC:11,0 DC:175 AC:11,0 DC:250 Kofferraumvolumen normal 836 l 822 l Kofferraumvolumen dachhoch mit u",
+            "record_path": "specs.battery_usable_kwh",
+            "record_section": null
+          }
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 83.0,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 18917,
+            "token": "83",
+            "snippet": "kombiniert (WLTP) 13,4 kWh/100 km 16,2 kWh/100 km Batteriekapazität (Brutto) in kWh 64,5 83,0 Batteriekapazität (Netto) in kWh 60,0 79,0 Ladeleistung (kW) AC:11,0 DC:175 AC:11,0 DC:250 Kofferraumvolumen normal 8",
+            "record_path": "specs.battery_gross_kwh",
+            "record_section": null
+          }
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.2,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 18862,
+            "token": "16,2",
+            "snippet": "CO2-Wert kombiniert (WLTP) 0 g/km 0 g/km Stromverbrauch kombiniert (WLTP) 13,4 kWh/100 km 16,2 kWh/100 km Batteriekapazität (Brutto) in kWh 64,5 83,0 Batteriekapazität (Netto) in kWh 60,0 79,0 Ladeleistung (kW) AC:",
+            "record_path": "specs.wltp_consumption_kwh_100km",
+            "record_section": null
+          }
+        },
+        {
+          "field": "measured_consumption_kwh_100km",
+          "value": 20.2,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 6663,
+            "token": "20.2",
+            "snippet": "VW ID.3 27.165 5. VW ID.7 26.048 6. VW ID.4/5 21.772 7. BMW iX1 20.534 8. Mercedes CLA EQ 20.231 9. Mini Electric 17.209 10. Audi A6 e-tron 17.167 KBA-Neuzulassungen Januar bis Oktober 2026 Der ADAC hat sowohl das",
+            "record_path": "specs.measured_consumption_kwh_100km",
+            "record_section": null
+          }
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 580.0,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 18765,
+            "token": "580",
+            "snippet": "h 7,2 s 3,5 s Höchstgeschwindigkeit 201 km/h 250 km/h Reichweite WLTP (elektrisch) 525 km 580 km CO2-Wert kombiniert (WLTP) 0 g/km 0 g/km Stromverbrauch kombiniert (WLTP) 13,4 kWh/100 km 16,2 kWh/100 km Batterieka",
+            "record_path": "specs.wltp_range_km",
+            "record_section": null
+          }
+        },
+        {
+          "field": "measured_range_km",
+          "value": 443.0,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 16201,
+            "token": "443",
+            "snippet": "kel für die Performance-Variante. Die ermittelte Reichweite mit dem größeren Akku beträgt 443 Kilometer. Der Vorteil des größeren Akkus wird also durch den höheren Verbrauch wieder zunichtegemacht. Im Ranking der",
+            "record_path": "specs.measured_range_km",
+            "record_section": null
+          }
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 2108.0,
+          "sha256": "2f89cc3c5a683800b4f2e3122e2f8acf0f3de1abd91a3ed3a03cdbed1796f3e2",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 19149,
+            "token": "2.108",
+            "snippet": "mvolumen dachhoch mit umgeklappter Rücksitzbank 2.118 l 2.138 l Leergewicht (EU) 1.981 kg 2.108 kg Zuladung 435 kg 435 kg Anhängelast ungebremst 750 kg 750 kg Anhängelast gebremst 12% 1.600 kg 1.600 kg Garantie (Fah",
+            "record_path": "specs.curb_weight_kg",
+            "record_section": null
+          }
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2543.0,
+          "sha256": "6e6ed14612b8eed99cf9a9f8860d5984ce1112b01bcc013c4cbd00794667130f",
+          "locator": {
+            "kind": "text_offset",
+            "offset": 9992,
+            "token": "2543",
+            "snippet": "sitzbank 2138 l Rücksitzbank umklappbar Serie Leergewicht (EU) 2108 kg Zul. Gesamtgewicht 2543 kg Zuladung 435 kg Anhängelast gebremst 12% 1600 kg Anhängelast ungebremst 750 kg Stützlast 100 kg Dachlast 75 kg Karos",
+            "record_path": "specs.gross_vehicle_weight_kg",
+            "record_section": null
+          }
+        }
+      ],
+      "conflicts": [],
+      "account": {
+        "price_document_recovered": true,
+        "gross_basis_candidate_recovered": true,
+        "explicit_day_price_date_recovered": false,
+        "variant_identity_candidate": true,
+        "technical_fields_recovered": false,
+        "at_own_weight_required_and_recovered": "not_required_for_DE",
+        "documentary_reconstruction_complete": false,
+        "remaining_human_review_requirements": [
+          "Owner approval of recovered evidence candidates and price classification",
+          "Human source review of field locators",
+          "AT-specific own weight evidence was not imposed on DE; DE price date/day must meet German policy if required",
+          "Fill not-recovered requirements shown in the checklist"
+        ],
+        "no_admission_claim": true
+      }
+    }
+  ]
+}

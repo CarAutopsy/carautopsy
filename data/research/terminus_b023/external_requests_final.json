@@ -1,0 +1,1135 @@
+{
+  "schema_version": 1,
+  "operation": "TERMINUS B023",
+  "agent": "FreeBUF",
+  "generated_at": "2026-12-18",
+  "constraints": [
+    "No external contact sent",
+    "No form submitted",
+    "No approvals created",
+    "No duplicate requests",
+    "Private drafts remain outside Git",
+    "Public official contact routes only"
+  ],
+  "summary": {
+    "external_request_groups_total": 19,
+    "confirmed_external_requests": 9,
+    "conditional_external_requests": 10,
+    "conditional_non_offer_potentially_unnecessary": 3,
+    "external_contact_sent": 0,
+    "forms_submitted": 0,
+    "owner_authorizations_granted": 0,
+    "private_german_drafts_prepared": 19,
+    "duplicate_groups": [],
+    "reconciled_against_b012_groups": 19,
+    "note": "B023 evidence recovery reduces 3 conditional non-offer groups to potentially unnecessary if the owner accepts verified AT non-availability; they remain conditional pending owner decision. No other confirmed or conditional request is claimed resolved without a substitute official document."
+  },
+  "groups": [
+    {
+      "requirement_group_id": "EXT-REQ-ZEEKR-AT-COC",
+      "manufacturer_or_importer": "Zeekr / Zeekr Austria",
+      "status": "CONFIRMED_REQUEST",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "full_target_canonical_ids": [
+        "zeekr.7x.long-range.rwd.bev",
+        "zeekr.7x.core.rwd.bev",
+        "zeekr.7x.privilege.awd.bev"
+      ],
+      "variant_target_count": 3,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "zeekr.7x.long-range.rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "zeekr.7x.core.rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "zeekr.7x.privilege.awd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "evidence_already_recovered_in_b023": [
+        "zeekr.7x.long-range.rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "zeekr.7x.core.rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "zeekr.7x.privilege.awd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten)."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "offizielles AT-Eigengewicht (tatsächliche Fahrzeugmasse) für die exakte Variante; B023 hat 0 AT-Eigengewicht-Assertions als dokumentgestützt wiederhergestellt (Leergewicht/EU-Gewicht/abgeleitete Werte sind kein Eigengewicht)."
+      ],
+      "remaining_evidence_note": "Still required for these exact targets; B023 recovered no substitute primary document for the requested statutory field.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-CONTACT-ZEEKR",
+        "target_overlap_count": 3,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "Zeekr Austria official contact via https://www.zeekr.at/; importer/manufacturer type-approval department for exact variant and VIN.",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-ZEEKR-AT-COC-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONFIRMED_REQUEST_STILL_REQUIRED",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-VW-AT-COC",
+      "manufacturer_or_importer": "Volkswagen / Volkswagen Österreich",
+      "status": "CONFIRMED_REQUEST",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "full_target_canonical_ids": [
+        "volkswagen.id-polo.37-kwh.life.fwd.bev",
+        "volkswagen.id-polo.52-kwh.life.fwd.bev",
+        "volkswagen.id-polo.52-kwh.style.fwd.bev"
+      ],
+      "variant_target_count": 3,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "volkswagen.id-polo.37-kwh.life.fwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "volkswagen.id-polo.52-kwh.life.fwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "volkswagen.id-polo.52-kwh.style.fwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "evidence_already_recovered_in_b023": [
+        "volkswagen.id-polo.37-kwh.life.fwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "volkswagen.id-polo.52-kwh.life.fwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "volkswagen.id-polo.52-kwh.style.fwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten)."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "offizielles AT-Eigengewicht (tatsächliche Fahrzeugmasse) für die exakte Variante; B023 hat 0 AT-Eigengewicht-Assertions als dokumentgestützt wiederhergestellt (Leergewicht/EU-Gewicht/abgeleitete Werte sind kein Eigengewicht)."
+      ],
+      "remaining_evidence_note": "Still required for these exact targets; B023 recovered no substitute primary document for the requested statutory field.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-CONTACT-VOLKSWAGEN",
+        "target_overlap_count": 3,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "Volkswagen Österreich importer / type-approval department via official volkswagen.at contact.",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-VW-AT-COC-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONFIRMED_REQUEST_STILL_REQUIRED",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-RENAULT-AT-COC",
+      "manufacturer_or_importer": "Renault / Renault Österreich",
+      "status": "CONFIRMED_REQUEST",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "full_target_canonical_ids": [
+        "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev"
+      ],
+      "variant_target_count": 1,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "evidence_already_recovered_in_b023": [
+        "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten)."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "offizielles AT-Eigengewicht (tatsächliche Fahrzeugmasse) für die exakte Variante; B023 hat 0 AT-Eigengewicht-Assertions als dokumentgestützt wiederhergestellt (Leergewicht/EU-Gewicht/abgeleitete Werte sind kein Eigengewicht)."
+      ],
+      "remaining_evidence_note": "Still required for these exact targets; B023 recovered no substitute primary document for the requested statutory field.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-CONTACT-RENAULT",
+        "target_overlap_count": 1,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "Renault Österreich importer / type-approval department via official renault.at contact.",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-RENAULT-AT-COC-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONFIRMED_REQUEST_STILL_REQUIRED",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-NISSAN-AT-COC",
+      "manufacturer_or_importer": "Nissan / Nissan Austria",
+      "status": "CONFIRMED_REQUEST",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "full_target_canonical_ids": [
+        "nissan.micra.40-kwh.engage.fwd.bev",
+        "nissan.micra.40-kwh.advance.fwd.bev",
+        "nissan.micra.52-kwh.evolve.fwd.bev"
+      ],
+      "variant_target_count": 3,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "nissan.micra.40-kwh.engage.fwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "nissan.micra.40-kwh.advance.fwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "nissan.micra.52-kwh.evolve.fwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "evidence_already_recovered_in_b023": [
+        "nissan.micra.40-kwh.engage.fwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "nissan.micra.40-kwh.advance.fwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "nissan.micra.52-kwh.evolve.fwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten)."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "offizielles AT-Eigengewicht (tatsächliche Fahrzeugmasse) für die exakte Variante; B023 hat 0 AT-Eigengewicht-Assertions als dokumentgestützt wiederhergestellt (Leergewicht/EU-Gewicht/abgeleitete Werte sind kein Eigengewicht)."
+      ],
+      "remaining_evidence_note": "Still required for these exact targets; B023 recovered no substitute primary document for the requested statutory field.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-CONTACT-NISSAN",
+        "target_overlap_count": 3,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "Nissan Austria importer / type-approval department via official nissan.at contact.",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-NISSAN-AT-COC-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONFIRMED_REQUEST_STILL_REQUIRED",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-TOYOTA-AT-COC",
+      "manufacturer_or_importer": "Toyota / Toyota Austria",
+      "status": "CONFIRMED_REQUEST",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "full_target_canonical_ids": [
+        "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev"
+      ],
+      "variant_target_count": 1,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "evidence_already_recovered_in_b023": [
+        "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten)."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "offizielles AT-Eigengewicht (tatsächliche Fahrzeugmasse) für die exakte Variante; B023 hat 0 AT-Eigengewicht-Assertions als dokumentgestützt wiederhergestellt (Leergewicht/EU-Gewicht/abgeleitete Werte sind kein Eigengewicht)."
+      ],
+      "remaining_evidence_note": "Still required for these exact targets; B023 recovered no substitute primary document for the requested statutory field.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-CONTACT-TOYOTA",
+        "target_overlap_count": 1,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "Toyota Austria importer / type-approval department via official toyota.at contact.",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-TOYOTA-AT-COC-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONFIRMED_REQUEST_STILL_REQUIRED",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-HYUNDAI-AT-COC",
+      "manufacturer_or_importer": "Hyundai / Hyundai Austria",
+      "status": "CONFIRMED_REQUEST",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "full_target_canonical_ids": [
+        "hyundai.inster.49-kwh.cross.fwd.bev"
+      ],
+      "variant_target_count": 1,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "hyundai.inster.49-kwh.cross.fwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "evidence_already_recovered_in_b023": [
+        "hyundai.inster.49-kwh.cross.fwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten)."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "offizielles AT-Eigengewicht (tatsächliche Fahrzeugmasse) für die exakte Variante; B023 hat 0 AT-Eigengewicht-Assertions als dokumentgestützt wiederhergestellt (Leergewicht/EU-Gewicht/abgeleitete Werte sind kein Eigengewicht)."
+      ],
+      "remaining_evidence_note": "Still required for these exact targets; B023 recovered no substitute primary document for the requested statutory field.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-CONTACT-HYUNDAI",
+        "target_overlap_count": 1,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "Hyundai Austria importer / type-approval department via official hyundai.at contact.",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-HYUNDAI-AT-COC-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONFIRMED_REQUEST_STILL_REQUIRED",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SMART-AT-COC",
+      "manufacturer_or_importer": "smart / smart Österreich",
+      "status": "CONFIRMED_REQUEST",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "full_target_canonical_ids": [
+        "smart.5.pro-plus.rwd.bev"
+      ],
+      "variant_target_count": 1,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "smart.5.pro-plus.rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "evidence_already_recovered_in_b023": [
+        "smart.5.pro-plus.rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "B023: smart #3 Pro AT (36.300 vs 35.700) und smart #5 Pulse AT (54.100 vs 50.990) blieben Konflikte; die offizielle smart-Seite war dynamisch und enthielt keinen stabilen Preistext."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "offizielles AT-Eigengewicht (tatsächliche Fahrzeugmasse) für die exakte Variante; B023 hat 0 AT-Eigengewicht-Assertions als dokumentgestützt wiederhergestellt (Leergewicht/EU-Gewicht/abgeleitete Werte sind kein Eigengewicht)."
+      ],
+      "remaining_evidence_note": "Still required for these exact targets; B023 recovered no substitute primary document for the requested statutory field.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-REQ-SMART-AT-COC",
+        "target_overlap_count": 1,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "smart Europe GmbH / smart Österreich type-approval contact via https://at.smart.com/de/contact or official importer contact.",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-SMART-AT-COC-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONFIRMED_REQUEST_STILL_REQUIRED",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SMART-AT-PRICE-LIST",
+      "manufacturer_or_importer": "smart / smart Österreich",
+      "status": "CONFIRMED_REQUEST",
+      "category": "CONFIRMED_AT_PRICE",
+      "document_family": "OFFICIAL_AT_OEM_GROSS_PRICE_LIST",
+      "full_target_canonical_ids": [
+        "smart.5.pro.rwd.bev",
+        "smart.5.pro-plus.rwd.bev",
+        "smart.5.pro-plus-black-collection.rwd.bev",
+        "smart.5.premium.rwd.bev",
+        "smart.5.premium-awd.awd.bev",
+        "smart.5.brabus.awd.bev"
+      ],
+      "variant_target_count": 6,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "smart.5.pro.rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "smart.5.pro-plus.rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "smart.5.pro-plus-black-collection.rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "smart.5.premium.rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "smart.5.premium-awd.awd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "smart.5.brabus.awd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "market_observations.AT.price_value"
+      ],
+      "requested_documentary_proof": "Official Austrian OEM/importer gross list price (Bruttopreise inkl. MwSt./NoVA) for the smart #5 MY2026 lineup with documented effective date (Stand/Datum).",
+      "evidence_already_recovered_in_b023": [
+        "smart.5.pro.rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "smart.5.pro-plus.rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "smart.5.pro-plus-black-collection.rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "smart.5.premium.rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "smart.5.premium-awd.awd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "smart.5.brabus.awd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "B023: smart #3 Pro AT (36.300 vs 35.700) und smart #5 Pulse AT (54.100 vs 50.990) blieben Konflikte; die offizielle smart-Seite war dynamisch und enthielt keinen stabilen Preistext."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "offizielle smart AT-Preisliste mit Stand und brutto UVP/UPE für die exakten Varianten; dynamische Webseite lieferte keinen stabilen Preistext."
+      ],
+      "remaining_evidence_note": "Still required for these exact targets; B023 recovered no substitute primary document for the requested statutory field.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-REQ-SMART-AT-PRICE-LIST",
+        "target_overlap_count": 6,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "smart Europe GmbH / smart Österreich type-approval contact via https://at.smart.com/de/contact or official importer contact.",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-SMART-AT-PRICE-LIST-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONFIRMED_REQUEST_STILL_REQUIRED",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-TESLA-HIGHLAND-COC",
+      "manufacturer_or_importer": "Tesla / Tesla Austria & Germany",
+      "status": "CONFIRMED_REQUEST",
+      "category": "CONFIRMED_TESLA_MISSING_FIELDS",
+      "document_family": "OEM_COC_OR_OFFICIAL_TECHNICAL_DATA",
+      "full_target_canonical_ids": [
+        "tesla.model-3.highland.long-range-rwd.bev",
+        "tesla.model-3.highland.performance.bev",
+        "tesla.model-3.highland.standard-rwd.bev"
+      ],
+      "variant_target_count": 3,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "tesla.model-3.highland.long-range-rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "tesla.model-3.highland.performance.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "tesla.model-3.highland.standard-rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "specs.at_own_weight_kg",
+        "specs.gross_vehicle_weight_kg",
+        "specs.wltp_consumption_kwh_100km"
+      ],
+      "requested_documentary_proof": "Official Tesla CoC/Zulassungsbescheinigung or official technical PDF for each exact Model 3 Highland variant stating at_own_weight_kg (Austrian statutory Eigengewicht), gross_vehicle_weight_kg and WLTP consumption.",
+      "evidence_already_recovered_in_b023": [
+        "tesla.model-3.highland.long-range-rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "tesla.model-3.highland.performance.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "tesla.model-3.highland.standard-rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "B023: Tesla Model Y Juniper AT/DE-Preisseiten lieferten HTTP 403; die Zielvarianten Tesla Model 3 Highland Standard RWD wurden durch B023 nicht neu dokumentiert. Die Tesla Model Y Juniper DE-Technik/.Preisdokumente sind nicht auf Model 3 Highland übertragbar."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "offizielle Tesla-COC-/Typgenehmigungsangaben für Model 3 Highland Standard RWD: Leergewicht/Eigengewicht, zulässige Gesamtmasse, WLTP-Verbrauch und 30-Minuten-Dauerleistung; AT/DE-Preisseiten waren HTTP 403."
+      ],
+      "remaining_evidence_note": "Still required for these exact targets; B023 recovered no substitute primary document for the requested statutory field.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-CONTACT-TESLA",
+        "target_overlap_count": 3,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "Tesla official contact/type-approval route; Tesla AT/DE public pages return HTTP 403; obtain official CoC/Zulassungsbescheinigung or official technical PDF.",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-TESLA-HIGHLAND-COC-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONFIRMED_REQUEST_STILL_REQUIRED",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-VOLVO-IDENTITY-AT",
+      "manufacturer_or_importer": "Volvo / Volvo Car Austria",
+      "status": "CONDITIONAL_REQUEST",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "document_family": "IDENTITY_CONFIRMATION_THEN_AT_COC",
+      "full_target_canonical_ids": [
+        "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+        "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+        "volvo.es90.twin-motor-performance.plus.awd.bev",
+        "volvo.es90.twin-motor.ultra.awd.bev"
+      ],
+      "variant_target_count": 4,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "volvo.es90.twin-motor-performance.plus.awd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "volvo.es90.twin-motor.ultra.awd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "evidence_already_recovered_in_b023": [
+        "volvo.es90.single-motor-extended-range.plus.rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "volvo.es90.single-motor-extended-range.ultra.rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "volvo.es90.twin-motor-performance.plus.awd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "volvo.es90.twin-motor.ultra.awd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten)."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "Bestätigung der AT-Verfügbarkeit/Identität der exakten Variante und, falls angeboten, offizielles AT-Eigengewicht; B023 hat für diese 89-Paar-Zielvarianten 0 AT-Eigengewicht-Werte dokumentgestützt wiederhergestellt."
+      ],
+      "remaining_evidence_note": "Conditional; keep pending until owner decides whether request is needed.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-COND-VOLVO-IDENTITY",
+        "target_overlap_count": 4,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "Volvo Car Austria importer / type-approval department via official Volvo AT contact (volvocars.com/at; automated HTTP 403 on 2026-12-17).",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-VOLVO-IDENTITY-AT-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONDITIONAL_KEEP_PENDING_OWNER_DECISION",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-FIAT-IDENTITY-AT",
+      "manufacturer_or_importer": "Fiat / Stellantis Austria",
+      "status": "CONDITIONAL_REQUEST",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "document_family": "IDENTITY_CONFIRMATION_THEN_AT_COC",
+      "full_target_canonical_ids": [
+        "fiat.grande-panda-electric.52-8-kwh.pop.bev"
+      ],
+      "variant_target_count": 1,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "evidence_already_recovered_in_b023": [
+        "fiat.grande-panda-electric.52-8-kwh.pop.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten)."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "Bestätigung der AT-Verfügbarkeit/Identität der exakten Variante und, falls angeboten, offizielles AT-Eigengewicht; B023 hat für diese 89-Paar-Zielvarianten 0 AT-Eigengewicht-Werte dokumentgestützt wiederhergestellt."
+      ],
+      "remaining_evidence_note": "Conditional; keep pending until owner decides whether request is needed.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-COND-FIAT-IDENTITY",
+        "target_overlap_count": 1,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "Fiat/Stellantis Austria importer / type-approval department via official fiat.at contact (automated HTTP 403 on 2026-12-17).",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-FIAT-IDENTITY-AT-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONDITIONAL_KEEP_PENDING_OWNER_DECISION",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SUZUKI-IDENTITY-AT",
+      "manufacturer_or_importer": "Suzuki / Suzuki Austria",
+      "status": "CONDITIONAL_REQUEST",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "document_family": "IDENTITY_CONFIRMATION_THEN_AT_COC",
+      "full_target_canonical_ids": [
+        "suzuki.e-vitara.49-kwh.club.fwd.bev",
+        "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+        "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev"
+      ],
+      "variant_target_count": 3,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "evidence_already_recovered_in_b023": [
+        "suzuki.e-vitara.49-kwh.club.fwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten)."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "Bestätigung der AT-Verfügbarkeit/Identität der exakten Variante und, falls angeboten, offizielles AT-Eigengewicht; B023 hat für diese 89-Paar-Zielvarianten 0 AT-Eigengewicht-Werte dokumentgestützt wiederhergestellt."
+      ],
+      "remaining_evidence_note": "Conditional; keep pending until owner decides whether request is needed.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-COND-SUZUKI-IDENTITY",
+        "target_overlap_count": 3,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "Suzuki Austria importer / type-approval department via official suzuki.at contact.",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-SUZUKI-IDENTITY-AT-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONDITIONAL_KEEP_PENDING_OWNER_DECISION",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SMART-IDENTITY-AT",
+      "manufacturer_or_importer": "smart / smart Österreich",
+      "status": "CONDITIONAL_REQUEST",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "document_family": "IDENTITY_CONFIRMATION_THEN_AT_COC",
+      "full_target_canonical_ids": [
+        "smart.5.pro-plus-black-collection.rwd.bev",
+        "smart.5.premium-awd.awd.bev",
+        "smart.5.pro.rwd.bev",
+        "smart.5.premium.rwd.bev",
+        "smart.5.brabus.awd.bev"
+      ],
+      "variant_target_count": 5,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "smart.5.pro-plus-black-collection.rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "smart.5.premium-awd.awd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "smart.5.pro.rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "smart.5.premium.rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "smart.5.brabus.awd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "market_observations.AT.price_value"
+      ],
+      "requested_documentary_proof": "Official Austrian OEM/importer gross list price (Bruttopreise inkl. MwSt./NoVA) for the smart #5 MY2026 lineup with documented effective date (Stand/Datum).",
+      "evidence_already_recovered_in_b023": [
+        "smart.5.pro-plus-black-collection.rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "smart.5.premium-awd.awd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "smart.5.pro.rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "smart.5.premium.rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "smart.5.brabus.awd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "B023: smart #3 Pro AT (36.300 vs 35.700) und smart #5 Pulse AT (54.100 vs 50.990) blieben Konflikte; die offizielle smart-Seite war dynamisch und enthielt keinen stabilen Preistext."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "Bestätigung der AT-Verfügbarkeit/Identität der exakten Variante und, falls angeboten, offizielles AT-Eigengewicht; B023 hat für diese 89-Paar-Zielvarianten 0 AT-Eigengewicht-Werte dokumentgestützt wiederhergestellt."
+      ],
+      "remaining_evidence_note": "Conditional; keep pending until owner decides whether request is needed.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-REQ-SMART-AT-PRICE-LIST",
+        "target_overlap_count": 5,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "smart Europe GmbH / smart Österreich type-approval contact via https://at.smart.com/de/contact or official importer contact.",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-SMART-IDENTITY-AT-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONDITIONAL_KEEP_PENDING_OWNER_DECISION",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-MAZDA-IDENTITY-AT",
+      "manufacturer_or_importer": "Mazda / Mazda Austria",
+      "status": "CONDITIONAL_REQUEST",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "document_family": "IDENTITY_CONFIRMATION_THEN_AT_COC",
+      "full_target_canonical_ids": [
+        "mazda.6e.258-takumi.rwd.bev",
+        "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+        "mazda.6e.258-homura-plus.rwd.bev"
+      ],
+      "variant_target_count": 3,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "mazda.6e.258-takumi.rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        },
+        {
+          "canonical_id": "mazda.6e.258-homura-plus.rwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "evidence_already_recovered_in_b023": [
+        "mazda.6e.258-takumi.rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "mazda.6e.245-long-range-takumi-plus.rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten).",
+        "mazda.6e.258-homura-plus.rwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten)."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "Bestätigung der AT-Verfügbarkeit/Identität der exakten Variante und, falls angeboten, offizielles AT-Eigengewicht; B023 hat für diese 89-Paar-Zielvarianten 0 AT-Eigengewicht-Werte dokumentgestützt wiederhergestellt."
+      ],
+      "remaining_evidence_note": "Conditional; keep pending until owner decides whether request is needed.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-COND-MAZDA-IDENTITY",
+        "target_overlap_count": 3,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "Mazda Austria importer / type-approval department via official mazda.at contact.",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-MAZDA-IDENTITY-AT-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONDITIONAL_KEEP_PENDING_OWNER_DECISION",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-OPEL-IDENTITY-AT",
+      "manufacturer_or_importer": "Opel / Stellantis Austria",
+      "status": "CONDITIONAL_REQUEST",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "document_family": "IDENTITY_CONFIRMATION_THEN_AT_COC",
+      "full_target_canonical_ids": [
+        "opel.frontera-electric.gs.fwd.bev"
+      ],
+      "variant_target_count": 1,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "opel.frontera-electric.gs.fwd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "evidence_already_recovered_in_b023": [
+        "opel.frontera-electric.gs.fwd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten)."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "Bestätigung der AT-Verfügbarkeit/Identität der exakten Variante und, falls angeboten, offizielles AT-Eigengewicht; B023 hat für diese 89-Paar-Zielvarianten 0 AT-Eigengewicht-Werte dokumentgestützt wiederhergestellt."
+      ],
+      "remaining_evidence_note": "Conditional; keep pending until owner decides whether request is needed.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-COND-OPEL-IDENTITY",
+        "target_overlap_count": 1,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "Opel/Stellantis Austria importer / type-approval department via official opel.at contact (automated HTTP 403 on 2026-12-17).",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-OPEL-IDENTITY-AT-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONDITIONAL_KEEP_PENDING_OWNER_DECISION",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-BMW-IDENTITY-AT",
+      "manufacturer_or_importer": "BMW / BMW Austria",
+      "status": "CONDITIONAL_REQUEST",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "document_family": "IDENTITY_CONFIRMATION_THEN_AT_COC",
+      "full_target_canonical_ids": [
+        "bmw.ix3.50-m-sportpaket.xdrive.awd.bev"
+      ],
+      "variant_target_count": 1,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+          "b023_scope": "not_in_b023_direct_document_scope",
+          "recovered": false
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "evidence_already_recovered_in_b023": [
+        "bmw.ix3.50-m-sportpaket.xdrive.awd.bev: kein B023-Primärdokument für diese Zielvariante wiederhergestellt (nicht Teil der 89 Paare oder der sechs DE-Kandidaten)."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [
+        "Bestätigung der AT-Verfügbarkeit/Identität der exakten Variante und, falls angeboten, offizielles AT-Eigengewicht; B023 hat für diese 89-Paar-Zielvarianten 0 AT-Eigengewicht-Werte dokumentgestützt wiederhergestellt."
+      ],
+      "remaining_evidence_note": "Conditional; keep pending until owner decides whether request is needed.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": false,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-COND-BMW-IDENTITY",
+        "target_overlap_count": 1,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "BMW Austria importer / type-approval department via official bmw.at contact (automated timeout on 2026-12-17).",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-BMW-IDENTITY-AT-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONDITIONAL_KEEP_PENDING_OWNER_DECISION",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-LUCID-NON-OFFER-AT",
+      "manufacturer_or_importer": "Lucid / Lucid Motors",
+      "status": "CONDITIONAL_REQUEST",
+      "category": "CONDITIONAL_NON_OFFER",
+      "document_family": "NON_OFFER_CONFIRMATION_STATEMENT",
+      "full_target_canonical_ids": [
+        "lucid.gravity.grand-touring.awd.bev"
+      ],
+      "variant_target_count": 1,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "lucid.gravity.grand-touring.awd.bev",
+          "b023_scope": "germany_only_six_recovery",
+          "de_price_recovered": true,
+          "de_technical": "6/7",
+          "de_date_day_recovered": false,
+          "at_non_availability_archive_verified": true
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "market_applicability.AT"
+      ],
+      "requested_documentary_proof": "Offizielle Nichtangebots-Bestätigung des OEM/Importeurs für den exakten AT-Markt (optional, falls Owner die vorhandene Evidenz nicht akzeptiert).",
+      "evidence_already_recovered_in_b023": [
+        "lucid.gravity.grand-touring.awd.bev: DE-Preis 119300.0 EUR dokumentgestützt (uvp_gross); DE-Technik 6/7; DE-Datum 2026-12 (MONTH); AT-Nichtverfügbarkeitsarchiv geprüft=True."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [],
+      "remaining_evidence_note": "Keine externe Anfrage erforderlich, wenn der Owner die AT-Nichtverfügbarkeit auf Basis der verifizierten AT-Archivnachweise akzeptiert und den DE-only-Pfad freigibt. Falls der Owner dies ablehnt: Bestätigung der AT-Verfügbarkeit/Identität und ggf. AT-Eigengewicht anfordern.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": true,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-COND-LUCID-NON-OFFER",
+        "target_overlap_count": 1,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "Lucid Motors official contact via https://lucidmotors.com/de-de; no Austrian market presence established; only pursue if AT availability is confirmed.",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-LUCID-NON-OFFER-AT-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONDITIONAL_NON_OFFER_POTENTIALLY_UNNECESSARY_IF_OWNER_ACCEPTS_AT_NON_AVAILABILITY",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-RENAULT-NON-OFFER-AT",
+      "manufacturer_or_importer": "Renault / Renault Österreich",
+      "status": "CONDITIONAL_REQUEST",
+      "category": "CONDITIONAL_NON_OFFER",
+      "document_family": "NON_OFFER_CONFIRMATION_STATEMENT",
+      "full_target_canonical_ids": [
+        "renault.r4-e-tech.52-kwh.advance.bev"
+      ],
+      "variant_target_count": 1,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "renault.r4-e-tech.52-kwh.advance.bev",
+          "b023_scope": "germany_only_six_recovery",
+          "de_price_recovered": true,
+          "de_technical": "7/7",
+          "de_date_day_recovered": true,
+          "at_non_availability_archive_verified": true
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "market_applicability.AT"
+      ],
+      "requested_documentary_proof": "Offizielle Nichtangebots-Bestätigung des OEM/Importeurs für den exakten AT-Markt (optional, falls Owner die vorhandene Evidenz nicht akzeptiert).",
+      "evidence_already_recovered_in_b023": [
+        "renault.r4-e-tech.52-kwh.advance.bev: DE-Preis 31880.0 EUR dokumentgestützt (uvp_gross); DE-Technik 7/7; DE-Datum 2026-04-14 (DAY); AT-Nichtverfügbarkeitsarchiv geprüft=True."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [],
+      "remaining_evidence_note": "Keine externe Anfrage erforderlich, wenn der Owner die AT-Nichtverfügbarkeit auf Basis der verifizierten AT-Archivnachweise akzeptiert und den DE-only-Pfad freigibt. Falls der Owner dies ablehnt: Bestätigung der AT-Verfügbarkeit/Identität und ggf. AT-Eigengewicht anfordern.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": true,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-COND-RENAULT-NON-OFFER",
+        "target_overlap_count": 1,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "Renault Österreich importer / type-approval department via official renault.at contact.",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-RENAULT-NON-OFFER-AT-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONDITIONAL_NON_OFFER_POTENTIALLY_UNNECESSARY_IF_OWNER_ACCEPTS_AT_NON_AVAILABILITY",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-HYUNDAI-NON-OFFER-AT",
+      "manufacturer_or_importer": "Hyundai / Hyundai Austria",
+      "status": "CONDITIONAL_REQUEST",
+      "category": "CONDITIONAL_NON_OFFER",
+      "document_family": "NON_OFFER_CONFIRMATION_STATEMENT",
+      "full_target_canonical_ids": [
+        "hyundai.inster.42-kwh.trend.fwd.bev",
+        "hyundai.inster.49-kwh.trend.fwd.bev",
+        "hyundai.inster.49-kwh.lounge.fwd.bev",
+        "hyundai.inster.49-kwh.prime.fwd.bev"
+      ],
+      "variant_target_count": 4,
+      "target_b023_recovery_context": [
+        {
+          "canonical_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+          "b023_scope": "germany_only_six_recovery",
+          "de_price_recovered": true,
+          "de_technical": "6/7",
+          "de_date_day_recovered": false,
+          "at_non_availability_archive_verified": true
+        },
+        {
+          "canonical_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+          "b023_scope": "germany_only_six_recovery",
+          "de_price_recovered": true,
+          "de_technical": "6/7",
+          "de_date_day_recovered": false,
+          "at_non_availability_archive_verified": true
+        },
+        {
+          "canonical_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+          "b023_scope": "germany_only_six_recovery",
+          "de_price_recovered": true,
+          "de_technical": "6/7",
+          "de_date_day_recovered": false,
+          "at_non_availability_archive_verified": true
+        },
+        {
+          "canonical_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+          "b023_scope": "germany_only_six_recovery",
+          "de_price_recovered": true,
+          "de_technical": "6/7",
+          "de_date_day_recovered": false,
+          "at_non_availability_archive_verified": true
+        }
+      ],
+      "exact_requested_statutory_fields": [
+        "market_applicability.AT"
+      ],
+      "requested_documentary_proof": "Offizielle Nichtangebots-Bestätigung des OEM/Importeurs für den exakten AT-Markt (optional, falls Owner die vorhandene Evidenz nicht akzeptiert).",
+      "evidence_already_recovered_in_b023": [
+        "hyundai.inster.42-kwh.trend.fwd.bev: DE-Preis 26650.0 EUR dokumentgestützt (uvp_gross); DE-Technik 6/7; DE-Datum 2026-12 (MONTH); AT-Nichtverfügbarkeitsarchiv geprüft=True.",
+        "hyundai.inster.49-kwh.trend.fwd.bev: DE-Preis 28150.0 EUR dokumentgestützt (uvp_gross); DE-Technik 6/7; DE-Datum 2026-12 (MONTH); AT-Nichtverfügbarkeitsarchiv geprüft=True.",
+        "hyundai.inster.49-kwh.lounge.fwd.bev: DE-Preis 29850.0 EUR dokumentgestützt (uvp_gross); DE-Technik 6/7; DE-Datum 2026-12 (MONTH); AT-Nichtverfügbarkeitsarchiv geprüft=True.",
+        "hyundai.inster.49-kwh.prime.fwd.bev: DE-Preis 30850.0 EUR dokumentgestützt (uvp_gross); DE-Technik 6/7; DE-Datum 2026-12 (MONTH); AT-Nichtverfügbarkeitsarchiv geprüft=True."
+      ],
+      "remaining_evidence_genuinely_requiring_external_assistance": [],
+      "remaining_evidence_note": "Keine externe Anfrage erforderlich, wenn der Owner die AT-Nichtverfügbarkeit auf Basis der verifizierten AT-Archivnachweise akzeptiert und den DE-only-Pfad freigibt. Falls der Owner dies ablehnt: Bestätigung der AT-Verfügbarkeit/Identität und ggf. AT-Eigengewicht anfordern.",
+      "potentially_unnecessary_if_owner_accepts_at_non_availability": true,
+      "b012_reconciliation": {
+        "matched_b012_group": "EXT-COND-HYUNDAI-NON-OFFER",
+        "target_overlap_count": 4,
+        "b012_external_communication_sent": false,
+        "reconciled": true
+      },
+      "public_contact_route": "Hyundai Austria importer / type-approval department via official hyundai.at contact.",
+      "draft_available": true,
+      "draft_private_only": true,
+      "draft_sent": false,
+      "private_draft_id": "TERMINUS-B023-DE-EXT-REQ-HYUNDAI-NON-OFFER-AT-UNSENT",
+      "owner_authorization_status": "NOT_AUTHORIZED_NO_SENDING",
+      "external_contact_sent": false,
+      "form_submitted": false,
+      "duplicate_of_another_group": false,
+      "recommended_action": "CONDITIONAL_NON_OFFER_POTENTIALLY_UNNECESSARY_IF_OWNER_ACCEPTS_AT_NON_AVAILABILITY",
+      "draft_content_available_private_package": "Projects/_b002_cache/b023_private/german_drafts_PRIVATE_UNSENT.md"
+    }
+  ]
+}
