@@ -259,3 +259,11 @@ input:disabled, textarea:disabled { background: #f1f5f3; color: #7b8b86; }
 .pagination { display: flex; align-items: center; gap: 0.8rem; margin: 1rem 0; }
 
 
+
+/* Printable A4 receipt: only the receipt is printed. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body * { visibility: hidden; }
+  #receipt, #receipt * { visibility: visible; }
+  #receipt { position: absolute; left: 0; top: 0; width: 100%; border: none; box-shadow: none; }
+}

@@ -26,6 +26,7 @@ for _path in (str(ROOT), str(SCRIPTS)):
 
 import tco_engine  # noqa: E402
 from engine.finance import FinanceError, cash_purchase  # noqa: E402
+from offer_selection import select_offer  # noqa: E402
 from rosetta_readiness import readiness_blockers  # noqa: E402
 
 LEDGER_PATH = ROOT / "data/inventory/consolidated_vehicle_inventory.json"
@@ -141,19 +142,13 @@ def _ledger_field_provenance(cfg: dict[str, Any], ledger_field: str, value: Any)
     return result
 
 
-def _select_at_offer(cfg: dict[str, Any]) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
-    offers = [
-        o for o in (cfg.get("market_observations") or [])
-        if isinstance(o, dict)
-        and str(o.get("market") or o.get("country") or "").upper() == "AT"
-        and str(o.get("currency") or "").upper() == "EUR"
-        and _positive_number(o.get("price_value"))
-    ]
-    usable = [
-        o for o in offers
-        if not any(tok in str(o.get("price_basis") or "").lower() for tok in PROMO_TOKENS)
-    ]
-    return (usable[0] if usable else None), offers
+def _select_at_offer(cfg: dict[str, Any]) -> dict[str, Any]:
+    """The unified selection policy (scripts/offer_selection.py, v1).
+
+    No array-position choice: exclusions, ranking, conflict detection and the
+    labelled BDP fallback live in the shared policy module.
+    """
+    return select_offer(cfg)
 
 
 def _missing_from_matrix(entry: dict[str, Any] | None) -> list[str]:
@@ -287,37 +282,58 @@ def evaluate_request(
             "provenance": "USER_OVERRIDE",
         }
     else:
-        selected_offer, all_at_offers = _select_at_offer(cfg)
-        if selected_offer is not None:
+        selection = _select_at_offer(cfg)
+        provenance["offer_selection"] = {
+            "policy_version": selection.get("policy_version"),
+            "status": selection.get("status"),
+            "selected_index": (selection.get("selected") or {}).get("index"),
+            "source_document_date": selection.get("source_document_date"),
+            "price_effective_date": selection.get("price_effective_date"),
+            "candidates": [
+                {k: c.get(k) for k in ("index", "market", "price_value", "price_basis", "price_date", "source_id", "disposition", "reason")}
+                for c in selection.get("candidates") or []
+            ],
+        }
+        if selection.get("status") == "SELECTED":
+            selected_offer = selection["selected"]
             purchase_price = float(selected_offer["price_value"])
             provenance["purchase_price_eur"] = {
                 "value": purchase_price,
                 "source": "LEDGER",
                 "provenance": "LEDGER_AT_OFFER",
+                "selection_policy": selection.get("policy_version"),
                 "currency": selected_offer.get("currency"),
                 "price_basis": selected_offer.get("price_basis"),
                 "price_date": selected_offer.get("price_date"),
+                "price_effective_date": selection.get("price_effective_date"),
+                "source_document_date": selection.get("source_document_date"),
                 "source_id": selected_offer.get("source_id"),
                 "source_ids": selected_offer.get("source_ids"),
                 "source_kind": selected_offer.get("source_kind"),
                 "source_url": selected_offer.get("source_url"),
             }
-            if len(all_at_offers) > 1:
-                alternatives = [
-                    {
-                        "price_value": o.get("price_value"),
-                        "price_basis": o.get("price_basis"),
-                        "price_date": o.get("price_date"),
-                        "source_id": o.get("source_id"),
-                    }
-                    for o in all_at_offers
-                ]
-                warnings.append(
-                    f"MULTIPLE_AT_OFFERS: ledger has {len(all_at_offers)} AT/EUR offers; "
-                    f"selected the first non-promotional offer by ledger order "
-                    f"({selected_offer.get('source_id')}); alternatives={json.dumps(alternatives, ensure_ascii=False, sort_keys=True)}"
-                )
+            if selected_offer.get("price_basis_class") == "starting":
+                warnings.append("STARTING_PRICE: the selected Austrian price is a documented starting price ('ab'), not an exact-variant price")
+            if selected_offer.get("source_document_date") and not selected_offer.get("price_effective_date"):
+                warnings.append(f"SOURCE_DOCUMENT_DATE_ONLY: {selected_offer['source_document_date']} is the document revision date, not a price effective date")
+        elif selection.get("status") == "BDP_FALLBACK_ESTIMATE":
+            fallback = selection["fallback"]
+            purchase_price = float(fallback["price_value"])
+            provenance["purchase_price_eur"] = {
+                "value": purchase_price, "source": "LEDGER", "provenance": "BDP_DEMONSTRATION_ESTIMATE",
+                "original_market": fallback.get("original_market"), "is_demo_estimate": True,
+                "price_basis": fallback.get("price_basis"), "source_id": fallback.get("source_id"),
+            }
+            warnings.append(f"BDP_DEMONSTRATION_ESTIMATE: no Austrian gross price; using BDP price from {fallback.get('original_market')} as a labelled demonstration estimate")
+        elif selection.get("status") == "CONFLICT":
+            warnings.append(
+                "PRICE_CONFLICT: Austrian offers disagree at equal rank; no position-based choice made; "
+                "a manual purchase price is required: " + json.dumps(selection.get("conflict_candidates"), ensure_ascii=False, sort_keys=True)
+            )
+            _add_missing(missing, "purchase_price_eur")
         else:
+            reasons = sorted({c.get("reason") for c in selection.get("candidates") or [] if c.get("reason")})
+            warnings.append("NO_SUPPORTED_AT_OFFER: " + ", ".join(reasons))
             _add_missing(missing, "purchase_price_eur")
 
     # Preserve production admission and quarantine restrictions.
