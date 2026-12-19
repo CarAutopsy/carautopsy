@@ -145,11 +145,14 @@ export default function Calculator() {
     const finance = fin === "cash" ? { type: "cash", residual_pct: Number(residual) }
       : { type: "loan", residual_pct: Number(residual), down_payment_eur: Number(down), rate_pct: Number(rate), term_months: Number(term) };
     const settle = (o: Outcome) => { if (mine === seq.current && sent === fpRef.current) setOutcome(o); };
+    // When the comparison window is open, the A4 summary carries the same comparison rows; the gateway recalculates them with the same scenario.
+    const comparison = compareOpen ? compareIds.map((cid) => items.find((i) => i.inventory_config_id === cid)?.ca_id).filter((c): c is string => !!c).slice(0, 3) : [];
     try {
       const res = await fetch("/api/shadow/estimate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         ca_id: cfg?.ca_id, market, inputs: { ...vals, gross_price_eur: price }, acknowledged_uncertain_inputs: true,
         confirmed_fields: ["gross_price_eur", ...INPUTS.map((f) => f.key)], // the acknowledgement is the operator's explicit adoption of every value shown
-        scenario: { registration_date: regDate, ownership_start: start, annual_km: km, years, electricity_tariff: tariff }, finance }) });
+        scenario: { registration_date: regDate, ownership_start: start, annual_km: km, years, electricity_tariff: tariff }, finance,
+        ...(comparison.length ? { comparison_ca_ids: comparison } : {}) }) });
       const body = await res.json();
       settle(res.ok ? { fp: sent, result: body as Estimate } : { fp: sent, problem: body as Problem });
     } catch {

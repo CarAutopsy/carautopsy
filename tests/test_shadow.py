@@ -612,6 +612,65 @@ class GatewayTests(Base):
         for internal in ("total_5y", "_eur", "motor_tax_horizon", "assumption_calculable"):
             self.assertNotIn(internal, doc)
 
+    def _doc(self, b):
+        with urllib.request.urlopen(f"{self.base}/report/{b['report_sha256']}") as r:
+            return " ".join(r.read().decode().replace("&nbsp;", " ").replace("&mdash;", "-").replace("&middot;", ".").split())
+
+    def test_summary_carries_first_ten_receipt_details(self):
+        """The old FIRST TEN receipt showed date, ids, scenario and provenance per line; the A4 summary must carry them too."""
+        code, b = http(self.base, "/estimate", self.request())
+        self.assertEqual(code, 200, b)
+        doc = self._doc(b)
+        self.assertRegex(doc, r"created \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC")
+        r = b["receipt"]
+        self.assertIn(r["inventory_config_id"], doc); self.assertIn(r["ca_id"], doc)
+        self.assertIn(r["inventory_sha256"][:16], doc)  # inventory hash of the data the figures were built from
+        for label in ("Scenario (as requested)", "First registration", "Ownership start", "Annual mileage", "Electricity tariff",
+                      "NOT QUALIFIED FOR COMMERCIAL USE", "UNSOURCED_DEFAULT", "Source / status",
+                      "research inventory reference value, not operator-confirmed, unaccepted"):
+            self.assertIn(label, doc)
+        self.assertIn("2026-12-15", doc); self.assertIn("15,000 km a year (60,000 km in total)", doc)
+        for internal in ("total_5y", "_eur", "motor_tax_horizon", "assumption_calculable"):
+            self.assertNotIn(internal, doc)
+
+    def test_summary_comparison_table_shows_the_panel_rows(self):
+        items = http(self.base, "/configs")[1]["items"]
+        fields = ("at_own_weight_kg", "gross_vehicle_weight_kg", "electric_continuous_power_kw", "wltp_consumption_kwh_100km")
+        other = next(i for i in items if i["in_master"] and i["ca_id"] != self.cfg["ca_id"]
+                     and i["markets"]["AT"]["price"]["prefill"] and all(i["values"].get(f) for f in fields))
+        code, b = http(self.base, "/estimate", self.request(comparison_ca_ids=[self.cfg["ca_id"], other["ca_id"]]))
+        self.assertEqual(code, 200, b)
+        self.assertEqual(len(b["comparison"]), 2)
+        main_entry, other_entry = b["comparison"]
+        self.assertNotIn("error", main_entry); self.assertNotIn("error", other_entry)
+        self.assertEqual(main_entry["total"], b["finance"]["completeTotalEur"])  # the main vehicle reuses its own figures
+        doc = self._doc(b)
+        self.assertIn("Comparison of 2 vehicles", doc)
+        for label in ("Economic cost per month", "Cost per kilometre", "Total economic cost", "Purchase price", "Residual value after",
+                      "Depreciation (price minus residual value)", "Financing", "Electricity", "Insurance", "Maintenance", "Tyres",
+                      "Inspection", "Motor-related tax", "Difference from cheapest", "Cheapest"):
+            self.assertIn(label, doc)
+        self.assertIn(f"{other_entry['total']:,.2f}", doc)  # the recalculated total of the other vehicle
+        self.assertIn(other_entry["label"], doc)
+        for internal in ("total_5y", "_eur", "motor_tax_horizon", "assumption_calculable"):
+            self.assertNotIn(internal, doc)
+
+    def test_summary_without_comparison_stays_single_vehicle(self):
+        _, b = http(self.base, "/estimate", self.request())
+        self.assertNotIn("comparison", b)
+        self.assertNotIn("Comparison of", self._doc(b))
+
+    def test_comparison_validation_and_error_entries_never_hide_the_main_result(self):
+        self.assertEqual(http(self.base, "/estimate", self.request(comparison_ca_ids="x"))[0], 422)
+        self.assertEqual(http(self.base, "/estimate", self.request(comparison_ca_ids=["a", "b", "c", "d"]))[0], 422)
+        self.assertEqual(http(self.base, "/estimate", self.request(comparison_ca_ids=[1]))[0], 422)
+        code, b = http(self.base, "/estimate", self.request(comparison_ca_ids=["ca.nope", self.cfg["ca_id"], self.cfg["ca_id"]]))
+        self.assertEqual(code, 200, b)  # an uncalculable comparison vehicle is labelled, never a reason to hide the main figures
+        self.assertEqual(len(b["comparison"]), 2)  # duplicates collapse
+        self.assertIn("unknown", b["comparison"][0]["error"]); self.assertNotIn("error", b["comparison"][1])
+        doc = self._doc(b)
+        self.assertIn("unknown or non-master configuration", doc)
+
     def test_zero_residual_is_honoured_and_pin_is_mandatory(self):
         STUB["mode"] = "ok"
         code, b = http(self.base, "/estimate", self.request(finance={"type": "cash", "residual_pct": 0}))
