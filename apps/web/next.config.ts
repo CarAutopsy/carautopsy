@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Local demo is opened via http://127.0.0.1:<port>; Next dev blocks its HMR
+  // resource as cross-origin from that host unless it is allowed here.
+  allowedDevOrigins: ["127.0.0.1"],
   async headers() {
     return [
       {
