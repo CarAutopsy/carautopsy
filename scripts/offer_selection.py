@@ -8,8 +8,11 @@ Exclusions (documented, deterministic):
 - non-AT observations (wrong market), non-EUR currency or non-positive price;
 - promotional, financing or leasing prices (basis tokens);
 - offers staged by the B024-R2 attribution review (``offer_attribution_review``);
-- configurations under quarantine notices / durable holds;
+- offers whose quarantine notice explicitly concerns the price field;
 - prices older than two years relative to the reference date.
+
+A quarantine notice on another field (mass, power, WLTP, ...) never blocks a
+price: the owner's rule is to prefill with a label rather than block the car.
 
 Ranking: exact-variant gross basis first, then newest documented date
 (ISO-day effective date > month date > source document date > undated),
@@ -84,17 +87,58 @@ def _staged_indexes(cfg: dict) -> set[int]:
     return {r.get("offer_index") for r in cfg.get("offer_attribution_review") or [] if isinstance(r, dict)}
 
 
-def disputed_offer(index: int, cfg: dict) -> str | None:
+# Free-text quarantine reasons (quarantine_notices carries source_id + reason only).
+# A notice counts as being about the price field only when it names that field and
+# says it is staged/held/disputed: "mass/WLTP ranges staged" never blocks a price.
+PRICE_FIELD_TOKENS = ("price", "preis", "uvp", "listenpreis")
+PRICE_DISPUTE_TOKENS = ("stag", "held", "hold", "quarantin", "disput", "review", "uncertain",
+                       "unresolved", "conflict", "separat", "pending", "uncorroborated", "exclud")
+
+
+def _mentions_price_field(reason: Any) -> bool:
+    low = str(reason or "").lower()
+    return any(t in low for t in PRICE_FIELD_TOKENS) and any(t in low for t in PRICE_DISPUTE_TOKENS)
+
+
+def _offer_source_ids(offer: dict) -> set[str]:
+    """Every source identifier an offer carries (ledger lists or gateway JSON)."""
+    ids: set[str] = set()
+    for key in ("source_id", "source_ids"):
+        raw = offer.get(key)
+        if isinstance(raw, (list, tuple, set)):
+            ids.update(str(x) for x in raw if x)
+        elif raw:
+            ids.add(str(raw))
+    raw = offer.get("source_ids_json")
+    if raw:
+        try:
+            parsed = json.loads(raw) if isinstance(raw, str) else raw
+        except ValueError:
+            parsed = raw
+        if isinstance(parsed, (list, tuple, set)):
+            ids.update(str(x) for x in parsed if x)
+        else:
+            ids.add(str(parsed))
+    return ids
+
+
+def disputed_offer(index: int, cfg: dict, offer: dict | None = None) -> str | None:
     """The policy's evidence-dispute exclusion for one offer, or None.
 
     Shared with callers that prefill a price from the same register (the shadow
-    gateway): a quarantined configuration or an offer staged by the B024-R2
-    attribution review is never used.
+    gateway): an offer staged by the B024-R2 attribution review is never used,
+    and neither is an offer whose quarantine notice explicitly concerns its
+    price field. A quarantined configuration is not excluded as a whole.
     """
-    if cfg.get("quarantine_notices"):
-        return "QUARANTINED_EVIDENCE"
     if index in _staged_indexes(cfg):
         return "B024_R2_ATTRIBUTION_STAGED"
+    sources = _offer_source_ids(offer or {})
+    for entry in cfg.get("quarantine_notices") or []:
+        if not isinstance(entry, dict) or not _mentions_price_field(entry.get("reason")):
+            continue
+        source = str(entry.get("source_id") or "")
+        if not source or not sources or source in sources:
+            return "QUARANTINED_PRICE_EVIDENCE"
     return None
 
 
@@ -138,10 +182,7 @@ def select_offer(cfg: dict, reference_date: dt.date = REFERENCE_DATE) -> dict:
         if basis == "promotional":
             candidates.append({**_offer_view(index, offer, "EXCLUDED", "PROMOTIONAL_OR_FINANCING_PRICE"), "rank": None})
             continue
-        if quarantined:
-            candidates.append({**_offer_view(index, offer, "EXCLUDED", "QUARANTINED_EVIDENCE"), "rank": None})
-            continue
-        dispute = disputed_offer(index, cfg)
+        dispute = disputed_offer(index, cfg, offer)
         if dispute:
             candidates.append({**_offer_view(index, offer, "EXCLUDED", dispute), "rank": None})
             continue

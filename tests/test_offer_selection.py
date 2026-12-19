@@ -47,11 +47,24 @@ class OfferSelectionTests(unittest.TestCase):
         ]), REF)
         self.assertEqual(sel["selected"]["source_id"], "UVP")
 
-    def test_staged_attribution_and_quarantine_excluded(self):
+    def test_staged_attribution_excluded(self):
         c = cfg([offer(source_id="STAGED")], offer_attribution_review=[{"offer_index": 0, "status": "STAGED_FOR_REVIEW"}])
         self.assertEqual(select_offer(c, REF)["status"], "NONE")
-        q = cfg([offer(source_id="Q")], quarantine_notices=[{"reason": "hold"}])
-        self.assertEqual(select_offer(q, REF)["status"], "NONE")
+
+    def test_non_price_quarantine_still_selects_the_price(self):
+        # A quarantine about another field (mass/WLTP) must not block the car's price.
+        c = cfg([offer(source_id="OK")], quarantine_notices=[{"source_id": "S1", "reason": "mass/WLTP ranges staged"}])
+        sel = select_offer(c, REF)
+        self.assertEqual(sel["status"], "SELECTED")
+        self.assertEqual(sel["selected"]["source_id"], "OK")
+
+    def test_price_quarantine_excludes_only_that_offer(self):
+        c = cfg([offer(source_id="Q", source_ids=["Q"], price_value=40000.0),
+                 offer(source_id="OK", source_ids=["OK"], price_value=41000.0, price_date="2026-11-01")],
+                quarantine_notices=[{"source_id": "Q", "reason": "AT list price staged for review"}])
+        sel = select_offer(c, REF)
+        self.assertEqual(sel["status"], "SELECTED")
+        self.assertEqual(sel["selected"]["source_id"], "OK")
 
     def test_old_price_excluded(self):
         sel = select_offer(cfg([offer(price_date="2024-01-01", source_id="OLD")]), REF)

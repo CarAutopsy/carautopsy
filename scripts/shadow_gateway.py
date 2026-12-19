@@ -138,18 +138,16 @@ class Gateway:
         # reference only, never a prefill.
         def is_hist(o):
             return o.get("kind") == "historical" or o.get("price_basis") in Gateway.HISTORICAL_BASES
-        # The unified offer-selection policy decides whether an offer is disputed evidence (B024-R2
-        # attribution staged) or belongs to a quarantined configuration: such an offer never prefills.
-        notices = side.get("quarantine_notices")
-        if notices is None and side.get("quarantine_count"):
-            notices = [{"reason": f"{side['quarantine_count']} quarantine notice(s)"}]
-        policy_cfg = {"quarantine_notices": notices or [],
+        # The unified offer-selection policy decides whether an offer is disputed evidence: staged by the
+        # B024-R2 attribution review, or covered by a quarantine notice that explicitly concerns the price
+        # field. A quarantine on another field (or quarantine_count alone) never blocks the price.
+        policy_cfg = {"quarantine_notices": side.get("quarantine_notices") or [],
                       "offer_attribution_review": side.get("offer_attribution_review") or []}
         excluded, prefill_obs = {}, []
         for i, o in obs:
             if is_hist(o):
                 continue
-            reason = policy.disputed_offer(i, policy_cfg)
+            reason = policy.disputed_offer(i, policy_cfg, o)
             if reason:
                 excluded[i] = reason
             else:

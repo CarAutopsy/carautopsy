@@ -323,18 +323,28 @@ class PriceTierTests(unittest.TestCase):
         self.assertEqual(r["candidates"], [40990])
         self.assertEqual([x["value"] for x in r["references"]], [39990, 40990])  # still visible, never prefilled
 
-    def test_quarantined_configuration_never_prefills(self):
-        # The same policy excludes every offer of a configuration under quarantine notices.
+    def test_non_price_quarantine_still_prefills_the_price(self):
+        # A quarantine about mass/WLTP (or any other field) does not block the price.
         side = {"observations": [self.obs(49990, "uvp_gross")],
-                "quarantine_notices": [{"reason": "hold"}]}
+                "quarantine_notices": [{"source_id": "S1", "reason": "mass/WLTP ranges staged"}]}
         r = self.G.price_refs(side, "AT")
-        self.assertIsNone(r["prefill"]); self.assertFalse(r["ambiguous"])
-        self.assertIn("QUARANTINED_EVIDENCE", r["note"])
+        self.assertEqual(r["prefill"], 49990)
+        self.assertFalse(r["ambiguous"])
         self.assertEqual([x["value"] for x in r["references"]], [49990])
 
-    def test_quarantine_count_without_notices_also_excludes(self):
-        side = {"observations": [self.obs(49990, "uvp_gross")], "quarantine_count": 1}
-        self.assertIsNone(self.G.price_refs(side, "AT")["prefill"])
+    def test_quarantine_count_alone_does_not_exclude(self):
+        side = {"observations": [self.obs(49990, "uvp_gross")], "quarantine_count": 2}
+        self.assertEqual(self.G.price_refs(side, "AT")["prefill"], 49990)
+
+    def test_price_quarantine_skips_that_offer_and_the_next_valid_one_is_used(self):
+        disputed = dict(self.obs(39990, "uvp_gross", "2026-12"), source_ids_json='["S1"]')
+        valid = dict(self.obs(40990, "uvp_gross", "2026-11"), source_ids_json='["S2"]')
+        side = {"observations": [disputed, valid],
+                "quarantine_notices": [{"source_id": "S1", "reason": "AT list price staged for review"}]}
+        r = self.G.price_refs(side, "AT")
+        self.assertEqual((r["prefill"], r["tier"]), (40990, "list"))
+        self.assertEqual(r["candidates"], [40990])
+        self.assertEqual([x["value"] for x in r["references"]], [39990, 40990])
 
 
 class LauncherTests(unittest.TestCase):
