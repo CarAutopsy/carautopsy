@@ -1,4 +1,6 @@
-// 34 browser journeys against the running first-drive shadow site (see docs/shadow/FIRST_DRIVE.md).
+// 34 browser journeys against the running first-drive shadow site (see docs/shadow/FIRST_DRIVE.md),
+// plus 8 First Ten design journeys (acknowledgement gate, finder comparison, A4 summary, English money format)
+// run once on desktop and once at 375 px mobile.
 // usage: BASE=http://127.0.0.1:3199 OUT=<dir> CHROME=<path to chrome/edge, optional> node e2e/first-drive-journeys.mjs
 import { chromium } from "playwright";
 import fs from "fs";
@@ -258,6 +260,98 @@ await step("31-zero-residual-long-loan-discloses-cash-shortfall", (r) => r.ok &&
   const rp = await ctx.newPage(); await rp.goto(base + r.report); const summary = (await rp.innerText("body")).replace(/\s+/g, " "); await rp.close();
   return { ok: !!r.monthly, financing: await page.locator("[data-testid=financing]").innerText(), summary };
 });
+// First Ten design: acknowledgement gate, finder comparison, A4 summary and one English money format,
+// each run on desktop and at 375 px mobile.
+const money = (s) => {
+  const t = String(s).replace(/[^0-9.,-]/g, "");
+  const comma = t.lastIndexOf(","), dot = t.lastIndexOf(".");
+  return comma > dot ? Number(t.replace(/\./g, "").replace(",", ".")) : Number(t.replace(/,/g, ""));
+};
+const RENAULT5 = "ca.000000000236";
+const byCa = Object.fromEntries(catalogue.filter((i) => i.ca_id).map((i) => [i.ca_id, i]));
+async function openVehicle(id) {
+  const c = byId[id];
+  await page.goto(base + "/", { waitUntil: "networkidle" });
+  await page.selectOption("select[name=make]", c.make);
+  await page.selectOption("select[name=model]", c.model);
+  await page.selectOption("select[name=model_year]", yearsOf(c)[0]);
+  await page.selectOption("select[name=variant]", id);
+  await page.waitForTimeout(150);
+}
+async function calculateOne(id) {
+  await openVehicle(id);
+  if (!(await page.isChecked("input[name=ack_uncertain]"))) await page.check("input[name=ack_uncertain]");
+  await page.click("[data-testid=calculate]");
+  await page.waitForSelector("[data-testid=result]", { timeout: 60000 });
+  return { economic: (await page.locator("[data-testid=economic]").innerText()).trim(), perkm: (await page.locator("[data-testid=perkm]").innerText()).trim() };
+}
+for (const [vp, size, n] of [["desktop", { width: 1280, height: 1100 }, 35], ["mobile", { width: 375, height: 812 }, 39]]) {
+  await page.setViewportSize(size);
+  await step(`${n}-renault5-acknowledgement-gate-${vp}`, (r) => r.disabledBefore && r.hint && r.enabledAfter && r.identity && r.price === 27590 && r.acquisition === 27590,
+    async () => {
+      const c = byCa[RENAULT5];
+      await openVehicle(c.inventory_config_id);
+      const disabledBefore = await page.locator("[data-testid=calculate]").isDisabled();
+      const hint = /Tick the box above to calculate/.test(await page.locator("[data-testid=ack-hint]").innerText());
+      await page.check("input[name=ack_uncertain]");
+      const enabledAfter = !(await page.locator("[data-testid=calculate]").isDisabled());
+      await page.click("[data-testid=calculate]");
+      await page.waitForSelector("[data-testid=result]", { timeout: 60000 });
+      return { disabledBefore, hint, enabledAfter, identity: (await page.locator("[data-testid=identity]").innerText()).includes("ca.000000000236"),
+               price: Number(await page.inputValue("input[name=gross_price_eur]")), acquisition: money(await page.locator("[data-testid=acquisition]").innerText()) };
+    });
+  await step(`${n + 1}-finder-compare-three-totals-${vp}`, (r) => r.rows > 3 && r.threeTicked && r.fourthDisabled && r.button === "Compare (3)" && r.opened && r.same.every(Boolean),
+    async () => {
+      await page.goto(base + "/", { waitUntil: "networkidle" });
+      await page.click("[data-testid=finder-full]");
+      await page.waitForFunction(() => { const b = document.querySelector("[data-testid=finder-full]"); return b && !b.disabled && /Calculate full cost per km/.test(b.textContent || ""); }, null, { timeout: 300000 });
+      const rows = page.locator(".finder-table tbody tr"), rowCount = await rows.count();
+      const boxes = page.locator("[data-testid=compare-check]");
+      for (let i = 0; i < 3; i++) await boxes.nth(i).check();
+      const threeTicked = (await Promise.all([0, 1, 2].map((i) => boxes.nth(i).isChecked()))).every(Boolean);
+      const fourthDisabled = await boxes.nth(3).isDisabled();
+      const button = await page.locator("[data-testid=compare-open]").innerText();
+      await page.click("[data-testid=compare-open]");
+      await page.waitForSelector("[data-testid=compare-vehicles]");
+      await page.waitForFunction(() => { const el = document.querySelector("[data-testid=compare-vehicles]"); return el && !/Loading comparison/.test(el.textContent || "") && el.querySelectorAll("tr[data-row=total] td").length > 0; }, null, { timeout: 180000 });
+      const opened = /Compare vehicles/.test(await page.locator("[data-testid=compare]").innerText());
+      const ids = await page.locator("[data-testid=compare-vehicles] th[data-testid^=compare-col-]").evaluateAll((ths) => ths.map((t) => t.getAttribute("data-testid").replace("compare-col-", "")));
+      const totals = (await page.locator("[data-testid=compare-vehicles] tr[data-row=total] td").allInnerTexts()).map((s) => s.trim());
+      const singles = [];
+      for (const id of ids) singles.push((await calculateOne(id)).economic);
+      return { rows: rowCount, threeTicked, fourthDisabled, button, opened, ids, totals, singles, same: totals.map((t, i) => money(t) === money(singles[i])) };
+    });
+  await step(`${n + 2}-a4-summary-name-and-total-${vp}`, (r) => r.opened && r.named && r.total,
+    async () => {
+      const c = byCa[RENAULT5], one = await calculateOne(c.inventory_config_id);
+      const href = await page.locator("[data-testid=report-link]").getAttribute("href");
+      const rp = await ctx.newPage();
+      try {
+        await rp.goto(base + href);
+        const text = (await rp.innerText("body")).replace(/\s+/g, " ");
+        const named = text.includes(c.make) && text.includes(c.model) && text.includes(c.variant);
+        const shown = text.match(/Total economic cost over \d+ years EUR ([\d,.]+)/);
+        return { opened: /Ownership cost summary/.test(text), named, total: !!shown && money(shown[1]) === money(one.economic), summaryTotal: shown?.[1], pageTotal: one.economic };
+      } finally { await rp.close(); }
+    });
+  await step(`${n + 3}-english-money-one-format-${vp}`, (r) => r.lang === "en" && r.euroNodes >= 5 && r.germanStyle.length === 0 && r.unprefixed.length === 0,
+    async () => {
+      await calculateOne(byCa[RENAULT5].inventory_config_id);
+      await page.selectOption("select[name=lang]", "en");
+      await page.waitForTimeout(200);
+      const nodes = await page.evaluate(() => {
+        const w = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT), out = [];
+        for (let n = w.nextNode(); n; n = w.nextNode()) { const t = (n.nodeValue || "").trim(); if (t) out.push(t); }
+        return out;
+      });
+      const moneyNodes = nodes.filter((t) => t.includes("€"));
+      const germanStyle = moneyNodes.filter((t) => /\d[\d.,]*\s?€/.test(t));
+      const unprefixed = moneyNodes.filter((t) => !/€\s?-?\d/.test(t));
+      return { lang: await page.inputValue("select[name=lang]"), euroNodes: moneyNodes.filter((t) => /€\s?-?\d/.test(t)).length,
+               germanStyle: germanStyle.slice(0, 5), unprefixed: unprefixed.slice(0, 5) };
+    });
+}
+
 fs.writeFileSync(path.join(out, "journeys.json"), JSON.stringify(results, null, 1));
 await browser.close();
 console.log(`${results.length - failures}/${results.length} journeys passed`);

@@ -25,6 +25,9 @@ python3 scripts/shadow_up.py --chronos-root ../chronos-pin --web
 # open http://127.0.0.1:3199/   (gateway: http://127.0.0.1:8800/health)
 ```
 
+## Start (Windows, one click)
+Double-click `START-CARAUTOPSY.cmd` in the repository root. It checks Node.js and Python (`py -3`), installs `apps/web` dependencies with `npm ci` when `node_modules` is missing, finds the CHRONOS pin checkout (`..\chronos-pin`, or the `CHRONOS_ROOT` environment variable), picks the first free web port in 3199-3209 and gateway port in 8800-8809, starts `scripts\shadow_up.py --web` in its own window and opens the browser once the site answers.
+
 ## Start (Windows PowerShell)
 ```
 git clone -b feat/first-drive-web-restoration https://github.com/CarAutopsy/carautopsy.git carautopsy
