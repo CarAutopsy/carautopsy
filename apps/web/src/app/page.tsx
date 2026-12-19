@@ -2,9 +2,11 @@
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { MakePicker } from "../components/MakePicker";
 import { VehicleSearch } from "./vehicle-search";
-import { VehicleFinder } from "./vehicle-finder";
+import { CompareVehicles, VehicleFinder } from "./vehicle-finder";
 import { Desktop, Dock, MenuBar, Win } from "./desktop";
 import { BdpBadge } from "../lib/bdp";
+import { formatEur } from "../lib/format";
+import { useLang } from "./lang";
 import { LATEST_MODEL_YEAR, modelYearKey, modelYearOptions, variantLabel, variantsForYear, yearOf } from "./vehicle-selection";
 
 type PriceReference = { id: number | null; value: number; basis: string | null; date: string | null; vat_status: string | null };
@@ -38,9 +40,10 @@ const INPUTS = [
 ] as const;
 const yk = modelYearKey;
 const yearLabel = (k: string) => (k === "unknown" ? "Year not stated in the ledger" : k);
-const eur = (v: unknown) => (typeof v === "number" ? v.toLocaleString("de-AT", { style: "currency", currency: "EUR" }) : "–");
 
 export default function Calculator() {
+  const lang = useLang();
+  const eur = (v: unknown) => formatEur(v, lang);
   const [items, setItems] = useState<Cfg[]>([]);
   const [latest, setLatest] = useState(LATEST_MODEL_YEAR);  // the gateway's as-of year closes open model-year spans
   const [loadError, setLoadError] = useState("");
@@ -66,6 +69,9 @@ export default function Calculator() {
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [ack, setAck] = useState(false);
   const [touched, setTouched] = useState<string[]>([]);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
+  const [compareRun, setCompareRun] = useState(0);
 
   useEffect(() => {
     fetch("/api/shadow/configs")
@@ -139,11 +145,14 @@ export default function Calculator() {
     const finance = fin === "cash" ? { type: "cash", residual_pct: Number(residual) }
       : { type: "loan", residual_pct: Number(residual), down_payment_eur: Number(down), rate_pct: Number(rate), term_months: Number(term) };
     const settle = (o: Outcome) => { if (mine === seq.current && sent === fpRef.current) setOutcome(o); };
+    // When the comparison window is open, the A4 summary carries the same comparison rows; the gateway recalculates them with the same scenario.
+    const comparison = compareOpen ? compareIds.map((cid) => items.find((i) => i.inventory_config_id === cid)?.ca_id).filter((c): c is string => !!c).slice(0, 3) : [];
     try {
       const res = await fetch("/api/shadow/estimate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         ca_id: cfg?.ca_id, market, inputs: { ...vals, gross_price_eur: price }, acknowledged_uncertain_inputs: true,
         confirmed_fields: ["gross_price_eur", ...INPUTS.map((f) => f.key)], // the acknowledgement is the operator's explicit adoption of every value shown
-        scenario: { registration_date: regDate, ownership_start: start, annual_km: km, years, electricity_tariff: tariff }, finance }) });
+        scenario: { registration_date: regDate, ownership_start: start, annual_km: km, years, electricity_tariff: tariff }, finance,
+        ...(comparison.length ? { comparison_ca_ids: comparison } : {}) }) });
       const body = await res.json();
       settle(res.ok ? { fp: sent, result: body as Estimate } : { fp: sent, problem: body as Problem });
     } catch {
@@ -154,6 +163,13 @@ export default function Calculator() {
   if (loadError) return <Desktop><MenuBar /><main className="desk"><Win id="error" title="Something went wrong" icon="⚠️" accent="red" wide><p role="alert">Error: {loadError}</p></Win></main></Desktop>;
   const result = shown?.result;
   const problem = shown?.problem;
+  const scenario = { registration_date: regDate, ownership_start: start, annual_km: km, years, electricity_tariff: tariff, finance: fin === "cash" ? { type: "cash", residual_pct: Number(residual) } : { type: "loan", residual_pct: Number(residual), down_payment_eur: Number(down), rate_pct: Number(rate), term_months: Number(term) } };
+  const toggleCompare = (cid: string) => setCompareIds((prev) => (prev.includes(cid) ? prev.filter((x) => x !== cid) : prev.length >= 3 ? prev : [...prev, cid]));
+  const openCompare = () => {
+    setCompareOpen(true);
+    setCompareRun((n) => n + 1);
+    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById("win-compare")?.scrollIntoView({ behavior: "smooth", block: "start" })));
+  };
   return (
     <Desktop>
       <MenuBar market={market} onMarket={setMarket} />
@@ -165,7 +181,7 @@ export default function Calculator() {
       </div>
       <div className="windows finder-windows">
         <Win id="finder" title="Find a vehicle" icon="🔎" accent="teal" wide testid="finder-window">
-          <VehicleFinder items={items} market={market} tariff={tariff} scenario={{ registration_date: regDate, ownership_start: start, annual_km: km, years, electricity_tariff: tariff, finance: fin === "cash" ? { type: "cash", residual_pct: Number(residual) } : { type: "loan", residual_pct: Number(residual), down_payment_eur: Number(down), rate_pct: Number(rate), term_months: Number(term) } }} onPick={(it) => {
+          <VehicleFinder items={items} market={market} tariff={tariff} scenario={scenario} compareIds={compareIds} onToggleCompare={toggleCompare} onCompare={openCompare} onPick={(it) => {
             const full = items.find((x) => x.inventory_config_id === it.inventory_config_id);
             if (!full) return;
             setMake(full.make); setModel(full.model); setYear(yk(full, latest)); setId(full.inventory_config_id);
@@ -211,7 +227,7 @@ export default function Calculator() {
             <div><div className="tag">Financing</div><div className="seg"><button type="button" aria-pressed={fin === "cash"} onClick={() => setFin("cash")}>Cash</button><button type="button" aria-pressed={fin === "loan"} onClick={() => setFin("loan")}>Loan</button></div></div>
             <label className={fin === "loan" ? undefined : "field-reserved"}>Down payment (EUR)<input name="down_payment_eur" disabled={fin !== "loan"} value={down} onChange={(e) => setDown(e.target.value)} /></label><label className={fin === "loan" ? undefined : "field-reserved"}>Nominal rate (% p.a.)<input name="rate_pct" disabled={fin !== "loan"} value={rate} onChange={(e) => setRate(e.target.value)} /></label><label className={fin === "loan" ? undefined : "field-reserved"}>Term (months)<input name="term_months" disabled={fin !== "loan"} value={term} onChange={(e) => setTerm(e.target.value)} /></label>
           </div>
-          {m?.price.ambiguous && <p className="missing">Competing values {m.price.candidates.join(" / ")} ({m.price.note}).</p>}
+          {m?.price.ambiguous && <p className="missing">Competing values {m.price.candidates.map((c) => eur(c)).join(" / ")} ({m.price.note}).</p>}
           {m && !m.price.ambiguous && <p className={m.price.prefill ? "tag" : "missing"} data-testid="price-source">Price: {m.price.basis === "bdp" ? m.price.note.replace(/^gross list price\b/, "best deterministic price") : m.price.note}.</p>}
         </fieldset>
         </Win>
@@ -221,7 +237,8 @@ export default function Calculator() {
           <div className="grid">{INPUTS.map((f) => <label key={f.key}>{f.label} <span className={origin(f.key, f.source) === "missing" ? "missing" : "tag"}>{origin(f.key, f.source) === "missing" ? "missing: not in the ledger for this vehicle, enter it" : origin(f.key, f.source)}</span><input name={f.key} value={vals[f.key] ?? ""} onChange={(e) => { touch(f.key); setVals({ ...vals, [f.key]: e.target.value }); }} /></label>)}</div>
           <p data-testid="missing-list" className={missingNow.length ? "missing" : "tag ok"}>{missingNow.length ? `Missing inputs: ${missingNow.join(", ")}` : "All engine inputs present (still unverified)."}</p>
           <label className="ack"><input type="checkbox" name="ack_uncertain" checked={ack} onChange={(e) => setAck(e.target.checked)} /> I adopt the vehicle inputs shown as my own assumptions and understand that they, above all the unladen weight, are unverified. Austrian statutory unladen weight (certificate of conformity mass minus 75 kg) has not been established for this vehicle, so the motor-related tax is indicative only.</label>
-          <button className="primary" type="submit">Calculate</button>
+          <button className="primary" type="submit" data-testid="calculate" disabled={!ack} aria-describedby={ack ? undefined : "ack-hint"}>Calculate</button>
+          {!ack && <span className="tag calc-hint" id="ack-hint" data-testid="ack-hint">Tick the box above to calculate.</span>}
         </fieldset>
         </Win>}
       </form>
@@ -231,7 +248,7 @@ export default function Calculator() {
         <h2>Ownership cost over {result.period.years} years ({result.period.months} months)</h2><p className="tag">Illustrative estimate based on your assumptions. Not verified, not a quotation.</p>
         <div className="metrics">
           <div className="metric m1">Economic cost per month<b data-testid="monthly">{eur(result.finance.monthlyEur)}</b></div>
-          <div className="metric m2">Cost per kilometre<b data-testid="perkm">{typeof result.finance.eurPerKm === "number" ? result.finance.eurPerKm.toFixed(2) : "–"} €</b></div>
+          <div className="metric m2">Cost per kilometre<b data-testid="perkm">{eur(result.finance.eurPerKm)}</b></div>
           <div className="metric m3">Operating costs ({result.period.years} years)<b data-testid="operating">{eur(result.finance.operatingTotalEur)}</b></div>
           <div className="metric m4">Total economic cost<b data-testid="economic">{eur(result.finance.completeTotalEur)}</b></div>
         </div>
@@ -256,11 +273,15 @@ export default function Calculator() {
           <p><a data-testid="receipt-link" href={`/api/shadow/report/${result.receipt_sha256}`} target="_blank" rel="noreferrer">Open the technical audit receipt</a> · <span className="mono">SHA-256 {result.receipt_sha256}</span></p>
         </details>
       </Win>)}
+      {compareOpen && compareIds.length >= 2 && (<Win id="compare" title="Compare vehicles" icon="⚖️" accent="teal" wide testid="compare" openOn={String(compareRun)}>
+        <CompareVehicles items={items} market={market} scenario={scenario} ids={compareIds} />
+      </Win>)}
       </main>
       <Dock items={[
         { id: "finder", icon: "🔎", label: "Find a vehicle" }, { id: "vehicle", icon: "🚗", label: "Vehicle" }, { id: "scenario", icon: "🗺️", label: "Scenario" },
         { id: "money", icon: "💶", label: "Purchase and financing" }, { id: "inputs", icon: "⚙️", label: "Engine inputs", show: !!cfg?.in_master },
         { id: "result", icon: "📊", label: "Result", show: !!result },
+        { id: "compare", icon: "⚖️", label: "Compare vehicles", show: compareOpen && compareIds.length >= 2 },
       ]} />
     </Desktop>
   );

@@ -6,13 +6,14 @@ Fail closed: any change to the master, selector or sidecar since the build (409)
 (409), an engine that is down (503) or an engine answer that disagrees with the request (502) yields no figures.
 """
 import argparse, collections, csv, hashlib, html, json, math, os, re, sqlite3, sys, threading, urllib.request, urllib.error
-from datetime import date
+from datetime import date, datetime, timezone
 from fractions import Fraction
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import build_canonical_index as exporter  # noqa: E402
+import offer_selection as policy  # noqa: E402
 import shadow_pack as pack  # noqa: E402
 
 GROSS_LIST = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur", "canonical_list_price"}
@@ -128,7 +129,8 @@ class Gateway:
 
     @staticmethod
     def price_refs(side, market):
-        obs = [o for o in side["observations"] if o["market"] == market and o["currency"] == "EUR"
+        obs = [(i, o) for i, o in enumerate(side["observations"])
+               if o["market"] == market and o["currency"] == "EUR"
                and isinstance(o.get("price_value"), (int, float)) and not isinstance(o["price_value"], bool)
                and math.isfinite(o["price_value"]) and o["price_value"] > 0]
         # Historical (used-market) prices are reference-only: never prefilled, never count toward "complete".
@@ -136,12 +138,25 @@ class Gateway:
         # reference only, never a prefill.
         def is_hist(o):
             return o.get("kind") == "historical" or o.get("price_basis") in Gateway.HISTORICAL_BASES
-        prefill_obs = [o for o in obs if not is_hist(o)]
+        # The unified offer-selection policy decides whether an offer is disputed evidence: staged by the
+        # B024-R2 attribution review, or covered by a quarantine notice that explicitly concerns the price
+        # field. A quarantine on another field (or quarantine_count alone) never blocks the price.
+        policy_cfg = {"quarantine_notices": side.get("quarantine_notices") or [],
+                      "offer_attribution_review": side.get("offer_attribution_review") or []}
+        excluded, prefill_obs = {}, []
+        for i, o in obs:
+            if is_hist(o):
+                continue
+            reason = policy.disputed_offer(i, policy_cfg, o)
+            if reason:
+                excluded[i] = reason
+            else:
+                prefill_obs.append((i, o))
         # Every observation stays visible as a reference, whatever its basis; none of them is a quotation or availability.
         references = [{"id": o.get("id"), "value": o["price_value"], "basis": o.get("price_basis"),
-                       "date": o.get("price_date"), "vat_status": o.get("vat_status")} for o in obs]
+                       "date": o.get("price_date"), "vat_status": o.get("vat_status")} for _, o in obs]
         for tier, bases, label in Gateway.PRICE_TIERS:
-            picked = [o for o in prefill_obs if bases(o["price_basis"])]
+            picked = [o for _, o in prefill_obs if bases(o["price_basis"])]
             values = sorted({o["price_value"] for o in picked})
             if not values:
                 continue
@@ -162,11 +177,14 @@ class Gateway:
             return {"prefill": chosen, "ambiguous": chosen is None, "candidates": values, "tier": tier, "references": references,
                     "basis": sorted({o["price_basis"] for o in picked})[0], "date": when[-1] if when else None,
                     "source": newest, "source_market": smarket, "note": note}
-        hist = sorted((o for o in obs if is_hist(o) and o.get("price_date")), key=lambda o: o["price_date"])
+        hist = sorted((o for _, o in obs if is_hist(o) and o.get("price_date")), key=lambda o: o["price_date"])
         if hist:
             last = hist[-1]
             note = (f"historical list price {last['price_value']:g} EUR from {last['price_date'][:7]}, not a current price: "
                     "enter today's price yourself")
+        elif excluded and not prefill_obs:
+            note = ("every current EUR price for this vehicle in this market is disputed evidence ("
+                    + ", ".join(sorted(set(excluded.values()))) + "): not prefilled; enter the price yourself")
         else:
             note = "the ledger holds no EUR price observation for this vehicle in this market: enter the price yourself"
         return {"prefill": None, "ambiguous": False, "candidates": [], "tier": None, "basis": None, "date": None, "references": references,
@@ -360,6 +378,11 @@ class Gateway:
                 raise Refused(422, "loan term must be 1-600 months and the rate 0-1000 %")
             if not 0 <= fin["down_payment_cents"] < price_in:
                 raise Refused(422, "the down payment must be at least 0 and below the price: nothing would be financed; choose cash instead")
+        cmp_ids = req.get("comparison_ca_ids")
+        if cmp_ids is not None:
+            if not isinstance(cmp_ids, list) or len(cmp_ids) > 3 or not all(isinstance(x, str) for x in cmp_ids):
+                raise Refused(422, "comparison_ca_ids must be a list of at most 3 configuration ids")
+            cmp_ids = list(dict.fromkeys(cmp_ids))
         identity = {"make": side["make"], "model": f"{side['model']} {side['variant'] or ''}".strip() + f" [{side['inventory_config_id']}]",
                     "ca_id": ca, "inventory_config_id": side["inventory_config_id"]}
         payload = {"country": market, **nums, **scenario, "identity": identity, "finance": fin}
@@ -376,7 +399,8 @@ class Gateway:
             return "operator-supplied, not marked as confirmed"
         origins = {k: origin(k) for k in NUMERIC}
         receipt = {"label": "USER_ASSUMPTION — NOT VERIFIED — ILLUSTRATIVE, NOT A BINDING QUOTATION", "ca_id": ca,
-                   "inventory_config_id": side["inventory_config_id"], "market": market, "request": payload,
+                   "inventory_config_id": side["inventory_config_id"], "inventory_sha256": self.side["inventory_sha256"],
+                   "market": market, "request": payload,
                    "request_sha256": hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest(), "input_origins": origins,
                    "operator_acknowledged_uncertain_inputs": True, "statutory_evidence_accepted": [],
                    "selector_at_consumption": {k: row[k] for k in ("discovered", "inventory_mapped", "exact_identity", "commercial",
@@ -413,8 +437,43 @@ class Gateway:
                                 "cashShortfallEur": max(0, (sett[0] if sett else 0) - resp["finance"]["residual"]["value_cents"]) / 100,
                                 "instalmentsPaidInPeriod": len(inst)})
         body["period"] = {"years": scenario["years"], "months": f["horizonMonths"], "km_total": f["horizonKm"], "annual_km": scenario["annual_km"]}
+        if cmp_ids:
+            body["comparison"] = [self.comparison_entry(x, ca, market, body, scenario, req.get("finance")) for x in cmp_ids]
         body["report_sha256"], body["receipt_sha256"] = self.render_report(body)
         return body
+
+    CMP_MISSING_LABELS = {"gross_price_eur": "price", "own_weight_kg": "unladen weight", "maximum_mass_kg": "maximum permissible mass",
+                          "continuous_power_kw": "continuous power", "consumption_kwh_100km": "WLTP consumption"}
+
+    def comparison_entry(self, cmp_id, main_ca, market, main_body, scenario, fin_raw):
+        """Compact figures for the A4 summary's comparison table: the same scenario for every vehicle, each vehicle's own
+        research reference values as inputs, computed by the same pipeline with the same contract checks. Never raises:
+        a vehicle that cannot be calculated is named with the reason instead of showing figures."""
+        side = self.side["configs"].get(cmp_id)
+        if side is None:
+            return {"label": str(cmp_id), "error": "unknown or non-master configuration"}
+        label = f"{side['make']} {side['model']} {side['variant'] or ''}".strip()
+        if cmp_id == main_ca:
+            f, t = main_body["finance"], main_body["tco"]
+        else:
+            values, _, _ = self.derived_inputs(side)
+            inputs = {"gross_price_eur": self.price_refs(side, market)["prefill"], "own_weight_kg": values.get("at_own_weight_kg"),
+                      "maximum_mass_kg": values.get("gross_vehicle_weight_kg"), "continuous_power_kw": values.get("electric_continuous_power_kw"),
+                      "consumption_kwh_100km": values.get("wltp_consumption_kwh_100km")}
+            missing = [self.CMP_MISSING_LABELS[k] for k, v in inputs.items() if v is None]
+            if missing:
+                return {"label": label, "error": "missing " + ", ".join(missing)}
+            try:
+                out = self.estimate({"ca_id": cmp_id, "market": market, "inputs": inputs, "acknowledged_uncertain_inputs": True,
+                                     "scenario": dict(scenario), "finance": fin_raw})
+            except Refused as e:
+                return {"label": label, "error": e.message}
+            f, t = out["finance"], out["tco"]
+        return {"label": label, "financing": f["financing"], "interest": f["interestEur"], "nominalRatePct": f["nominalRatePct"],
+                "monthly": f["monthlyEur"], "perKm": f["eurPerKm"], "total": f["completeTotalEur"], "purchase": f["acquisitionEur"],
+                "residual": f["residualEur"], "depreciation": f["depreciationEur"], "electricity": t["energy_5y_eur"],
+                "insurance": t["insurance_5y_eur"], "maintenance": t["maintenance_5y_eur"], "tyres": t["tyres_5y_eur"],
+                "inspection": t["inspection_5y_eur"], "tax": t["motor_tax_horizon_eur"]}
 
     CHECK_NAMES = ("engine commit is the declared pin", "response complete, finite and for the requested market", "all assumptions echoed unchanged",
                    "registration date, ownership start and price identical in engine tco", "horizon months and km match years and annual km",
@@ -557,8 +616,13 @@ class Gateway:
         yrs, mo = per["years"], per["months"]
         ident = q["identity"]["model"].rsplit(" [", 1)[0]
         rows = lambda items: "".join(f"<tr><td>{esc(k)}</td><td class='n'>{esc(v)}</td></tr>" for k, v in items)
+        rows3 = lambda items: "".join(f"<tr><td>{esc(k)}</td><td class='n'>{esc(v)}</td><td><small>{esc(o)}</small></td></tr>" for k, v, o in items)
         loan = f["financing"] == "loan"
         rp = f["residualPct"]
+        created = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        scen = [("Market", r["market"]), ("First registration", q["registration_date"]), ("Ownership start", q["ownership_start"]),
+                ("Ownership period", f"{yrs} years ({mo} months)"), ("Annual mileage", f"{per['annual_km']:,} km a year ({per['km_total']:,} km in total)"),
+                ("Electricity tariff", f"EUR {q['electricity_tariff']:.4g}/kWh" if q.get("electricity_tariff") is not None else "engine default")]
         fin_rows = [("Financing", "Loan" if loan else "Cash purchase (no financing)")]
         if loan:
             fin_rows += [("Down payment", eur(f["downPaymentEur"])),
@@ -576,24 +640,75 @@ class Gateway:
                          ("Interest paid during the ownership period", eur(f["interestEur"])), ("Fees", eur(f["feesEur"] or 0))]
         ops = [(f"Electricity ({per['annual_km']:,} km a year at EUR {q['electricity_tariff']:.4g}/kWh)" if q.get("electricity_tariff") is not None else f"Electricity ({per['annual_km']:,} km a year, engine default tariff)", eur(t["energy_5y_eur"])), ("Insurance", eur(t["insurance_5y_eur"])), ("Maintenance", eur(t["maintenance_5y_eur"])),
                ("Tyres", eur(t["tyres_5y_eur"])), ("Inspection", eur(t["inspection_5y_eur"])), ("Motor-related tax", eur(t["motor_tax_horizon_eur"]))]
-        specs = [("Purchase price assumed", eur(q["gross_price_eur"])), ("Unladen weight assumed", f"{q['own_weight_kg']:g} kg"), ("Maximum permissible mass assumed", f"{q['maximum_mass_kg']:g} kg"),
-                 ("Continuous motor power assumed", f"{q['continuous_power_kw']:g} kW"), ("WLTP consumption assumed", f"{q['consumption_kwh_100km']:g} kWh/100 km")]
+        specs = [("Purchase price assumed", eur(q["gross_price_eur"]), r["input_origins"]["gross_price_eur"]),
+                 ("Unladen weight assumed", f"{q['own_weight_kg']:g} kg", r["input_origins"]["own_weight_kg"]),
+                 ("Maximum permissible mass assumed", f"{q['maximum_mass_kg']:g} kg", r["input_origins"]["maximum_mass_kg"]),
+                 ("Continuous motor power assumed", f"{q['continuous_power_kw']:g} kW", r["input_origins"]["continuous_power_kw"]),
+                 ("WLTP consumption assumed", f"{q['consumption_kwh_100km']:g} kWh/100 km", r["input_origins"]["consumption_kwh_100km"])]
+        # Comparison table: the same rows the web comparison panel shows, computed when the summary was created.
+        cmps = b.get("comparison") or []
+        cmp_html = ""
+        if cmps:
+            okc = [e for e in cmps if "error" not in e]
+            cval = lambda e, k: e.get(k) if isinstance(e.get(k), (int, float)) else None
+            def ccell(e, k):
+                if "error" in e:
+                    return "<td class='n'>&ndash;</td>"
+                v = cval(e, k)
+                best = min((x for x in (cval(o, k) for o in okc) if x is not None), default=None)
+                cls = " b" if len(okc) > 1 and v is not None and best is not None and v == best else ""
+                return f"<td class='n{cls}'>{esc((km if k == 'perKm' else eur)(v))}</td>"
+            def fintext(e):
+                if e["financing"] == "loan":
+                    return f"Loan, interest {eur(e.get('interest'))}" + (f", nominal {e['nominalRatePct']:.2f} % a year" if e.get("nominalRatePct") is not None else "")
+                return "Cash purchase, no interest or fees"
+            cmetric = lambda e: next((v for v in (cval(e, "total"), cval(e, "monthly")) if v is not None), float("inf"))
+            cheap = min(okc, key=cmetric, default=None)
+            cheap = cheap if cheap is not None and cmetric(cheap) < float("inf") else None
+            def dcell(e):
+                if "error" in e or cheap is None:
+                    return "<td class='n'>&ndash;</td>"
+                if e is cheap:
+                    return "<td class='n'>Cheapest</td>"
+                parts = []
+                for k, unit in (("monthly", " / month"), ("total", " total")):
+                    v, c = cval(e, k), cval(cheap, k)
+                    if v is not None and c is not None:
+                        parts.append(f"{'+' if v - c >= 0 else ''}{eur(v - c)}{unit}")
+                return f"<td class='n'>{' &middot; '.join(esc(p) for p in parts) if parts else '&ndash;'}</td>"
+            crow = lambda label, k: f"<tr><td>{esc(label)}</td>" + "".join(ccell(e, k) for e in cmps) + "</tr>"
+            head = "<tr><th></th>" + "".join(f"<th>{esc(e['label'])}" + (f"<br><small>{esc(e['error'])}</small>" if "error" in e else "") + "</th>" for e in cmps) + "</tr>"
+            finrow = "<tr><td>Financing</td>" + "".join("<td class='n'>&ndash;</td>" if "error" in e else f"<td><small>{esc(fintext(e))}</small></td>" for e in cmps) + "</tr>"
+            diffrow = "<tr><td>Difference from cheapest</td>" + "".join(dcell(e) for e in cmps) + "</tr>"
+            cmp_html = (f"<h2>Comparison of {len(cmps)} vehicles</h2><p class='sub'>Calculated when this summary was created, with the same scenario for every vehicle; "
+                        "the other vehicles use their own unverified research reference values as inputs. Bold: the cheapest in the row.</p>"
+                        f"<table class='cmp'>{head}"
+                        + crow("Economic cost per month", "monthly") + crow("Cost per kilometre", "perKm") + crow("Total economic cost", "total")
+                        + crow("Purchase price", "purchase") + crow(f"Residual value after {yrs} years ({rp:g}% of the price)", "residual")
+                        + crow("Depreciation (price minus residual value)", "depreciation") + finrow
+                        + crow("Electricity", "electricity") + crow("Insurance", "insurance") + crow("Maintenance", "maintenance")
+                        + crow("Tyres", "tyres") + crow("Inspection", "inspection") + crow("Motor-related tax", "tax")
+                        + diffrow + "</table>")
         css = ("@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font:9.5pt/1.3 system-ui,Segoe UI,sans-serif;color:#111;margin:0}h1{font-size:16pt;margin:0}h2{font-size:10.5pt;margin:8px 0 3px;border-bottom:1px solid #999}"
                "table{border-collapse:collapse;width:100%}td{padding:2px 4px;border-bottom:1px solid #ddd}td.n{text-align:right;white-space:nowrap}.sub{color:#444;margin:2px 0 6px}"
                ".kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}.kpi div{border:1.5px solid #222;padding:5px 8px;min-width:0}.kpi b{display:block;font-size:14pt}.warn{border:2px solid #b00;padding:5px 8px;font-weight:600;margin:6px 0}"
-               ".cols{display:flex;gap:12px}.cols>div{flex:1}small{color:#444}.noprint{margin:0 0 6px}@media print{.noprint{display:none}}")
+               ".cols{display:flex;gap:12px}.cols>div{flex:1}small{color:#444}.noprint{margin:0 0 6px}@media print{.noprint{display:none}}"
+               ".cmp{font-size:7.6pt}.cmp th{font-size:7.6pt;text-align:left;padding:1px 3px;border-bottom:1px solid #999;overflow-wrap:break-word}.cmp td{padding:1px 3px}.cmp .b{font-weight:700}@media print{.cmp{font-size:7pt}}")
         body = (f"<p class='noprint'><button onclick='window.print()'>Print / save as PDF</button></p><h1>Ownership cost summary</h1>"
-                f"<div class='sub'><b>{esc(q['identity']['make'])} {esc(ident)}</b> &middot; {esc(r['market'])} &middot; ownership from {esc(q['ownership_start'])} for {yrs} years ({mo} months) &middot; first registration {esc(q['registration_date'])} &middot; {per['annual_km']:,} km a year ({per['km_total']:,} km in total)</div>"
-                f"<div class='warn'>ILLUSTRATIVE ESTIMATE, NOT A QUOTATION. Vehicle data are the operator's unverified assumptions; no statutory value or availability is confirmed.</div>"
+                f"<div class='sub'><b>{esc(q['identity']['make'])} {esc(ident)}</b> &middot; created {created} &middot; inventory ID {esc(r['inventory_config_id'])} &middot; MASTER ID {esc(str(r['ca_id']))} &middot; inventory data {esc(r['inventory_sha256'][:16])} (as of {esc(r['as_of'])})</div>"
+                f"<div class='warn'>ILLUSTRATIVE ESTIMATE, NOT A QUOTATION. DEMONSTRATION &mdash; NOT QUALIFIED FOR COMMERCIAL USE. Vehicle data are the operator's unverified assumptions; no statutory value or availability is confirmed.</div>"
                 f"<div class='kpi'><div>Total economic cost over {yrs} years<b>{eur(f['completeTotalEur'])}</b></div><div>Economic cost per month ({mo} months)<b>{eur(f['monthlyEur'])}</b></div><div>Cost per kilometre<b>{km(f['eurPerKm'])}</b></div></div>"
                 f"<div class='cols'><div><h2>Acquisition and value</h2><table>{rows([('Purchase price', eur(f['acquisitionEur'])), (f'Residual value after {yrs} years ({rp:g}% of price)', eur(f['residualEur'])), ('Depreciation (price minus residual)', eur(f['depreciationEur']))])}</table>"
                 f"<h2>Financing</h2><table>{rows(fin_rows)}</table></div>"
-                f"<div><h2>Operating costs over {yrs} years</h2><table>{rows(ops)}<tr><td><b>Total operating costs</b></td><td class='n'><b>{eur(f['operatingTotalEur'])}</b></td></tr></table>"
+                f"<div><h2>Scenario (as requested)</h2><table>{rows(scen)}</table>"
+                f"<h2>Operating costs over {yrs} years</h2><table>{rows(ops)}<tr><td><b>Total operating costs</b></td><td class='n'><b>{eur(f['operatingTotalEur'])}</b></td></tr></table>"
                 f"<p class='sub'>Operating cost per month {eur(f['operatingMonthlyEur'])}; per km {km(f['operatingEurPerKm'])}.</p></div></div>"
+                f"{cmp_html}"
                 f"<h2>How the totals are built</h2><p class='sub'>Total economic cost = depreciation + operating costs + interest and fees. The monthly economic cost is that total spread over {mo} months. "
                 f"{'It is not the loan instalment: the instalment repays the financed price, while depreciation is the loss of value. Early-repayment fees, loan insurance and any difference between the nominal and the effective rate are not modelled.' if loan else 'It is an economic average, not a payment schedule: a cash purchase has no monthly payment.'}</p>"
-                f"<h2>Vehicle assumptions entered (unverified)</h2><table>{rows(specs)}</table>"
-                f"<p class='sub'><small>Insurance, maintenance, tyres, inspection and tax are the calculation engine's draft {esc(t['country_pack'])} policy assumptions and are not sourced values. "
+                f"<h2>Vehicle assumptions entered (unverified)</h2><table><tr><th></th><th></th><th><small>Source / status</small></th></tr>{rows3(specs)}</table>"
+                f"<p class='sub'><small>Insurance, maintenance, tyres, inspection and tax are the calculation engine's draft {esc(t['country_pack'])} policy assumptions and are not sourced values."
+                f"{' The country pack contains values without a documented source (UNSOURCED_DEFAULT).' if t.get('contains_unsourced') else ''} "
                 f"Technical receipt (request hash {esc(r['request_sha256'][:16])}, engine {esc(str(r['engine']['version']))}) is issued separately.</small></p>")
         return self.store(f"<!doctype html><html><head><meta charset='utf-8'><title>Ownership cost summary</title><style>{css}</style></head><body>{body}</body></html>")
 

@@ -11,7 +11,7 @@ export type FinderItem = {
   variant: string | null;
   in_master: boolean;
   values: Record<string, number | null>;
-  markets: Record<string, { price: { prefill: number | null } }>;
+  markets: Record<string, { price: { prefill: number | null }; selector?: { verified_eligible?: number } | null }>;
 };
 
 export type Range = { min?: number | null; max?: number | null };

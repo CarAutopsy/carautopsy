@@ -5,7 +5,7 @@
 // re-renders (new results, toggles). Vehicle data, IDs, prices and engine
 // output strings that are not in the table stay as they are.
 // The choice persists under "carautopsy-lang" (same key as #452's toggle).
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { EXTRA } from "./lang-extra";
 
 export const LANG_KEY = "carautopsy-lang";
@@ -26,6 +26,23 @@ export const LANGUAGES = [
 ] as const;
 export type Lang = (typeof LANGUAGES)[number]["code"];
 const isLang = (v: string | null): v is Lang => LANGUAGES.some((l) => l.code === v);
+
+// The chosen language as shared state, so components that render numbers (money above all)
+// can follow it without the picker being threaded through every prop.
+let currentLang: Lang = "en";
+const langListeners = new Set<() => void>();
+function publishLang(lang: Lang) {
+  if (lang === currentLang) return;
+  currentLang = lang;
+  for (const notify of langListeners) notify();
+}
+export function useLang(): Lang {
+  return useSyncExternalStore(
+    (notify) => { langListeners.add(notify); return () => { langListeners.delete(notify); }; },
+    () => currentLang,
+    () => "en" as Lang,
+  );
+}
 
 export const DE_EXACT: Record<string, string> = {
   "Ownership cost": "Besitzkosten",
@@ -75,6 +92,7 @@ export const DE_EXACT: Record<string, string> = {
   "research reference value, unverified": "Recherche-Referenzwert, ungeprüft",
   "All engine inputs present (still unverified).": "Alle Eingaben vorhanden (weiterhin ungeprüft).",
   "Calculate": "Berechnen",
+  "Tick the box above to calculate.": "Kreuzen Sie das Feld oben an, um zu berechnen.",
   "Inputs changed since the last calculation: the previous figures are hidden. Calculate again.":
     "Eingaben seit der letzten Berechnung geändert: Die vorherigen Zahlen sind ausgeblendet. Bitte erneut berechnen.",
   "No result": "Kein Ergebnis",
@@ -127,6 +145,17 @@ export const DE_EXACT: Record<string, string> = {
   "Energy / km": "Energie / km",
   "Energy / 100 km": "Energie / 100 km",
   "No vehicle matches these filters. Widen a range or reset the filters.": "Kein Fahrzeug passt zu diesen Filtern. Bereich erweitern oder Filter zurücksetzen.",
+  "Compare vehicles": "Fahrzeuge vergleichen",
+  "Compare": "Vergleichen",
+  "Difference from cheapest": "Differenz zum günstigsten",
+  "Cheapest": "Günstigster",
+  "Loading comparison…": "Vergleich wird geladen …",
+  "not in the engine result": "nicht im Berechnungsergebnis",
+  "no result": "kein Ergebnis",
+  "Select up to 3 vehicles to compare": "Bis zu 3 Fahrzeuge zum Vergleichen auswählen",
+  "Measure": "Kennzahl",
+  "verified: yes": "geprüft: ja",
+  "verified: no": "geprüft: nein",
 };
 
 export const DE_PATTERNS: [RegExp, string][] = [
@@ -153,6 +182,11 @@ export const DE_PATTERNS: [RegExp, string][] = [
   [/^Filter the (\d+) configurations by what matters to you\. Prices are the (AT|DE) research reference prices; energy cost per km uses your electricity tariff \((.+) EUR\/kWh\) and the WLTP consumption\. Range is estimated from usable battery and WLTP consumption\. All values are unverified research data\.$/,
     "Filtern Sie die $1 Konfigurationen nach dem, was Ihnen wichtig ist. Preise sind die $2-Recherche-Referenzpreise; die Energiekosten pro km nutzen Ihren Stromtarif ($3 EUR/kWh) und den WLTP-Verbrauch. Die Reichweite ist aus nutzbarer Batterie und WLTP-Verbrauch geschätzt. Alle Werte sind ungeprüfte Recherchedaten."],
   [/^No vehicle matches “(.*)”\.$/, "Kein Fahrzeug passt zu „$1“."],
+  [/^Compare \((\d+)\)$/, "Vergleichen ($1)"],
+  [/^All vehicles use the scenario currently set on this page: (\S+) years, (\S+) km a year, tariff (\S+) EUR\/kWh, (\S+)% residual, (cash|loan) purchase\.$/,
+    "Alle Fahrzeuge nutzen das aktuell auf dieser Seite gesetzte Szenario: $1 Jahre, $2 km pro Jahr, Tarif $3 EUR/kWh, $4 % Restwert, Kauf ($5)."],
+  [/^\+ (.+) \/ month · \+ (.+) total$/, "+ $1 / Monat · + $2 gesamt"],
+  [/^\+ (.+) \/ month$/, "+ $1 / Monat"],
 ];
 
 /** Interface text in the chosen language; English (or an untranslated string) stays as it is. */
@@ -224,7 +258,7 @@ function applyAll(root: Node, lang: Lang) {
 export function LangPicker() {
   const [lang, setLang] = useState<Lang>("en");
   useEffect(() => {
-    try { const saved = localStorage.getItem(LANG_KEY); if (isLang(saved)) setLang(saved); } catch { /* private mode */ }
+    try { const saved = localStorage.getItem(LANG_KEY); if (isLang(saved)) { publishLang(saved); setLang(saved); } } catch { /* private mode */ }
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -240,6 +274,7 @@ export function LangPicker() {
   }, [lang]);
   const pick = (next: Lang) => {
     try { localStorage.setItem(LANG_KEY, next); } catch { /* private mode: choice just isn't remembered */ }
+    publishLang(next);
     setLang(next);
   };
   return (

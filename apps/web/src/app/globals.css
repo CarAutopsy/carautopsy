@@ -213,6 +213,9 @@ button { font: inherit; cursor: pointer; }
 }
 .primary:hover { filter: brightness(1.1); }
 .primary:active { transform: translateY(1px); }
+/* The Calculate button stays disabled until the acknowledgement is ticked; the hint says why. */
+.primary:disabled { opacity: .45; cursor: not-allowed; filter: none; transform: none; }
+.calc-hint { display: inline-block; margin: 8px 0 0 10px; }
 .chip { display: inline-block; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--field);
   color: var(--text); font-size: 12px; font-weight: 600; text-decoration: none; }
 .chip:hover { background: var(--field-hover); }
@@ -350,6 +353,30 @@ a { color: var(--accent); }
 .finder-table tbody tr:hover, .finder-table tbody tr:focus-visible { background: color-mix(in srgb, var(--accent) 14%, transparent); outline: none; }
 .finder-table .medal { width: 34px; text-align: center; font-size: 16px; }
 .finder-name { display: inline-flex; align-items: center; gap: 6px; }
+.finder-compare-cell { width: 34px; text-align: center; }
+
+/* ── Compare vehicles ─────────────────────────────────── */
+.compare-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+.compare-table { min-width: 680px; width: 100%; border-collapse: collapse; font-size: 13px; }
+.compare-table td, .compare-table th { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--line); }
+.compare-table thead th { background: var(--win-solid); z-index: 2; }
+.compare-table .compare-corner, .compare-table .compare-rowlabel { position: sticky; left: 0; z-index: 1; background: var(--win-solid); font-weight: 600; color: var(--muted); min-width: 150px; max-width: 190px; }
+.compare-table thead .compare-corner { z-index: 3; }
+.compare-vehicle-col { min-width: 165px; }
+.compare-vehicle { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--text); white-space: normal; }
+.compare-label { display: block; margin-top: 3px; white-space: normal; }
+.compare-table .compare-cell { font-family: var(--font-mono); font-size: 12px; text-align: right; white-space: normal; }
+.compare-table .compare-text { font-family: var(--font-body); font-size: 12px; text-align: left; }
+.compare-table .compare-best { background: color-mix(in srgb, var(--ok) 16%, transparent); font-weight: 700; box-shadow: inset 3px 0 0 var(--ok); }
+.compare-table .compare-cheapest { color: var(--ok); font-weight: 700; }
+.compare-missing { color: var(--missing); font-weight: 700; }
+.compare-table tfoot td, .compare-table tfoot th { border-bottom: 0; background: var(--field); }
+.compare-delta { color: var(--text); }
+@media (max-width: 480px) {
+  .compare-table { min-width: 560px; }
+  .compare-table .compare-corner, .compare-table .compare-rowlabel { min-width: 112px; max-width: 128px; font-size: 11px; }
+  .compare-vehicle-col { min-width: 150px; }
+}
 
 /* country picker in the menu bar */
 .country-picker select { font: inherit; font-size: 12px; font-weight: 500; color: inherit; background: transparent; border: 1px solid var(--line);
