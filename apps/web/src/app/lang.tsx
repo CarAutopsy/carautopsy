@@ -145,6 +145,17 @@ export const DE_EXACT: Record<string, string> = {
   "Energy / km": "Energie / km",
   "Energy / 100 km": "Energie / 100 km",
   "No vehicle matches these filters. Widen a range or reset the filters.": "Kein Fahrzeug passt zu diesen Filtern. Bereich erweitern oder Filter zurücksetzen.",
+  "Compare vehicles": "Fahrzeuge vergleichen",
+  "Compare": "Vergleichen",
+  "Difference from cheapest": "Differenz zum günstigsten",
+  "Cheapest": "Günstigster",
+  "Loading comparison…": "Vergleich wird geladen …",
+  "not in the engine result": "nicht im Berechnungsergebnis",
+  "no result": "kein Ergebnis",
+  "Select up to 3 vehicles to compare": "Bis zu 3 Fahrzeuge zum Vergleichen auswählen",
+  "Measure": "Kennzahl",
+  "verified: yes": "geprüft: ja",
+  "verified: no": "geprüft: nein",
 };
 
 export const DE_PATTERNS: [RegExp, string][] = [
@@ -171,6 +182,11 @@ export const DE_PATTERNS: [RegExp, string][] = [
   [/^Filter the (\d+) configurations by what matters to you\. Prices are the (AT|DE) research reference prices; energy cost per km uses your electricity tariff \((.+) EUR\/kWh\) and the WLTP consumption\. Range is estimated from usable battery and WLTP consumption\. All values are unverified research data\.$/,
     "Filtern Sie die $1 Konfigurationen nach dem, was Ihnen wichtig ist. Preise sind die $2-Recherche-Referenzpreise; die Energiekosten pro km nutzen Ihren Stromtarif ($3 EUR/kWh) und den WLTP-Verbrauch. Die Reichweite ist aus nutzbarer Batterie und WLTP-Verbrauch geschätzt. Alle Werte sind ungeprüfte Recherchedaten."],
   [/^No vehicle matches “(.*)”\.$/, "Kein Fahrzeug passt zu „$1“."],
+  [/^Compare \((\d+)\)$/, "Vergleichen ($1)"],
+  [/^All vehicles use the scenario currently set on this page: (\S+) years, (\S+) km a year, tariff (\S+) EUR\/kWh, (\S+)% residual, (cash|loan) purchase\.$/,
+    "Alle Fahrzeuge nutzen das aktuell auf dieser Seite gesetzte Szenario: $1 Jahre, $2 km pro Jahr, Tarif $3 EUR/kWh, $4 % Restwert, Kauf ($5)."],
+  [/^\+ (.+) \/ month · \+ (.+) total$/, "+ $1 / Monat · + $2 gesamt"],
+  [/^\+ (.+) \/ month$/, "+ $1 / Monat"],
 ];
 
 /** Interface text in the chosen language; English (or an untranslated string) stays as it is. */

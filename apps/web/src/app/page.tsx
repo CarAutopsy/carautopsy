@@ -2,7 +2,7 @@
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { MakePicker } from "../components/MakePicker";
 import { VehicleSearch } from "./vehicle-search";
-import { VehicleFinder } from "./vehicle-finder";
+import { CompareVehicles, VehicleFinder } from "./vehicle-finder";
 import { Desktop, Dock, MenuBar, Win } from "./desktop";
 import { BdpBadge } from "../lib/bdp";
 import { formatEur } from "../lib/format";
@@ -69,6 +69,9 @@ export default function Calculator() {
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [ack, setAck] = useState(false);
   const [touched, setTouched] = useState<string[]>([]);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
+  const [compareRun, setCompareRun] = useState(0);
 
   useEffect(() => {
     fetch("/api/shadow/configs")
@@ -157,6 +160,13 @@ export default function Calculator() {
   if (loadError) return <Desktop><MenuBar /><main className="desk"><Win id="error" title="Something went wrong" icon="⚠️" accent="red" wide><p role="alert">Error: {loadError}</p></Win></main></Desktop>;
   const result = shown?.result;
   const problem = shown?.problem;
+  const scenario = { registration_date: regDate, ownership_start: start, annual_km: km, years, electricity_tariff: tariff, finance: fin === "cash" ? { type: "cash", residual_pct: Number(residual) } : { type: "loan", residual_pct: Number(residual), down_payment_eur: Number(down), rate_pct: Number(rate), term_months: Number(term) } };
+  const toggleCompare = (cid: string) => setCompareIds((prev) => (prev.includes(cid) ? prev.filter((x) => x !== cid) : prev.length >= 3 ? prev : [...prev, cid]));
+  const openCompare = () => {
+    setCompareOpen(true);
+    setCompareRun((n) => n + 1);
+    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById("win-compare")?.scrollIntoView({ behavior: "smooth", block: "start" })));
+  };
   return (
     <Desktop>
       <MenuBar market={market} onMarket={setMarket} />
@@ -168,7 +178,7 @@ export default function Calculator() {
       </div>
       <div className="windows finder-windows">
         <Win id="finder" title="Find a vehicle" icon="🔎" accent="teal" wide testid="finder-window">
-          <VehicleFinder items={items} market={market} tariff={tariff} scenario={{ registration_date: regDate, ownership_start: start, annual_km: km, years, electricity_tariff: tariff, finance: fin === "cash" ? { type: "cash", residual_pct: Number(residual) } : { type: "loan", residual_pct: Number(residual), down_payment_eur: Number(down), rate_pct: Number(rate), term_months: Number(term) } }} onPick={(it) => {
+          <VehicleFinder items={items} market={market} tariff={tariff} scenario={scenario} compareIds={compareIds} onToggleCompare={toggleCompare} onCompare={openCompare} onPick={(it) => {
             const full = items.find((x) => x.inventory_config_id === it.inventory_config_id);
             if (!full) return;
             setMake(full.make); setModel(full.model); setYear(yk(full, latest)); setId(full.inventory_config_id);
@@ -260,11 +270,15 @@ export default function Calculator() {
           <p><a data-testid="receipt-link" href={`/api/shadow/report/${result.receipt_sha256}`} target="_blank" rel="noreferrer">Open the technical audit receipt</a> · <span className="mono">SHA-256 {result.receipt_sha256}</span></p>
         </details>
       </Win>)}
+      {compareOpen && compareIds.length >= 2 && (<Win id="compare" title="Compare vehicles" icon="⚖️" accent="teal" wide testid="compare" openOn={String(compareRun)}>
+        <CompareVehicles items={items} market={market} scenario={scenario} ids={compareIds} />
+      </Win>)}
       </main>
       <Dock items={[
         { id: "finder", icon: "🔎", label: "Find a vehicle" }, { id: "vehicle", icon: "🚗", label: "Vehicle" }, { id: "scenario", icon: "🗺️", label: "Scenario" },
         { id: "money", icon: "💶", label: "Purchase and financing" }, { id: "inputs", icon: "⚙️", label: "Engine inputs", show: !!cfg?.in_master },
         { id: "result", icon: "📊", label: "Result", show: !!result },
+        { id: "compare", icon: "⚖️", label: "Compare vehicles", show: compareOpen && compareIds.length >= 2 },
       ]} />
     </Desktop>
   );
