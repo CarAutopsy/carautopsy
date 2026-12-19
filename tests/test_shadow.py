@@ -312,6 +312,30 @@ class PriceTierTests(unittest.TestCase):
         r = self.refs(self.obs(40000, "uvp_gross", market="DE"), self.obs(40000, "uvp_gross", cur="CHF"))
         self.assertIsNone(r["prefill"]); self.assertFalse(r["ambiguous"]); self.assertIn("enter the price yourself", r["note"])
 
+    def test_attribution_staged_offer_is_skipped_and_the_next_valid_one_used(self):
+        # B024-R2 staged offers are disputed evidence (offer_selection policy): never prefilled.
+        staged = dict(self.obs(39990, "uvp_gross", "2026-12"), source_ids_json='["NEXUS #281"]')
+        valid = dict(self.obs(40990, "uvp_gross", "2026-11"), source_ids_json='["NEXUS #204"]')
+        side = {"observations": [staged, valid],
+                "offer_attribution_review": [{"offer_index": 0, "status": "STAGED_FOR_REVIEW"}]}
+        r = self.G.price_refs(side, "AT")
+        self.assertEqual((r["prefill"], r["tier"]), (40990, "list"))
+        self.assertEqual(r["candidates"], [40990])
+        self.assertEqual([x["value"] for x in r["references"]], [39990, 40990])  # still visible, never prefilled
+
+    def test_quarantined_configuration_never_prefills(self):
+        # The same policy excludes every offer of a configuration under quarantine notices.
+        side = {"observations": [self.obs(49990, "uvp_gross")],
+                "quarantine_notices": [{"reason": "hold"}]}
+        r = self.G.price_refs(side, "AT")
+        self.assertIsNone(r["prefill"]); self.assertFalse(r["ambiguous"])
+        self.assertIn("QUARANTINED_EVIDENCE", r["note"])
+        self.assertEqual([x["value"] for x in r["references"]], [49990])
+
+    def test_quarantine_count_without_notices_also_excludes(self):
+        side = {"observations": [self.obs(49990, "uvp_gross")], "quarantine_count": 1}
+        self.assertIsNone(self.G.price_refs(side, "AT")["prefill"])
+
 
 class LauncherTests(unittest.TestCase):
     def test_piped_engine_log_is_drained_so_the_engine_never_blocks(self):

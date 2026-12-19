@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import build_canonical_index as exporter  # noqa: E402
+import offer_selection as policy  # noqa: E402
 import shadow_pack as pack  # noqa: E402
 
 GROSS_LIST = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur", "canonical_list_price"}
@@ -128,7 +129,8 @@ class Gateway:
 
     @staticmethod
     def price_refs(side, market):
-        obs = [o for o in side["observations"] if o["market"] == market and o["currency"] == "EUR"
+        obs = [(i, o) for i, o in enumerate(side["observations"])
+               if o["market"] == market and o["currency"] == "EUR"
                and isinstance(o.get("price_value"), (int, float)) and not isinstance(o["price_value"], bool)
                and math.isfinite(o["price_value"]) and o["price_value"] > 0]
         # Historical (used-market) prices are reference-only: never prefilled, never count toward "complete".
@@ -136,12 +138,27 @@ class Gateway:
         # reference only, never a prefill.
         def is_hist(o):
             return o.get("kind") == "historical" or o.get("price_basis") in Gateway.HISTORICAL_BASES
-        prefill_obs = [o for o in obs if not is_hist(o)]
+        # The unified offer-selection policy decides whether an offer is disputed evidence (B024-R2
+        # attribution staged) or belongs to a quarantined configuration: such an offer never prefills.
+        notices = side.get("quarantine_notices")
+        if notices is None and side.get("quarantine_count"):
+            notices = [{"reason": f"{side['quarantine_count']} quarantine notice(s)"}]
+        policy_cfg = {"quarantine_notices": notices or [],
+                      "offer_attribution_review": side.get("offer_attribution_review") or []}
+        excluded, prefill_obs = {}, []
+        for i, o in obs:
+            if is_hist(o):
+                continue
+            reason = policy.disputed_offer(i, policy_cfg)
+            if reason:
+                excluded[i] = reason
+            else:
+                prefill_obs.append((i, o))
         # Every observation stays visible as a reference, whatever its basis; none of them is a quotation or availability.
         references = [{"id": o.get("id"), "value": o["price_value"], "basis": o.get("price_basis"),
-                       "date": o.get("price_date"), "vat_status": o.get("vat_status")} for o in obs]
+                       "date": o.get("price_date"), "vat_status": o.get("vat_status")} for _, o in obs]
         for tier, bases, label in Gateway.PRICE_TIERS:
-            picked = [o for o in prefill_obs if bases(o["price_basis"])]
+            picked = [o for _, o in prefill_obs if bases(o["price_basis"])]
             values = sorted({o["price_value"] for o in picked})
             if not values:
                 continue
@@ -162,11 +179,14 @@ class Gateway:
             return {"prefill": chosen, "ambiguous": chosen is None, "candidates": values, "tier": tier, "references": references,
                     "basis": sorted({o["price_basis"] for o in picked})[0], "date": when[-1] if when else None,
                     "source": newest, "source_market": smarket, "note": note}
-        hist = sorted((o for o in obs if is_hist(o) and o.get("price_date")), key=lambda o: o["price_date"])
+        hist = sorted((o for _, o in obs if is_hist(o) and o.get("price_date")), key=lambda o: o["price_date"])
         if hist:
             last = hist[-1]
             note = (f"historical list price {last['price_value']:g} EUR from {last['price_date'][:7]}, not a current price: "
                     "enter today's price yourself")
+        elif excluded and not prefill_obs:
+            note = ("every current EUR price for this vehicle in this market is disputed evidence ("
+                    + ", ".join(sorted(set(excluded.values()))) + "): not prefilled; enter the price yourself")
         else:
             note = "the ledger holds no EUR price observation for this vehicle in this market: enter the price yourself"
         return {"prefill": None, "ambiguous": False, "candidates": [], "tier": None, "basis": None, "date": None, "references": references,
