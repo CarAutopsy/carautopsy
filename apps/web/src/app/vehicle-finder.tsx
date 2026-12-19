@@ -4,8 +4,10 @@
 // The top three of the chosen ranking are marked as nominees.
 import { useMemo, useRef, useState } from "react";
 import { BrandLogo } from "../components/BrandName";
+import { formatEur } from "../lib/format";
 import { useWindows } from "./desktop";
 import { type FinderItem, type FinderRow, type SortKey, findVehicles } from "../lib/finder";
+import { useLang } from "./lang";
 
 const SORT_LABELS: Record<SortKey, string> = {
   full_per_km: "Full cost per km (lowest)",
@@ -46,7 +48,6 @@ async function estimateOne(item: FinderItem, market: string, scenario: FinderSce
 
 const n = (s: string) => (s.trim() === "" ? null : Number(s.replace(",", ".")));
 const fmt = (v: number | null, digits = 0, unit = "") => (v == null ? "–" : `${v.toLocaleString("de-AT", { maximumFractionDigits: digits, minimumFractionDigits: digits })}${unit}`);
-const eur0 = (v: number | null) => (v == null ? "–" : v.toLocaleString("de-AT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }));
 
 function Pair({ label, unit, min, max, setMin, setMax }: { label: string; unit: string; min: string; max: string; setMin: (v: string) => void; setMax: (v: string) => void }) {
   return (
@@ -60,6 +61,8 @@ function Pair({ label, unit, min, max, setMin, setMax }: { label: string; unit: 
 }
 
 export function VehicleFinder({ items, market, tariff, scenario, onPick }: { items: FinderItem[]; market: string; tariff: string; scenario: FinderScenario; onPick: (item: FinderItem) => void }) {
+  const lang = useLang();
+  const eur = (v: number | null, digits = 0) => formatEur(v, lang, digits);
   const [pMin, setPMin] = useState(""); const [pMax, setPMax] = useState("");
   const [bMin, setBMin] = useState(""); const [bMax, setBMax] = useState("");
   const [cMin, setCMin] = useState(""); const [cMax, setCMax] = useState("");
@@ -140,14 +143,14 @@ export function VehicleFinder({ items, market, tariff, scenario, onPick }: { ite
               <tr key={r.item.inventory_config_id} tabIndex={0} onClick={() => pick(r.item)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(r.item); } }} title="Load this vehicle into the calculator">
                 <td className="medal">{i < 3 && ranked(r) ? MEDALS[i] : <span className="tag">{i + 1}</span>}</td>
                 <td><span className="finder-name"><BrandLogo make={r.item.make} size={20} /> <b>{r.item.make} {r.item.model}</b> <span className="tag">{r.item.variant ?? ""}</span></span></td>
-                <td data-testid="finder-full-cell">{r.fullPerKm != null ? <b>{r.fullPerKm.toFixed(2).replace(".", ",")} €</b> : current.errors[r.item.inventory_config_id] ? <span className="tag" title={current.errors[r.item.inventory_config_id]}>n/a</span> : "–"}</td>
-                <td>{eur0(current.full[r.item.inventory_config_id]?.monthly ?? null)}</td>
-                <td>{eur0(r.price)}</td>
+                <td data-testid="finder-full-cell">{r.fullPerKm != null ? <b>{eur(r.fullPerKm, 2)}</b> : current.errors[r.item.inventory_config_id] ? <span className="tag" title={current.errors[r.item.inventory_config_id]}>n/a</span> : "–"}</td>
+                <td>{eur(current.full[r.item.inventory_config_id]?.monthly ?? null)}</td>
+                <td>{eur(r.price)}</td>
                 <td>{fmt(r.battery, 1, " kWh")}</td>
                 <td>{fmt(r.consumption, 1)}</td>
                 <td>{fmt(r.rangeKm, 0, " km")}</td>
-                <td><b>{r.energyPerKm == null ? "–" : `${r.energyPerKm.toFixed(3).replace(".", ",")} €`}</b></td>
-                <td>{r.energyPerKm == null ? "–" : `${(r.energyPerKm * 100).toFixed(2).replace(".", ",")} €`}</td>
+                <td><b>{eur(r.energyPerKm, 3)}</b></td>
+                <td>{eur(r.energyPerKm == null ? null : r.energyPerKm * 100, 2)}</td>
                 <td>{fmt(r.power, 0, " kW")}</td>
               </tr>
             ))}

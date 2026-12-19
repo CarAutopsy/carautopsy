@@ -47,7 +47,7 @@ async function choose(id, market = "AT") {
 }
 const set = async (name, v) => page.fill(`[name=${name}]`, String(v));
 async function calculate() {
-  await page.click("button:has-text('Calculate')");
+  await page.click("[data-testid=calculate]");
   await page.waitForSelector("[data-testid=result], [data-testid=blocked]", { timeout: 30000 });
   if (await page.locator("[data-testid=result]").count() === 0) return { blocked: (await page.locator("[data-testid=blocked]").innerText()).replace(/\s+/g, " ") };
   const t = async (id) => (await page.locator(`[data-testid=${id}]`).innerText()).replace(/\s+/g, " ");
@@ -216,14 +216,17 @@ await step("34-reference-scenario-loads-and-reproduces-first-01", (r) => r.loade
   let loaded = true; for (const [k, v] of Object.entries(vals)) if (Number(await page.inputValue(`input[name=${k}]`)) !== v) loaded = false;
   const origin = /reference scenario FIRST-01, unverified assumption/.test(await page.locator("[data-testid=inputs]").innerText());
   const noAck = !(await page.isChecked("input[name=ack_uncertain]"));
-  await page.check("input[name=ack_uncertain]"); await page.click("button:has-text('Calculate')"); await page.waitForSelector("[data-testid=result]");
+  await page.check("input[name=ack_uncertain]"); await page.click("[data-testid=calculate]"); await page.waitForSelector("[data-testid=result]");
   const text = await page.locator("[data-testid=result]").innerText();
   return { loaded, origin, noAck, total: /28\.525,08/.test(text) };
 });
-await step("26-acknowledgement-required-no-request-sent", (r) => r.noResult && r.askedToAck && r.noPost, async () => {
+await step("26-acknowledgement-required-no-request-sent", (r) => r.gated && r.noResult && r.noPost, async () => {
   await choose(MY); await page.uncheck("input[name=ack_uncertain]"); api.length = 0;
-  await page.click("button:has-text('Calculate')"); await page.waitForSelector("[data-testid=blocked]");
-  return { noResult: (await page.locator("[data-testid=result]").count()) === 0, askedToAck: /acknowledg/i.test(await page.locator("[data-testid=blocked]").innerText()), noPost: !api.some((l) => l.startsWith("POST")) };
+  const gated = (await page.locator("[data-testid=calculate]").isDisabled())
+    && /Tick the box above to calculate/.test(await page.locator("[data-testid=ack-hint]").innerText());
+  await page.locator("input[name=annual_km]").press("Enter");  // implicit submission must not bypass the gate
+  await page.waitForTimeout(300);
+  return { gated, noResult: (await page.locator("[data-testid=result]").count()) === 0, noPost: !api.some((l) => l.startsWith("POST")) };
 });
 await step("27-customer-result-labels-and-separate-receipt", (r) => r.clean && r.receiptSeparate, async () => {
   await choose(MY); const r = await calculate(); const body = await page.locator("[data-testid=result]").innerText();

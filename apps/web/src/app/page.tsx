@@ -5,6 +5,8 @@ import { VehicleSearch } from "./vehicle-search";
 import { VehicleFinder } from "./vehicle-finder";
 import { Desktop, Dock, MenuBar, Win } from "./desktop";
 import { BdpBadge } from "../lib/bdp";
+import { formatEur } from "../lib/format";
+import { useLang } from "./lang";
 import { LATEST_MODEL_YEAR, modelYearKey, modelYearOptions, variantLabel, variantsForYear, yearOf } from "./vehicle-selection";
 
 type PriceReference = { id: number | null; value: number; basis: string | null; date: string | null; vat_status: string | null };
@@ -38,9 +40,10 @@ const INPUTS = [
 ] as const;
 const yk = modelYearKey;
 const yearLabel = (k: string) => (k === "unknown" ? "Year not stated in the ledger" : k);
-const eur = (v: unknown) => (typeof v === "number" ? v.toLocaleString("de-AT", { style: "currency", currency: "EUR" }) : "–");
 
 export default function Calculator() {
+  const lang = useLang();
+  const eur = (v: unknown) => formatEur(v, lang);
   const [items, setItems] = useState<Cfg[]>([]);
   const [latest, setLatest] = useState(LATEST_MODEL_YEAR);  // the gateway's as-of year closes open model-year spans
   const [loadError, setLoadError] = useState("");
@@ -211,7 +214,7 @@ export default function Calculator() {
             <div><div className="tag">Financing</div><div className="seg"><button type="button" aria-pressed={fin === "cash"} onClick={() => setFin("cash")}>Cash</button><button type="button" aria-pressed={fin === "loan"} onClick={() => setFin("loan")}>Loan</button></div></div>
             <label className={fin === "loan" ? undefined : "field-reserved"}>Down payment (EUR)<input name="down_payment_eur" disabled={fin !== "loan"} value={down} onChange={(e) => setDown(e.target.value)} /></label><label className={fin === "loan" ? undefined : "field-reserved"}>Nominal rate (% p.a.)<input name="rate_pct" disabled={fin !== "loan"} value={rate} onChange={(e) => setRate(e.target.value)} /></label><label className={fin === "loan" ? undefined : "field-reserved"}>Term (months)<input name="term_months" disabled={fin !== "loan"} value={term} onChange={(e) => setTerm(e.target.value)} /></label>
           </div>
-          {m?.price.ambiguous && <p className="missing">Competing values {m.price.candidates.join(" / ")} ({m.price.note}).</p>}
+          {m?.price.ambiguous && <p className="missing">Competing values {m.price.candidates.map((c) => eur(c)).join(" / ")} ({m.price.note}).</p>}
           {m && !m.price.ambiguous && <p className={m.price.prefill ? "tag" : "missing"} data-testid="price-source">Price: {m.price.basis === "bdp" ? m.price.note.replace(/^gross list price\b/, "best deterministic price") : m.price.note}.</p>}
         </fieldset>
         </Win>
@@ -221,7 +224,8 @@ export default function Calculator() {
           <div className="grid">{INPUTS.map((f) => <label key={f.key}>{f.label} <span className={origin(f.key, f.source) === "missing" ? "missing" : "tag"}>{origin(f.key, f.source) === "missing" ? "missing: not in the ledger for this vehicle, enter it" : origin(f.key, f.source)}</span><input name={f.key} value={vals[f.key] ?? ""} onChange={(e) => { touch(f.key); setVals({ ...vals, [f.key]: e.target.value }); }} /></label>)}</div>
           <p data-testid="missing-list" className={missingNow.length ? "missing" : "tag ok"}>{missingNow.length ? `Missing inputs: ${missingNow.join(", ")}` : "All engine inputs present (still unverified)."}</p>
           <label className="ack"><input type="checkbox" name="ack_uncertain" checked={ack} onChange={(e) => setAck(e.target.checked)} /> I adopt the vehicle inputs shown as my own assumptions and understand that they, above all the unladen weight, are unverified. Austrian statutory unladen weight (certificate of conformity mass minus 75 kg) has not been established for this vehicle, so the motor-related tax is indicative only.</label>
-          <button className="primary" type="submit">Calculate</button>
+          <button className="primary" type="submit" data-testid="calculate" disabled={!ack} aria-describedby={ack ? undefined : "ack-hint"}>Calculate</button>
+          {!ack && <span className="tag calc-hint" id="ack-hint" data-testid="ack-hint">Tick the box above to calculate.</span>}
         </fieldset>
         </Win>}
       </form>
@@ -231,7 +235,7 @@ export default function Calculator() {
         <h2>Ownership cost over {result.period.years} years ({result.period.months} months)</h2><p className="tag">Illustrative estimate based on your assumptions. Not verified, not a quotation.</p>
         <div className="metrics">
           <div className="metric m1">Economic cost per month<b data-testid="monthly">{eur(result.finance.monthlyEur)}</b></div>
-          <div className="metric m2">Cost per kilometre<b data-testid="perkm">{typeof result.finance.eurPerKm === "number" ? result.finance.eurPerKm.toFixed(2) : "–"} €</b></div>
+          <div className="metric m2">Cost per kilometre<b data-testid="perkm">{eur(result.finance.eurPerKm)}</b></div>
           <div className="metric m3">Operating costs ({result.period.years} years)<b data-testid="operating">{eur(result.finance.operatingTotalEur)}</b></div>
           <div className="metric m4">Total economic cost<b data-testid="economic">{eur(result.finance.completeTotalEur)}</b></div>
         </div>

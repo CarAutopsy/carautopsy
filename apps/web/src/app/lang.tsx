@@ -5,7 +5,7 @@
 // re-renders (new results, toggles). Vehicle data, IDs, prices and engine
 // output strings that are not in the table stay as they are.
 // The choice persists under "carautopsy-lang" (same key as #452's toggle).
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { EXTRA } from "./lang-extra";
 
 export const LANG_KEY = "carautopsy-lang";
@@ -26,6 +26,23 @@ export const LANGUAGES = [
 ] as const;
 export type Lang = (typeof LANGUAGES)[number]["code"];
 const isLang = (v: string | null): v is Lang => LANGUAGES.some((l) => l.code === v);
+
+// The chosen language as shared state, so components that render numbers (money above all)
+// can follow it without the picker being threaded through every prop.
+let currentLang: Lang = "en";
+const langListeners = new Set<() => void>();
+function publishLang(lang: Lang) {
+  if (lang === currentLang) return;
+  currentLang = lang;
+  for (const notify of langListeners) notify();
+}
+export function useLang(): Lang {
+  return useSyncExternalStore(
+    (notify) => { langListeners.add(notify); return () => { langListeners.delete(notify); }; },
+    () => currentLang,
+    () => "en" as Lang,
+  );
+}
 
 export const DE_EXACT: Record<string, string> = {
   "Ownership cost": "Besitzkosten",
@@ -75,6 +92,7 @@ export const DE_EXACT: Record<string, string> = {
   "research reference value, unverified": "Recherche-Referenzwert, ungeprüft",
   "All engine inputs present (still unverified).": "Alle Eingaben vorhanden (weiterhin ungeprüft).",
   "Calculate": "Berechnen",
+  "Tick the box above to calculate.": "Kreuzen Sie das Feld oben an, um zu berechnen.",
   "Inputs changed since the last calculation: the previous figures are hidden. Calculate again.":
     "Eingaben seit der letzten Berechnung geändert: Die vorherigen Zahlen sind ausgeblendet. Bitte erneut berechnen.",
   "No result": "Kein Ergebnis",
@@ -224,7 +242,7 @@ function applyAll(root: Node, lang: Lang) {
 export function LangPicker() {
   const [lang, setLang] = useState<Lang>("en");
   useEffect(() => {
-    try { const saved = localStorage.getItem(LANG_KEY); if (isLang(saved)) setLang(saved); } catch { /* private mode */ }
+    try { const saved = localStorage.getItem(LANG_KEY); if (isLang(saved)) { publishLang(saved); setLang(saved); } } catch { /* private mode */ }
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -240,6 +258,7 @@ export function LangPicker() {
   }, [lang]);
   const pick = (next: Lang) => {
     try { localStorage.setItem(LANG_KEY, next); } catch { /* private mode: choice just isn't remembered */ }
+    publishLang(next);
     setLang(next);
   };
   return (
