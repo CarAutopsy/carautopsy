@@ -68,6 +68,19 @@ async function step(name, expect, fn) {
 const figures = (r) => r.checks === 9 && /\d/.test(r.monthly) && /\d/.test(r.operating) && /\d/.test(r.economic);
 const blocked = (r) => typeof r.blocked === "string";
 const num = (s) => Number(s.replace(/[^0-9,.-]/g, "").replace(/\./g, "").replace(",", "."));
+// The app prints money in the locale of the page language (apps/web/src/lib/format.ts MONEY_LOCALES), so
+// parse the result page's figures with that language instead of assuming one separator style.
+const MONEY_LOCALES = { en: "en-IE", de: "de-AT", fr: "fr-FR", it: "it-IT", es: "es-ES", pt: "pt-PT", nl: "nl-NL", pl: "pl-PL", cs: "cs-CZ", sv: "sv-SE", da: "da-DK", nb: "nb-NO", fi: "fi-FI" };
+const moneyValue = (text, lang) => {
+  const parts = new Intl.NumberFormat(MONEY_LOCALES[lang] ?? MONEY_LOCALES.en).formatToParts(1234567.89);
+  const group = parts.find((p) => p.type === "group")?.value ?? "";
+  const decimal = parts.find((p) => p.type === "decimal")?.value ?? ".";
+  let t = String(text).replace(/[^0-9.,-]/g, "");
+  if (group) t = t.split(group).join("");
+  if (decimal !== ".") t = t.replace(decimal, ".");
+  return Number(t);
+};
+const moneyText = (value, lang) => new Intl.NumberFormat(MONEY_LOCALES[lang] ?? MONEY_LOCALES.en, { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
 let baseline = null;
 
 // A merged configuration appears in every year of its span, so count distinct IDs, not options.
@@ -107,12 +120,14 @@ await step("16-omoda5-DE-derived-power-calculates", (r) => figures(r) && /^deriv
 await step("17-omoda5-DE-operator-values", figures, async () => { await choose(OMODA, "DE"); await set("own_weight_kg", 1785); await set("continuous_power_kw", 67); return calculate(); });
 await step("18-blocked-config-blocker-visible", (r) => /drivetrain/.test(r.blocker) && r.noForm, async () => { await choose(JAECOO, "DE"); return { blocker: await page.locator("[data-testid=blocker]").innerText(), noForm: (await page.locator("[data-testid=inputs]").count()) === 0 }; });
 await step("19-report-a4-matches-page", (r) => r.pages === 1 && r.match.every(Boolean) && r.a4, async () => {
-  await choose(MY); const r = await calculate(); const rp = await ctx.newPage(); await rp.goto(base + r.report);
+  await choose(MY); const r = await calculate(); const lang = await page.inputValue("select[name=lang]");
+  const rp = await ctx.newPage(); await rp.goto(base + r.report);
   const text = await rp.innerText("body"); const file = path.join(out, "report-modely-AT.pdf");
   await rp.pdf({ path: file, format: "A4", printBackground: true }); await rp.close();
-  const nums = [r.operating, r.economic].map((s) => String(num(s)));
+  // The result page prints money in the page language; the A4 report is server-rendered in English.
+  const nums = [r.operating, r.economic].map((s) => moneyValue(s, lang));
   const raw = fs.readFileSync(file, "latin1");
-  return { pages: (raw.match(/\/Type\s*\/Page[^s]/g) ?? []).length, a4: /MediaBox\s*\[\s*0\s+0\s+59[0-9.]+\s+84[0-9.]+/.test(raw), match: nums.map((n) => text.includes(Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))), operating: r.operating };
+  return { pages: (raw.match(/\/Type\s*\/Page[^s]/g) ?? []).length, a4: /MediaBox\s*\[\s*0\s+0\s+59[0-9.]+\s+84[0-9.]+/.test(raw), lang, match: nums.map((n) => text.includes(n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))), operating: r.operating, economic: r.economic };
 });
 await step("20-tesla-model3-missing-inputs-visible", (r) => (/Missing inputs/.test(r.list) && blocked(r)) || "no missing list or not blocked", async () => {
   // Model 3 now gets a derived own weight (curb - 75 kg); this car has no weight data at all, so inputs stay missing.
@@ -126,24 +141,31 @@ await step("21-edit-after-result-hides-figures", (r) => r.hidden && r.stale && r
   await set("annual_km", 15000); const back = (await page.locator("[data-testid=result]").count()) === 1 && first.operating !== undefined;
   return { hidden, stale, back };
 });
+// The route must delay the click's own request: "button:has-text('Calculate')" also matches the
+// finder's "Calculate full cost per km", whose batch would be delayed instead (and its late
+// continue() can reject once the journey moved on).
 await step("22-switch-vehicle-while-request-in-flight", (r) => r.none, async () => {
   await choose(MY);
-  await page.route("**/api/shadow/estimate", async (route) => { await new Promise((res) => setTimeout(res, 1500)); await route.continue(); });
-  await page.click("button:has-text('Calculate')"); await page.selectOption("select[name=model_year]", "2025"); await page.selectOption("select[name=variant]", "tesla.model-y.juniper.long-range-rwd.bev"); await page.waitForTimeout(2500);
-  await page.unroute("**/api/shadow/estimate");
+  const handler = async (route) => { await new Promise((res) => setTimeout(res, 1500)); await route.continue().catch(() => {}); };
+  await page.route("**/api/shadow/estimate", handler);
+  try {
+    await page.click("[data-testid=calculate]"); await page.selectOption("select[name=model_year]", "2025"); await page.selectOption("select[name=variant]", "tesla.model-y.juniper.long-range-rwd.bev"); await page.waitForTimeout(2500);
+  } finally { await page.unroute("**/api/shadow/estimate", handler); }
   return { none: (await page.locator("[data-testid=result]").count()) === 0 && (await page.locator("[data-testid=blocked]").count()) === 0 };
 });
 await step("23-out-of-order-replies-do-not-overwrite", (r) => r.operating && r.kept, async () => {
   await choose(MY); let n = 0;
-  await page.route("**/api/shadow/estimate", async (route) => { const mine = ++n; if (mine === 1) await new Promise((res) => setTimeout(res, 2500)); await route.continue(); });
-  await page.click("button:has-text('Calculate')"); await set("annual_km", 25000); await page.click("button:has-text('Calculate')");
-  await page.waitForSelector("[data-testid=result]"); const operating = await page.locator("[data-testid=operating]").innerText(); await page.waitForTimeout(3200);
-  await page.unroute("**/api/shadow/estimate");
-  return { operating, kept: (await page.locator("[data-testid=operating]").innerText()) === operating && num(operating) > num(baseline.operating) };
+  const handler = async (route) => { const mine = ++n; if (mine === 1) await new Promise((res) => setTimeout(res, 2500)); await route.continue().catch(() => {}); };
+  await page.route("**/api/shadow/estimate", handler);
+  try {
+    await page.click("[data-testid=calculate]"); await set("annual_km", 25000); await page.click("[data-testid=calculate]");
+    await page.waitForSelector("[data-testid=result]"); const operating = await page.locator("[data-testid=operating]").innerText(); await page.waitForTimeout(3200);
+    return { operating, kept: (await page.locator("[data-testid=operating]").innerText()) === operating && num(operating) > num(baseline.operating) };
+  } finally { await page.unroute("**/api/shadow/estimate", handler); }
 });
 await step("24-network-failure-shows-no-figures", (r) => r.msg && r.none, async () => {
   await choose(MY); await page.route("**/api/shadow/estimate", (route) => route.abort());
-  await page.click("button:has-text('Calculate')"); await page.waitForSelector("[data-testid=blocked]"); await page.unroute("**/api/shadow/estimate");
+  await page.click("[data-testid=calculate]"); await page.waitForSelector("[data-testid=blocked]"); await page.unroute("**/api/shadow/estimate");
   return { msg: /Network failure/.test(await page.locator("[data-testid=blocked]").innerText()), none: (await page.locator("[data-testid=result]").count()) === 0 };
 });
 
@@ -220,7 +242,8 @@ await step("34-reference-scenario-loads-and-reproduces-first-01", (r) => r.loade
   const noAck = !(await page.isChecked("input[name=ack_uncertain]"));
   await page.check("input[name=ack_uncertain]"); await page.click("[data-testid=calculate]"); await page.waitForSelector("[data-testid=result]");
   const text = await page.locator("[data-testid=result]").innerText();
-  return { loaded, origin, noAck, total: /28\.525,08/.test(text) };
+  const lang = await page.inputValue("select[name=lang]");
+  return { loaded, origin, noAck, total: text.includes(moneyText(28525.08, lang)) };
 });
 await step("26-acknowledgement-required-no-request-sent", (r) => r.gated && r.noResult && r.noPost, async () => {
   await choose(MY); await page.uncheck("input[name=ack_uncertain]"); api.length = 0;
@@ -243,16 +266,19 @@ const loanSetup = async (down, residual, term, rate = "4.5") => {
   await choose(MY); await set("residual_pct", residual); await page.click("button:has-text('Loan')");
   await set("down_payment_eur", down); await set("rate_pct", rate); await set("term_months", term);
 };
-await step("28-zero-down-loan-full-residual-shows-zero-depreciation", (r) => r.ok && /€\s?0,00/.test(r.dep) && /48 months of ownership/.test(r.financing) && !/null|undefined|NaN|n\/a|–/.test(r.body + r.financing) && /down payment €\s0,00/.test(r.financing), async () => {
+await step("28-zero-down-loan-full-residual-shows-zero-depreciation", (r) => r.ok && r.dep === 0 && r.down === 0 && /48 months of ownership/.test(r.financing) && !/null|undefined|NaN|n\/a|–/.test(r.body + r.financing), async () => {
   await loanSetup(0, 100, 48); const r = await calculate();
-  return { ok: !!r.monthly, dep: await page.locator("[data-testid=depreciation]").innerText(), financing: await page.locator("[data-testid=financing]").innerText(), body: await page.locator("[data-testid=result]").innerText() };
+  const lang = await page.inputValue("select[name=lang]");
+  const financing = await page.locator("[data-testid=financing]").innerText();
+  const down = (financing.match(/down payment (.*?), \d+ instalments/) ?? [])[1];
+  return { ok: !!r.monthly, dep: moneyValue(await page.locator("[data-testid=depreciation]").innerText(), lang), down: down == null ? null : moneyValue(down, lang), financing, body: await page.locator("[data-testid=result]").innerText() };
 });
 await step("29-loan-longer-than-ownership-settles-balance", (r) => r.ok && /remaining loan balance/.test(r.financing) && /36 instalments|48 instalments/.test(r.financing) && /60 months/.test(r.financing), async () => {
   await loanSetup(5000, 50, 60); const r = await calculate();
   return { ok: !!r.monthly, financing: await page.locator("[data-testid=financing]").innerText() };
 });
 await step("30-invalid-down-payment-refused-before-calculation", (r) => r.noResult && /nothing would be financed/.test(r.msg), async () => {
-  await loanSetup(99999999, 50, 48); await page.click("button:has-text('Calculate')"); await page.waitForSelector("[data-testid=blocked]");
+  await loanSetup(99999999, 50, 48); await page.click("[data-testid=calculate]"); await page.waitForSelector("[data-testid=blocked]");
   return { noResult: (await page.locator("[data-testid=result]").count()) === 0, msg: await page.locator("[data-testid=blocked]").innerText() };
 });
 await step("31-zero-residual-long-loan-discloses-cash-shortfall", (r) => r.ok && /CASH SHORTFALL/.test(r.financing) && /nominal rate 4\.5%/.test(r.financing) && !/is settled from the sale proceeds/.test(r.financing) && /CASH SHORTFALL/.test(r.summary) && /Nominal interest rate/.test(r.summary) && /\/kWh/.test(r.summary), async () => {
